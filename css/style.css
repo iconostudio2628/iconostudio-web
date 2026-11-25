@@ -971,3 +971,38 @@ h3 { font-size: 1.25rem; line-height: 1.25; }
 .svc-grid--promo { max-width: 900px; }
 @media (min-width: 1000px) { .svc-grid--promo { grid-template-columns: repeat(2, 1fr); } }
 .promo-book-row { margin-top: 28px; }
+
+/* ---------- cookie consent banner + footer settings link ---------- */
+.footer-bottom-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.cookie-manage { background: none; border: 0; padding: 8px 0; margin: -8px 0; color: var(--muted); font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.cookie-manage:hover { color: var(--white); }
+
+.cookie-banner {
+  position: fixed; right: 16px; left: 16px; bottom: calc(var(--bar-h) + env(safe-area-inset-bottom) + 10px); z-index: 120;
+  background: var(--black); color: var(--white); border: 1px solid #3a362e; border-radius: var(--r-lg);
+  padding: 18px 20px; box-shadow: 0 24px 56px rgba(0, 0, 0, .58); display: grid; gap: 14px;
+}
+.cookie-banner[hidden] { display: none; }
+@media (min-width: 960px) { .cookie-banner { left: auto; right: 20px; bottom: 20px; width: min(440px, calc(100vw - 40px)); padding: 20px 22px; } }
+.cookie-banner-title { font-family: var(--head); font-weight: 600; font-size: 1.05rem; color: var(--cream); }
+.cookie-banner-text { margin-top: 6px; font-size: 14px; line-height: 1.45; color: #d6d0c4; }
+.cookie-banner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.cookie-banner-actions .btn--sm { min-height: 40px; padding: 0 14px; font-size: 14px; }
+.cookie-banner-actions .btn--ghost { color: var(--white); border-color: #5b5549; }
+.cookie-settings-btn { background: none; border: 0; color: var(--sand); font-size: 14px; font-weight: 500; padding: 8px 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; margin-left: auto; }
+.cookie-settings-btn:hover { color: var(--white); }
+.cookie-banner-panel { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 10px; }
+.cookie-banner-panel[hidden] { display: none; }
+.cookie-opt { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: 13.5px; line-height: 1.35; cursor: pointer; }
+.cookie-opt.is-locked { opacity: .8; cursor: default; }
+.cookie-opt input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--cream); }
+.cookie-opt strong { display: block; font-family: var(--head); font-weight: 600; color: var(--white); }
+.cookie-opt small { display: block; color: var(--muted); margin-top: 2px; }
+.cookie-panel-actions { display: flex; justify-content: flex-end; margin-top: 4px; }
+
+/* ---------- inline SVG blog data charts (dark/cream high contrast) ---------- */
+.post-chart { margin: 26px 0 10px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: rgba(0, 0, 0, .035); }
+.post-chart-title { font-family: var(--head); font-weight: 600; font-size: 1rem; color: var(--ink); margin-bottom: 12px; }
+.post-chart svg { width: 100%; height: auto; display: block; }
+.post-chart figcaption { margin-top: 10px; font-size: 13.5px; color: var(--muted-dark); }
+

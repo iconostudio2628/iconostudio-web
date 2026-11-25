@@ -11,6 +11,7 @@ import {
 } from './layout.mjs';
 import { t, tList, getLang, pathFor, lp } from './i18n/index.mjs';
 import { articlesFor, articlesBlock, postBySlug } from './blog.mjs';
+import { allGuides, guidesFor, guidesBlock } from './guides.mjs';
 import {
   extrasFor, renderSig, renderBand, renderCombos, chipsNav, serviceHero, optionCta, stickyFor,
   workItems, reviewItems,
@@ -39,9 +40,19 @@ const faqWhere = () => ({
 const faqHours = () => ({ q: t('faqs.hours.q'), a: t('faqs.hours.a', { hours: hoursSummary() }) });
 const faqPrices = () => ({ q: t('faqs.prices.q'), a: t('faqs.prices.a') });
 
-/* ---------- internal links into the (Czech) blog: only on Czech pages, the articles are not translated ---------- */
+/* ---------- internal links into the Czech blog & EN/DE guides ---------- */
 const articles = (slugs, opts) => (getLang() === 'cs' ? articlesBlock(slugs.map(postBySlug), opts) : '');
 const serviceArticles = (slug, opts) => (getLang() === 'cs' ? articlesBlock(articlesFor(slug), opts) : '');
+const langGuides = (pairIds = null, opts = {}) => {
+  const l = getLang();
+  if (l === 'cs') return '';
+  const list = allGuides().filter((g) => g.lang === l && (!pairIds || pairIds.includes(g.pair.id)));
+  return guidesBlock(list, opts);
+};
+const serviceGuides = (slug, opts = {}) => {
+  const l = getLang();
+  return l === 'cs' ? '' : guidesBlock(guidesFor(slug, l), opts);
+};
 
 /* ---------- price list: quick answers to “how much does … cost” (amounts come from priceGroups, never typed) ---------- */
 const cenikAnswers = () => {
@@ -294,7 +305,7 @@ export function home() {
   ${reviewsSection()}
   ${teamSection()}
   ${locationSection({ tone: 'light', photo: false })}
-  ${articles(['kolik-stoji-gelove-nehty-praha', 'pansky-strih-praha-2-cena', 'pedikura-footlogix-vs-klasicka', 'shellac-vs-gellak'], { tone: 'light', heading: 'Praktické průvodce a ceny', id: 'pruvodci' })}
+  ${articles(['kolik-stoji-gelove-nehty-praha', 'pansky-strih-praha-2-cena', 'pedikura-footlogix-vs-klasicka', 'shellac-vs-gellak', 'pedikura-cena-praha-2', 'gel-lak-vs-gelove-nehty'], { tone: 'light', heading: 'Praktické průvodce a ceny', id: 'pruvodci' }) || langGuides(null, { tone: 'light', id: 'pruvodci' })}
   ${faqSection([faqOrder(), faqHours(), faqWhere(), faqPrices()], { tone: 'white' })}
   ${finalCta()}`;
 
@@ -354,7 +365,7 @@ export function nailStudio() {
   ${showcaseSection('white')}
 
   ${priceTeaser(['nails', 'beauty'], { tone: 'white', heading: t('hubs.nails.teaser') })}
-  ${articles(['kolik-stoji-gelove-nehty-praha', 'manikura-cena-praha-2', 'shellac-vs-gellak', 'gel-nebo-akryl-gel-x'], { tone: 'light', heading: 'Nehty, pedikúra a péče: průvodce', id: 'pruvodci' })}
+  ${articles(['kolik-stoji-gelove-nehty-praha', 'manikura-cena-praha-2', 'shellac-vs-gellak', 'gel-nebo-akryl-gel-x', 'gel-lak-vs-gelove-nehty', 'pece-o-nehty-po-sundani-gelu'], { tone: 'light', heading: 'Nehty, pedikúra a péče: průvodce', id: 'pruvodci' }) || langGuides(['nail-prices', 'lashes-spa-guide'], { tone: 'light', id: 'pruvodci' })}
   ${faqSection([
     { q: t('hubs.nails.faqServices'), a: `${[...nails, ...beauty].map((p) => `<a href="/${p.slug}/">${esc(p.name)}</a>`).join(', ')}.` },
     faqOrder(), faqHours(), faqPrices(),
@@ -405,7 +416,7 @@ export function barbershop() {
 
   ${workSection('white')}
   ${priceTeaser(['barber'], { tone: 'light', heading: t('hubs.barber.teaser') })}
-  ${articles(['pansky-strih-praha-2-cena', 'barbershop-nebo-kadernictvi', 'uprava-vousu-jak-casto', 'head-spa-co-to-je'], { tone: 'white', heading: 'Barber: průvodce střihem a vousy', id: 'pruvodci' })}
+  ${articles(['pansky-strih-praha-2-cena', 'barbershop-nebo-kadernictvi', 'uprava-vousu-jak-casto', 'head-spa-co-to-je'], { tone: 'white', heading: 'Barber: průvodce střihem a vousy', id: 'pruvodci' }) || langGuides(['barber-guide'], { tone: 'white', id: 'pruvodci' })}
   ${faqSection([
     { q: t('hubs.barber.faqServices'), a: `${barber.map((p) => `<a href="/${p.slug}/">${esc(p.name)}</a>`).join(', ')}.` },
     faqOrder(), faqHours(), faqPrices(),
@@ -530,11 +541,13 @@ function renderServicePage(slug) {
   ${chipsNav(chips, c)}
 ${html}
 
-  ${serviceArticles(slug, { tone: 'light', heading: `Články o službě: ${p.name.toLowerCase()}`, id: 'clanky' })}
+  ${serviceArticles(slug, { tone: 'light', heading: `Články o službě: ${p.name.toLowerCase()}`, id: 'clanky' }) || serviceGuides(slug, { tone: 'light', id: 'clanky' })}
   ${finalCta({ heading: d.final.h, text: d.final.t })}`;
   return layout({
     title: p.title, description: p.description, path: `/${p.slug}/`, body,
     cta: stickyFor(slug, price),
+    pageType: 'service',
+    priceFromValue: groupMin(p.groups.filter((id) => !['zdobeni', 'ostatni'].includes(id))),
     schema: [(abs) => breadcrumbSchema(trail, abs), serviceSchema(p)],
   });
 }
@@ -548,7 +561,7 @@ export function servicePage(slug) {
 export function cenik() {
   const trail = [{ name: t('nav.cenik'), href: '/cenik/' }];
   const groups = getPriceGroups();
-  const chips = groups.map((g) => `<a href="#cenik-${g.id}">${esc(g.title)}</a>`).join('');
+  const chips = `${groups.map((g) => `<a href="#cenik-${g.id}">${esc(g.title)}</a>`).join('')}<a href="/caste-dotazy/">${esc(t('footer.faq'))}</a>`;
   const area = (a) => {
     const list = groups.filter((g) => g.area === a);
     const meta = priceAreas.find((x) => x.id === a);
@@ -575,7 +588,7 @@ export function cenik() {
   ${area('beauty')}
   ${area('barber')}
   ${faqSection(cenikAnswers(), { tone: 'white', heading: t('cenik.answersHeading'), eyebrow: t('cenik.answersEyebrow'), id: 'rychle-odpovedi' })}
-  ${articles(['kolik-stoji-gelove-nehty-praha', 'manikura-cena-praha-2', 'pansky-strih-praha-2-cena', 'sundani-gelovych-nehtu'], { tone: 'light', heading: 'Ceny podrobně v článcích', id: 'pruvodci' })}
+  ${articles(['kolik-stoji-gelove-nehty-praha', 'manikura-cena-praha-2', 'pansky-strih-praha-2-cena', 'pedikura-cena-praha-2', 'sundani-gelovych-nehtu'], { tone: 'light', heading: 'Ceny podrobně v článcích', id: 'pruvodci' }) || langGuides(null, { tone: 'light', id: 'pruvodci' })}
   ${faqSection([faqOrder(), faqHours(), faqWhere()], { tone: 'light' })}
   ${finalCta({ heading: t('cenik.cta') })}`;
   return layout({
@@ -650,5 +663,5 @@ export function notFound() {
       <div class="btn-row"><a class="btn btn--light" href="/">${t('notFound.home')}</a><a class="btn btn--ghost" href="/cenik/">${t('nav.cenik')}</a>${btnBook()}</div>
     </div>
   </section>`;
-  return layout({ title: t('notFound.title'), description: t('notFound.description'), path: '/404.html', body, robots: 'noindex' });
+  return layout({ title: t('notFound.title'), description: t('notFound.description'), path: '/404.html', body, robots: 'noindex', pageType: '404' });
 }

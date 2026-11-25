@@ -82,8 +82,8 @@ export const contentDe = {
   'gelove-akrylove-nehty-praha-2': {
     name: `Gel- und Acrylnägel`,
     cardText: `Neue Nägel mit Farbe, Auffüllen und Gel X. Nail Art nach Wunsch.`,
-    title: `Gel- und Acrylnägel Prag 2 | ICONO STUDIO`,
-    description: `Modellage von Gel-, Acryl- und Gel-X-Nägeln in der Bělehradská 77 in Prag 2. Neue Nägel mit Farbe ab 650 CZK, Auffüllen ab 590 CZK. Nail Art nach Wunsch.`,
+    title: `Gelnägel & Acrylnägel Prag 2 · ab 590 CZK | ICONO STUDIO`,
+    description: `Gelnägel, Acrylnägel & Gel X im Nagelstudio Prag 2 (Bělehradská 77): neue Nägel mit Farbe 650 CZK, Auffüllen 590 CZK. Online-Termin buchen.`,
     h1: `Gel- und Acrylnägel Prag 2`, eyebrow: `Nails · Bělehradská 77`,
     lead: `Modellage von Gel-, Acryl- und Gel-X-Nägeln mit Farbe. Neue Nägel ab 650 CZK, Auffüllen ab 590 CZK, dazu ein Vorteilspaket mit Hand-Spa.`,
     imageAlt: `Gelnägel in verschiedenen Formen – eckig, rund, oval, Mandel und Coffin`,

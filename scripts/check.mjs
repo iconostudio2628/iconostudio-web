@@ -9,6 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { servicePagesBase } from '../src/content.mjs';
 import { posts } from '../src/blog.mjs';
+import { allGuides, guidesIndexPath } from '../src/guides.mjs';
 import { allItems, site, promo } from '../src/data.mjs';
 import { LANGS, LANG_META, pathFor, fileFor, routeKeys } from '../src/i18n/index.mjs';
 import { translationGaps } from '../src/i18n/coverage.mjs';
@@ -163,7 +164,7 @@ function checkFaqSchema(f, html) {
 const text100 = (m) => decode(m.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).split(/\s+/).filter(Boolean).slice(0, 220).join(' ');
 // ---- blog (Czech only): same hygiene as the pages, plus amounts-in-prose against the price list ----
 console.log('\n── blog ──');
-for (const f of ['blog/index.html', 'caste-dotazy/index.html', ...posts.map((p) => `blog/${p.slug}/index.html`)]) {
+for (const f of ['blog/index.html', ...posts.map((p) => `blog/${p.slug}/index.html`)]) {
   const html = await readFile(join(root, f), 'utf8');
   const title = decode((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '');
   const desc = decode((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
@@ -227,7 +228,8 @@ for (const lang of LANGS) for (const key of keys) {
   if (lang === 'cs') for (const slug of toBlog) if (inbound.has(slug)) inbound.get(slug).add(f);
   if (lang === 'cs' && serviceKeys.has(key) && !toBlog.some((s) => s)) warn(f, 'service page links to no blog article');
   if (!html.match(/<footer[\s\S]*href="\/blog\/"/)) warn(f, 'footer has no blog link');
-  if (!html.match(/<footer[\s\S]*href="\/caste-dotazy\/"/)) warn(f, 'footer has no FAQ-hub link');
+  if (!html.match(new RegExp(`<footer[\\s\\S]*href="${pathFor('faq', lang)}"`))) warn(f, 'footer has no FAQ-hub link');
+  if (lang !== 'cs' && !html.match(new RegExp(`<footer[\\s\\S]*href="${guidesIndexPath(lang)}"`))) warn(f, `footer has no ${lang} guides link`);
   checkFaqSchema(f, html);
 }
 for (const p of posts) {
@@ -249,6 +251,68 @@ for (const p of posts) {
 }
 const inCount = [...inbound].map(([s, set]) => `${s}:${set.size}`).join('  ');
 console.log(`\ninbound links per article → ${inCount}`);
+
+console.log('\n── guides (en/de) ──');
+const guideFiles = [
+  ...['en', 'de'].map((l) => ({ lang: l, file: fileFor(guidesIndexPath(l)), isIndex: true, guide: null })),
+  ...allGuides().map((g) => ({ lang: g.lang, file: fileFor(g.url), isIndex: false, guide: g })),
+];
+for (const { lang, file: f, isIndex, guide } of guideFiles) {
+  if (!(await exists(join(root, f)))) { warn(f, 'missing guide – run npm run build'); continue; }
+  const html = await readFile(join(root, f), 'utf8');
+  const title = decode((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '');
+  const desc = decode((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
+  const main = (html.match(/<main[\s\S]*?<\/main>/) || [''])[0];
+  const spaced = decode(main.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, '¦')).replace(/\s+/g, ' ');
+  const text = decode(main.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  const words = text ? text.split(' ').length : 0;
+  if (!html.includes(`<html lang="${LANG_META[lang].htmlLang}"`)) warn(f, 'wrong <html lang>');
+  if (title.length < 30 || title.length > 60) warn(f, `title length ${title.length}: “${title}”`);
+  if (desc.length < 120 || desc.length > 160) warn(f, `description length ${desc.length}: “${desc}”`);
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) warn(f, 'not exactly one <h1>');
+  if (words < (isIndex ? 250 : 800)) warn(f, `only ${words} words`);
+  if (/\bKč\b/.test(text)) warn(f, 'contains “Kč” (use CZK)');
+  const left = text.replace(CZECH_OK, '').match(CZECH_ONLY);
+  if (left) warn(f, `leftover Czech characters (${[...new Set(left)].join('')}) in guide`);
+  for (const m of spaced.matchAll(/(\d[\d.,  ]*\d|\d)\s?(Kč|CZK)/g)) {
+    const n = Number(m[1].replace(/\D/g, ''));
+    if (!priceNumbers.has(n) && !derived.has(n)) warn(f, `amount ${m[0]} is not in the price list`);
+  }
+  if (!isIndex) {
+    if (!html.includes('post-tldr')) warn(f, 'no summary box');
+    if (!/<table/.test(html)) warn(f, 'no comparison table');
+    if (!/<svg/.test(main)) warn(f, 'no chart');
+    if (!/<img /.test(main)) warn(f, 'no image');
+    if (!html.includes('"@type":"BlogPosting"')) warn(f, 'no BlogPosting JSON-LD');
+    for (const m of main.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+      const n = decode(m[1].replace(/<[^>]+>/g, ' ')).split(/\s+/).filter(Boolean).length;
+      if (n > 75) warn(f, `paragraph with ${n} words`);
+    }
+    for (const sv of guide.pair.services) {
+      const svHtml = await readFile(join(root, fileFor(pathFor(sv, lang))), 'utf8');
+      if (!svHtml.includes(`href="${guide.url}"`)) warn(f, `service page ${pathFor(sv, lang)} does not link to guide`);
+    }
+  }
+  if (!html.includes(`<link rel="canonical" href="${site.url}/${f.replace('index.html', '')}"`)) warn(f, 'missing/wrong canonical');
+  checkFaqSchema(f, html);
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(m[1]); } catch { warn(f, 'invalid JSON-LD'); }
+  }
+  for (const tag of html.matchAll(/<a\b[^>]*>/g)) {
+    const m = tag[0].match(/\bhref="(\/[^"#?]*)(?:#([^"]*))?"/);
+    if (!m) continue;
+    const [, path, hash] = m;
+    const isSwitch = tag[0].includes('hreflang=');
+    const target = path.endsWith('/') ? join(root, path, 'index.html') : join(root, path);
+    if (!(await exists(target))) { warn(f, `broken link ${path}`); continue; }
+    if (hash && path.endsWith('/')) {
+      const dest = await readFile(target, 'utf8');
+      if (!dest.includes(`id="${hash}"`)) warn(f, `missing anchor ${path}#${hash}`);
+    }
+    if (path.endsWith('/') && !path.startsWith(`/${lang}/`) && !path.startsWith('/blog/') && !isSwitch) warn(f, `link leaves ${lang} site: ${path}`);
+  }
+  console.log(`${f.padEnd(52)} words ${String(words).padStart(5)}  title ${title.length}  desc ${desc.length}`);
+}
 
 // ---- “Naše práce” carousel: 9 real photos on home and the nail hub, each with a descriptive alt ----
 for (const lang of LANGS) for (const key of ['home', 'nails']) {

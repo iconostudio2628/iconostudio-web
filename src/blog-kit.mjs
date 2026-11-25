@@ -7,8 +7,9 @@ import { esc } from './layout.mjs';
 
 export const NAME = 'ICONO STUDIO';
 export const PUBLISHED = '2026-10-09'; // first three articles
-export const MODIFIED = '2026-11-04'; // last content review of the whole blog (prices re-read from the ceník)
+export const MODIFIED = '2026-11-04'; // content review batch 1–2
 export const PUBLISHED_2 = '2026-11-04'; // second batch of articles
+export const PUBLISHED_3 = '2026-11-25'; // third batch + refreshed price/CTR articles
 
 /** “650 Kč” – a single amount, or `label` picks one variant of a multi-price item (e.g. 'Gellak'). */
 export const price = (id, label) => {
@@ -33,6 +34,31 @@ export const table = (caption, head, rows) => `
     <tbody>${rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
   </table>
 </div>`;
+
+/** Accessible inline SVG horizontal bar chart using real price-list data. */
+export const barChart = (id, title, caption, items) => {
+  const max = Math.max(...items.map((x) => x.value), 1);
+  const rowH = 38;
+  const top = 12;
+  const h = top + items.length * rowH + 8;
+  const barX = 215;
+  const barW = 240;
+  const bars = items.map((it, i) => {
+    const y = top + i * rowH;
+    const w = Math.max(8, Math.round((it.value / max) * barW));
+    return `
+      <text x="0" y="${y + 18}" fill="#15130f" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600">${esc(it.label)}</text>
+      <rect x="${barX}" y="${y + 4}" width="${barW}" height="20" rx="5" fill="#d4c09e"/>
+      <rect x="${barX}" y="${y + 4}" width="${w}" height="20" rx="5" fill="#15130f"/>
+      <text x="${barX + barW + 12}" y="${y + 18}" fill="#15130f" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700">${esc(it.display)}</text>`;
+  }).join('');
+  return `
+<figure class="post-chart" role="img" aria-labelledby="${id}-title">
+  <p class="post-chart-title" id="${id}-title">${esc(title)}</p>
+  <svg viewBox="0 0 560 ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">${bars}</svg>
+  <figcaption>${esc(caption)}</figcaption>
+</figure>`;
+};
 
 // Real photographs supplied by the owner (data.mjs → photos.work / photos.studio); alt texts are UI strings.
 export const fig = (img, altKey, caption) => `

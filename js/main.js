@@ -46,19 +46,6 @@
     if (!mobileNav.hidden) { setNav(false); burger.focus(); }
   });
 
-  /* ---------- Analytics events (push to dataLayer – wire up GTM / GA4 later) ---------- */
-  window.dataLayer = window.dataLayer || [];
-  const track = (event, extra = {}) => window.dataLayer.push({ event, ...extra });
-  document.addEventListener('click', (e) => {
-    const el = e.target.closest('[data-track]');
-    if (el) track(el.dataset.track, { link_url: el.getAttribute('href') });
-  });
-  const route = document.body.dataset.route || '';
-  const lang = document.body.dataset.lang || 'cs';
-  const viewEvents = { barber: 'view_barber', nails: 'view_nails', cenik: 'view_price', kontakt: 'view_contact' };
-  if (viewEvents[route]) track(viewEvents[route], { lang });
-  else if (/-praha-2$/.test(route)) track('view_service', { service: route, lang });
-
   /* ---------- “Open now” badge – regular hours in Europe/Prague (holidays are not covered) ---------- */
   const fmt = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
   const pragueNow = () => {

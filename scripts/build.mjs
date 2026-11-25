@@ -9,6 +9,7 @@ import { site, promo, promoOver } from '../src/data.mjs';
 import { servicePagesBase } from '../src/content.mjs';
 import * as pages from '../src/pages.mjs';
 import { posts, blogPost, blogIndex } from '../src/blog.mjs';
+import { guidePairs, guidesIndex, guidePage, guidesIndexPath } from '../src/guides.mjs';
 import { faqHub } from '../src/faq-hub.mjs';
 import { promoPage } from '../src/promo.mjs';
 import { LANGS, LANG_META, setLang, pathFor, fileFor } from '../src/i18n/index.mjs';
@@ -31,6 +32,7 @@ const routes = [
   ...servicePagesBase.map((p) => ({ key: p.slug, render: () => pages.servicePage(p.slug), priority: '0.8' })),
   { key: 'cenik', render: pages.cenik, priority: '0.8' },
   { key: 'kontakt', render: pages.kontakt, priority: '0.7' },
+  { key: 'faq', render: faqHub, priority: '0.7' },
   { key: 'akce', render: promoPage, priority: '0.7' },
 ];
 
@@ -64,11 +66,19 @@ ${svc}
 ${promoOver() ? '' : `## Aktuální akce
 - [Sleva ${promo.percent} % na manikúru a pedikúru, ${czDate(promo.from)}–${czDate(promo.to)} 2026](${u(promo.path)}): ${promo.percent} % z ceny služeb ze skupin Manikúra a Pedikúra v ceníku, platí od pondělí ${czDate(promo.from)} do neděle ${czDate(promo.to)} 2026
 
-`}## Časté dotazy
+`}## Časté dotazy (CS / EN / DE)
 - [Časté dotazy: nehty, pedikúra, řasy a barber](${u('/caste-dotazy/')}): rychlé odpovědi na ceny, doplnění, sundání gel laku, Footlogix, Head Spa a pánský střih
+- [FAQ in English](${u('/en/faq/')}): Prague 2 prices in CZK, walk-in info, Shellac vs. Gellak, Footlogix, lashes, Head Spa and barber
+- [FAQ auf Deutsch](${u('/de/faq/')}): Preise in CZK, Termine ohne Anmeldung, Gelnägel, Footlogix, Wimpern und Barber
 
-## Blog (články o cenách, nehtech, pedikúře a barber péči)
+## Blog (CS)
 ${posts.map((p) => `- [${p.h1}](${u(`/blog/${p.slug}/`)}): ${p.teaser}`).join('\n')}
+
+## Guides & Ratgeber (EN / DE)
+- [English Guides Hub](${u('/en/guides/')})
+${guidePairs.map((pair) => `- [${pair.en.h1}](${u(`${guidesIndexPath('en')}${pair.en.slug}/`)}): ${pair.en.teaser}`).join('\n')}
+- [Deutsche Ratgeber Übersicht](${u('/de/ratgeber/')})
+${guidePairs.map((pair) => `- [${pair.de.h1}](${u(`${guidesIndexPath('de')}${pair.de.slug}/`)}): ${pair.de.teaser}`).join('\n')}
 `;
 }
 
@@ -82,28 +92,44 @@ let built = 0;
 for (const lang of langs) {
   setLang(lang);
   for (const r of routes) { await write(fileFor(pathFor(r.key)), r.render()); built += 1; }
+  if (lang === 'en' || lang === 'de') {
+    await write(fileFor(guidesIndexPath(lang)), guidesIndex());
+    built += 1;
+    for (const pair of guidePairs) {
+      await write(fileFor(`${guidesIndexPath(lang)}${pair[lang].slug}/`), guidePage(pair, lang));
+      built += 1;
+    }
+  }
 }
 setLang('cs');
 await write('blog/index.html', blogIndex());
-await write('caste-dotazy/index.html', faqHub());
-built += 1;
 built += 1;
 for (const p of posts) { await write(`blog/${p.slug}/index.html`, blogPost(p.slug)); built += 1; }
 await write('404.html', pages.notFound());
 built += 1;
 
 if (site.url) {
-  const lastmod = process.env.LASTMOD || '2026-11-05'; // content date – not the build date, so unchanged pages keep a stable lastmod
+  const lastmod = process.env.LASTMOD || '2026-11-25'; // content date – not the build date, so unchanged pages keep a stable lastmod
   const entry = (r, l) => {
     const alts = LANGS.map((x) => `    <xhtml:link rel="alternate" hreflang="${LANG_META[x].htmlLang}" href="${site.url}${pathFor(r.key, x)}"/>`);
     alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}${pathFor(r.key, 'cs')}"/>`);
     return `  <url>\n    <loc>${site.url}${pathFor(r.key, l)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${r.priority}</priority>\n${alts.join('\n')}\n  </url>`;
   };
-  const blogUrls = [{ u: '/blog/', pr: '0.5', m: lastmod }, { u: '/caste-dotazy/', pr: '0.6', m: lastmod }, ...posts.map((p) => ({ u: `/blog/${p.slug}/`, pr: '0.6', m: p.modified || '2026-11-04' }))]
+  const guideIdxXml = [
+    { l: 'en', u: '/en/guides/' },
+    { l: 'de', u: '/de/ratgeber/' },
+  ].map((g) => `  <url>\n    <loc>${site.url}${g.u}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>0.6</priority>\n    <xhtml:link rel="alternate" hreflang="cs" href="${site.url}/blog/"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${site.url}/en/guides/"/>\n    <xhtml:link rel="alternate" hreflang="de" href="${site.url}/de/ratgeber/"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}/blog/"/>\n  </url>`);
+  const guidePairXml = guidePairs.flatMap((pair) => ['en', 'de'].map((l) => {
+    const own = `${guidesIndexPath(l)}${pair[l].slug}/`;
+    const enUrl = `${guidesIndexPath('en')}${pair.en.slug}/`;
+    const deUrl = `${guidesIndexPath('de')}${pair.de.slug}/`;
+    return `  <url>\n    <loc>${site.url}${own}</loc>\n    <lastmod>${pair.modified}</lastmod>\n    <priority>0.7</priority>\n    <xhtml:link rel="alternate" hreflang="en" href="${site.url}${enUrl}"/>\n    <xhtml:link rel="alternate" hreflang="de" href="${site.url}${deUrl}"/>\n    <xhtml:link rel="alternate" hreflang="cs" href="${site.url}/blog/"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}${enUrl}"/>\n  </url>`;
+  }));
+  const blogUrls = [{ u: '/blog/', pr: '0.6', m: lastmod }, ...posts.map((p) => ({ u: `/blog/${p.slug}/`, pr: '0.6', m: p.modified || '2026-11-04' }))]
     .map((x) => `  <url>\n    <loc>${site.url}${x.u}</loc>\n    <lastmod>${x.m}</lastmod>\n    <priority>${x.pr}</priority>\n  </url>`);
   await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...LANGS.flatMap((l) => routes.map((r) => entry(r, l))), ...blogUrls].join('\n')}
+${[...LANGS.flatMap((l) => routes.map((r) => entry(r, l))), ...guideIdxXml, ...guidePairXml, ...blogUrls].join('\n')}
 </urlset>
 `);
   // Everything is open to crawlers; search-answer bots are named on purpose so the intent is explicit.

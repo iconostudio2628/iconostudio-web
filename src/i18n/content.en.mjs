@@ -82,8 +82,8 @@ export const contentEn = {
   'gelove-akrylove-nehty-praha-2': {
     name: `Gel & acrylic nails`,
     cardText: `New nails with colour, refills and Gel X. Nail art as you like.`,
-    title: `Gel & Acrylic Nails Prague 2 | ICONO STUDIO`,
-    description: `Gel, acrylic and Gel X nail sculpting at Bělehradská 77 in Prague 2. New nails with colour from 650 CZK, refills from 590 CZK. Nail art on request.`,
+    title: `Gel & Acrylic Nails Prague 2 · from 590 CZK | ICONO`,
+    description: `Gel, acrylic and Gel X nail extensions in Prague 2 near I. P. Pavlova: new nails with colour 650 CZK, refills 590 CZK, Gel X 650 CZK. Book online.`,
     h1: `Gel & Acrylic Nails Prague 2`, eyebrow: `Nails · Bělehradská 77`,
     lead: `Sculpting of gel, acrylic and Gel X nails with colour. New nails from 650 CZK, refills from 590 CZK, plus a value package with hand spa.`,
     imageAlt: `Gel nails in different shapes – square, round, oval, almond and coffin`,

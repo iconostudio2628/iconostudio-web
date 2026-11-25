@@ -405,7 +405,7 @@ const PRICE_MIN_MAX = (() => {
   return `${Math.min(...all)}–${Math.max(...all)} CZK`;
 })();
 
-export function localBusinessSchema(absolute) {
+export function localBusinessSchema(absolute, { includeReviews = false } = {}) {
   const sameAs = [site.instagram, site.facebook, site.googleBusinessUrl].filter(Boolean);
   const obj = {
     '@context': 'https://schema.org',
@@ -438,7 +438,10 @@ export function localBusinessSchema(absolute) {
     currenciesAccepted: 'CZK',
     knowsLanguage: ['cs', 'en', 'de'],
     slogan: site.tagline,
-    knowsAbout: ['barbershop', 'pánský střih', 'úprava vousů', 'nail salon', 'manikúra', 'gelové nehty', 'akrylové nehty', 'pedikúra', 'Footlogix', 'prodlužování řas', 'Head Spa'],
+    knowsAbout: [
+      'barbershop', 'pánský střih', 'úprava vousů', 'nail salon', 'manikúra', 'gelové nehty', 'akrylové nehty', 'pedikúra', 'Footlogix', 'prodlužování řas', 'Head Spa',
+      'men\'s haircut Prague', 'gel nails Prague', 'Nagelstudio Prag', 'Herrenhaarschnitt Prag',
+    ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: t('schema.catalog'),
@@ -448,6 +451,15 @@ export function localBusinessSchema(absolute) {
       })),
     },
   };
+  if (includeReviews && site.reviews && site.reviews.length) {
+    obj.review = site.reviews.map((r) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: r.author },
+      reviewRating: { '@type': 'Rating', ratingValue: String(r.stars || 5), bestRating: '5' },
+      reviewBody: r.text,
+      inLanguage: r.lang || 'cs',
+    }));
+  }
   if (site.url) {
     obj.url = absolute('/');
     obj.logo = absolute('/images/logo-black.png');
@@ -530,27 +542,67 @@ const stickyBar = (cta) => `
     </div>
   </nav>`;
 
+const consentBanner = () => `
+  <aside class="cookie-banner" id="cookie-consent" data-consent-banner role="dialog" aria-modal="false" aria-labelledby="cookie-consent-title" aria-label="${esc(t('consent.aria'))}" hidden>
+    <div class="cookie-banner-head">
+      <p class="cookie-banner-title" id="cookie-consent-title">${esc(t('consent.title'))}</p>
+      <p class="cookie-banner-text">${esc(t('consent.text'))}</p>
+    </div>
+    <div class="cookie-banner-panel" id="cookie-consent-panel" data-consent-panel hidden>
+      <label class="cookie-opt is-locked">
+        <input type="checkbox" checked disabled>
+        <span><strong>${esc(t('consent.necessary'))}</strong><small>${esc(t('consent.necessaryDesc'))}</small></span>
+      </label>
+      <label class="cookie-opt" for="consent-analytics">
+        <input type="checkbox" id="consent-analytics" data-consent-analytics checked>
+        <span><strong>${esc(t('consent.analytics'))}</strong><small>${esc(t('consent.analyticsDesc'))}</small></span>
+      </label>
+      <label class="cookie-opt" for="consent-marketing">
+        <input type="checkbox" id="consent-marketing" data-consent-marketing>
+        <span><strong>${esc(t('consent.marketing'))}</strong><small>${esc(t('consent.marketingDesc'))}</small></span>
+      </label>
+      <div class="cookie-panel-actions">
+        <button type="button" class="btn btn--light btn--sm" data-consent-save>${esc(t('consent.save'))}</button>
+      </div>
+    </div>
+    <div class="cookie-banner-actions">
+      <button type="button" class="btn btn--light btn--sm" data-consent-accept>${esc(t('consent.acceptAll'))}</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-consent-reject>${esc(t('consent.rejectAll'))}</button>
+      <button type="button" class="cookie-settings-btn" data-consent-toggle aria-expanded="false" aria-controls="cookie-consent-panel">${esc(t('consent.settings'))}</button>
+    </div>
+  </aside>`;
+
 /* ---------- page shell ---------- */
 // `path` is the Czech path of the page (the route key); the language-specific URL is derived from it.
-export function layout({ title, description, path, body, robots, schema = [], bodyClass = '', preload = null, home = false, cta = null, selfCanonical = false, ogType = 'website', scripts = [] }) {
+export function layout({ title, description, path, body, robots, schema = [], bodyClass = '', preload = null, home = false, cta = null, selfCanonical = false, ogType = 'website', scripts = [], alternatesOverride = null, pageType = '', priceFromValue = 0, articleSlug = '', articleCategory = '' }) {
   const l = getLang();
   const meta = LANG_META[l];
   const key = keyForCsPath(path);
   const own = key ? pathFor(key) : path;
   const absolute = (p) => `${site.url}${p}`;
   const canonical = site.url && (key || selfCanonical) ? `<link rel="canonical" href="${absolute(own)}">` : '';
-  const alternates = site.url && key
-    ? `${LANGS.map((x) => `<link rel="alternate" hreflang="${LANG_META[x].htmlLang}" href="${absolute(pathFor(key, x))}">`).join('\n  ')}\n  <link rel="alternate" hreflang="x-default" href="${absolute(pathFor(key, 'cs'))}">`
-    : '';
+  const alternates = site.url && alternatesOverride
+    ? `${alternatesOverride.items.map((x) => `<link rel="alternate" hreflang="${x.hreflang}" href="${absolute(x.href)}">`).join('\n  ')}\n  <link rel="alternate" hreflang="x-default" href="${absolute(alternatesOverride.xDefault)}">`
+    : (site.url && key
+      ? `${LANGS.map((x) => `<link rel="alternate" hreflang="${LANG_META[x].htmlLang}" href="${absolute(pathFor(key, x))}">`).join('\n  ')}\n  <link rel="alternate" hreflang="x-default" href="${absolute(pathFor(key, 'cs'))}">`
+      : '');
   const ogUrl = site.url && (key || selfCanonical) ? `<meta property="og:url" content="${absolute(own)}">` : '';
   const ogAlt = LANGS.filter((x) => x !== l).map((x) => `<meta property="og:locale:alternate" content="${LANG_META[x].locale}">`).join('\n  ');
   const ogImage = site.url ? absolute('/images/og-image.png') : '/images/og-image.png';
   const faq = faqSchema();
-  const schemas = [localBusinessSchema(absolute), ...(home && site.url ? [websiteSchema(absolute)] : []), ...schema.map((s) => (typeof s === 'function' ? s(absolute) : s)), ...(faq ? [faq(absolute)] : [])];
+  const schemas = [localBusinessSchema(absolute, { includeReviews: home }), ...(home && site.url ? [websiteSchema(absolute)] : []), ...schema.map((s) => (typeof s === 'function' ? s(absolute) : s)), ...(faq ? [faq(absolute)] : [])];
   const isActive = (href) => (href === path ? ' aria-current="page"' : '');
   const pages = getServicePages();
   const inServices = pages.some((p) => path === `/${p.slug}/`) || path === '/nail-studio-praha-2/' || path === '/barbershop-praha-2/';
   const groups = menuGroups();
+  const bodyData = [
+    `data-route="${key || ''}"`,
+    `data-lang="${l}"`,
+    pageType ? `data-page-type="${esc(pageType)}"` : '',
+    priceFromValue ? `data-price-from="${Number(priceFromValue)}"` : '',
+    articleSlug ? `data-article-slug="${esc(articleSlug)}"` : '',
+    articleCategory ? `data-article-category="${esc(articleCategory)}"` : '',
+  ].filter(Boolean).join(' ');
 
   const html = `<!DOCTYPE html>
 <html lang="${meta.htmlLang}"${promoOver() ? ' class="promo-over"' : ''}>
@@ -558,6 +610,36 @@ export function layout({ title, description, path, body, robots, schema = [], bo
   <meta charset="utf-8">
   <script>if(Date.now()>=${Date.parse(promo.endsAt)})document.documentElement.classList.add('promo-over')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', true);
+  gtag('set', 'linker', { domains: ['icono-studio.cz', 'iconostudio.setmore.com'] });
+  try {
+    var __ic = JSON.parse(localStorage.getItem('icono_consent_v1') || 'null');
+    if (__ic && typeof __ic === 'object') {
+      gtag('consent', 'update', {
+        analytics_storage: __ic.analytics ? 'granted' : 'denied',
+        ad_storage: __ic.marketing ? 'granted' : 'denied',
+        ad_user_data: __ic.marketing ? 'granted' : 'denied',
+        ad_personalization: __ic.marketing ? 'granted' : 'denied'
+      });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5LQGCHTJ"></script>
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   ${robots ? `<meta name="robots" content="${robots}">` : '<meta name="robots" content="index, follow, max-image-preview:large">'}
@@ -588,7 +670,7 @@ export function layout({ title, description, path, body, robots, schema = [], bo
   ${[].concat(preload || []).map((p) => `<link rel="preload" as="image" href="${p.href}"${p.srcset ? ` imagesrcset="${p.srcset}" imagesizes="${p.sizes || '100vw'}"` : ''}${p.media ? ` media="${p.media}"` : ''} fetchpriority="high">`).join('\n  ')}
   ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n  ')}
 </head>
-<body class="${bodyClass}" data-route="${key || ''}" data-lang="${l}">
+<body class="${bodyClass}" ${bodyData}>
   <a class="skip-link" href="#main">${t('skip')}</a>
 ${promoBar()}
   <header class="site-header" data-header>
@@ -660,8 +742,9 @@ ${body}
         <a href="/nail-studio-praha-2/">${t('hubs.nails.crumb')}</a>
         <a href="/barbershop-praha-2/">${t('hubs.barber.crumb')}</a>
         ${nav.map((n) => `<a href="${n.href}">${t(n.key)}</a>`).join('')}
+        ${l !== 'cs' ? `<a href="${l === 'en' ? '/en/guides/' : '/de/ratgeber/'}">${l === 'en' ? 'Guides' : 'Ratgeber'}</a>` : ''}
         <a href="/blog/"${l === 'cs' ? '' : ' hreflang="cs" lang="cs"'}>${t('footer.blog')}</a>
-        <a href="/caste-dotazy/"${l === 'cs' ? '' : ' hreflang="cs" lang="cs"'}>${t('footer.faq')}</a>
+        <a href="/caste-dotazy/">${t('footer.faq')}</a>
         <a href="${promo.path}" data-promo-live>${t('promo.footer')}</a>
         <p class="footer-title footer-title--gap">${t('footer.order')}</p>
         <a href="${links.book}" target="_blank" rel="noopener" data-track="click_book">${t('btn.book')}</a>
@@ -674,15 +757,20 @@ ${body}
     </div>
     <div class="wrap footer-bottom">
       <span>© ${new Date().getFullYear()} ${site.name} · ${t('legal.ico')} ${site.ico}</span>
-      <a class="credit" href="https://matejboska.cz" target="_blank" rel="noopener">DESIGN byboshka</a>
+      <div class="footer-bottom-links">
+        <button type="button" class="cookie-manage" data-consent-open>${esc(t('consent.manage'))}</button>
+        <a class="credit" href="https://matejboska.cz" target="_blank" rel="noopener">DESIGN byboshka</a>
+      </div>
     </div>
   </footer>
 
   ${stickyBar(cta)}
+  ${consentBanner()}
 
   <script src="/js/gsap.min.js" defer></script>
   <script src="/js/ScrollTrigger.min.js" defer></script>
   <script src="/js/main.js" defer></script>
+  <script src="/js/consent.js" defer></script>
   <script src="/js/cta.js" defer></script>
   ${scripts.map((src) => `<script src="${src}" defer></script>`).join('\n  ')}
 </body>

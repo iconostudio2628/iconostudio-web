@@ -30,7 +30,7 @@ export default {
   },
   crumbs: { home: `Home`, aria: `Breadcrumb` },
   footer: {
-    servicesAria: `Services in the footer`, linksAria: `Footer links`, services: `Services`, web: `Site`, order: `Book`, blog: `Blog (in Czech)`, faq: `FAQ (in Czech)`, review: `Write a Google review`,
+    servicesAria: `Services in the footer`, linksAria: `Footer links`, services: `Services`, web: `Site`, order: `Book`, blog: `Blog (in Czech)`, faq: `FAQ`, review: `Write a Google review`,
   },
 
   days: { weekdays: `Mon–Fri`, sat: `Sat`, sun: `Sun` },
@@ -170,8 +170,8 @@ export default {
     choose: `What to choose?`,
     nails: {
       crumb: `Nail studio`,
-      title: `Nail Salon Prague 2 | Manicure & Pedicure | ICONO STUDIO`,
-      description: `Nail salon near I. P. Pavlova, Bělehradská 643/77, Prague 2: manicure, gel nails, pedicure, lashes, brows and Head Spa. Online booking.`,
+      title: `Nail Salon Prague 2 · Manicure & Gel Nails | ICONO STUDIO`,
+      description: `Nail salon near I. P. Pavlova, Bělehradská 77, Prague 2: manicure from 350 CZK, gel nails from 590 CZK, pedicure 520 CZK, lashes & Head Spa. Book online.`,
       eyebrow: `Nails & beauty · Bělehradská 77`,
       h1: `Nail salon & nail studio Prague 2`,
       lead: `Manicure, gel and acrylic nails, pedicure, eyelash extensions, brows and Head Spa in one place – at Bělehradská 77 in Vinohrady.`,
@@ -180,7 +180,7 @@ export default {
       introHeading: `Nails and beauty in Vinohrady`,
       intro: [
         `Looking for a nail salon in Prague? At ICONO STUDIO, Bělehradská 643/77 in Prague 2 near I. P. Pavlova, we care for nails, lashes, brows and skin. From a classic manicure through gel and acrylic nails to pedicure with Footlogix products – every service has its own page with a description, options and prices.`,
-        `Not sure which service to choose? Browse the sections below or give us a call. Current prices are in the <a href="/cenik/">price list</a>.`,
+        `Not sure which service to choose? Browse the sections below or give us a call. Current prices are in the <a href="/cenik/">price list</a> and quick answers in our <a href="/caste-dotazy/">FAQ</a>.`,
       ],
       nailsHeading: `Manicure, nails and pedicure`,
       nailsPrices: `Nail prices`,
@@ -196,8 +196,8 @@ export default {
     },
     barber: {
       crumb: `Barbershop`,
-      title: `Barber Prague 2 near I. P. Pavlova | ICONO STUDIO`,
-      description: `Barber near I. P. Pavlova, Prague 2: men's haircuts (Classic Cut 640 CZK), beard trims 420 CZK, hair wash, men's skincare. Prices, book online.`,
+      title: `Barbershop Prague 2 near I. P. Pavlova · 640 CZK | ICONO`,
+      description: `Barber near I. P. Pavlova, Bělehradská 77, Prague 2: Classic Cut 640 CZK, beard trim 420 CZK, VIP Cut 990 CZK. Open Mon–Sat, book online.`,
       eyebrow: `Barber · Bělehradská 77`,
       h1: `Barber Prague 2 near I. P. Pavlova`,
       lead: `Men's haircuts, beard trims, hair wash and men's skincare at Bělehradská 643/77 in Prague 2 – Vinohrady. Book online or call.`,
@@ -205,7 +205,7 @@ export default {
       introHeading: `A barber in central Prague 2`,
       intro: [
         `ICONO STUDIO is a modern barber and barbershop in Prague 2, close to I. P. Pavlova metro on Bělehradská. A men's haircut, a haircut combined with a beard trim or a beard trim on its own – choose the service according to what you need right now. Every cut comes with styling and a finishing balm or cologne.`,
-        `The barbershop is part of one studio together with the nail studio, so both halves of the brand meet under one roof. You will find the nail and beauty services on the <a href="/nail-studio-praha-2/">Nail studio</a> page.`,
+        `The barbershop is part of one studio together with the nail studio, so both halves of the brand meet under one roof. You will find the nail and beauty services on the <a href="/nail-studio-praha-2/">Nail studio</a> page and all rates in our <a href="/cenik/">price list</a>.`,
       ],
       servicesEyebrow: `Barber services`,
       servicesHeading: `Haircuts, beards and care`,
@@ -217,13 +217,13 @@ export default {
       ],
       teaser: `Barber prices at a glance`,
       faqServices: `Which barber services do you offer?`,
-      cta: `Time for a cut? Message us.`,
+      cta: `Time for a cut? Book online.`,
     },
   },
 
   cenik: {
-    title: `Price List: Nail Salon & Barber Prague 2 | ICONO STUDIO`,
-    description: `Prices at ICONO STUDIO, Prague 2: manicure, gel nails, pedicure, lashes, brows, Head Spa, men's haircuts and beards. All prices in CZK, book online.`,
+    title: `Price List Prague 2: Nail Salon & Barber | ICONO STUDIO`,
+    description: `Prices at ICONO STUDIO, Prague 2: manicure from 350 CZK, gel nails 650 CZK, pedicure 520 CZK, men's haircut 640 CZK, lashes & Head Spa. Book online.`,
     h1: `ICONO STUDIO price list`,
     lead: `An overview of all services and prices: manicure, nails, pedicure, nail art, lashes, brows, Head Spa and barber. Prices are in Czech crowns (CZK); every service links to full details.`,
     chipsAria: `Quick navigation in the price list`,
@@ -261,6 +261,22 @@ export default {
     h1: `Page not found`,
     lead: `We couldn't find that page. Head back to the home page, check the price list, or book straight away.`,
     home: `Back to the home page`,
+  },
+  consent: {
+    aria: `Cookie preferences and analytics consent`,
+    title: `Privacy & analytics preferences`,
+    text: `We use essential technical storage for the site to work and, with your consent, Google Analytics to understand which services and guides lead to bookings.`,
+    acceptAll: `Accept all`,
+    rejectAll: `Necessary only`,
+    settings: `Settings`,
+    save: `Save preferences`,
+    manage: `Cookie settings`,
+    necessary: `Necessary`,
+    necessaryDesc: `Stores your consent choice and keeps core site functionality working. Always active.`,
+    analytics: `Analytics (GA4)`,
+    analyticsDesc: `Helps us measure visits, search demand and clicks to the booking page.`,
+    marketing: `Marketing`,
+    marketingDesc: `Used for campaign attribution and conversion measurement.`,
   },
   promo,
 };

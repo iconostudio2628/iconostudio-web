@@ -5,7 +5,7 @@
 // drives the "Související články" blocks on those pages) and see (other article slugs for cross-links).
 import { site, itemById } from './data.mjs';
 import {
-  PUBLISHED_2, MODIFIED, price, priceFrom, dateCs, table, figNail, fig, where,
+  PUBLISHED_2, PUBLISHED_3, MODIFIED, price, priceFrom, dateCs, table, figNail, fig, where,
 } from './blog-kit.mjs';
 
 export const posts2 = [
@@ -14,11 +14,12 @@ export const posts2 = [
     slug: 'kolik-stoji-gelove-nehty-praha',
     category: 'ceny',
     published: PUBLISHED_2,
+    modified: PUBLISHED_3,
     services: ['gelove-akrylove-nehty-praha-2'],
-    see: ['sundani-gelovych-nehtu', 'gel-nebo-akryl-gel-x', 'manikura-cena-praha-2'],
+    see: ['pece-o-nehty-po-sundani-gelu', 'gel-lak-vs-gelove-nehty', 'sundani-gelovych-nehtu'],
     keyword: ['kolik stojí gelové nehty'],
-    title: 'Kolik stojí gelové nehty: ceny v Praze 2 | ICONO STUDIO',
-    description: 'Kolik stojí gelové nehty v Praze 2? Nové nehty, doplnění, Gel X, zdobení i sundání: konkrétní ceny z ceníku u I. P. Pavlova. Rezervace online.',
+    title: 'Kolik stojí gelové nehty? 590–650 Kč | ICONO STUDIO',
+    description: 'Kolik stojí gelové nehty v Praze 2? Nové nehty 650 Kč, doplnění 590 Kč, Gel X 650 Kč. Kompletní ceník zdobení a sundání u I. P. Pavlova.',
     h1: 'Kolik stojí gelové nehty v Praze 2: nové nehty, doplnění, zdobení i sundání',
     crumb: 'Kolik stojí gelové nehty',
     teaser: 'Nové nehty, doplnění, Gel X, zdobení a sundání: všechny ceny na jednom místě a vysvětlení, z čeho se výsledná cena skládá.',
@@ -28,7 +29,7 @@ export const posts2 = [
     sources: [],
     body: () => `
 <p>Kolik stojí gelové nehty v Praze 2? V ICONO STUDIO stojí nové gelové nebo akrylové nehty s barvou ${price('mod-nove')}, doplnění ${price('mod-dopl')} a Gel X ${price('mod-gelx')}. Zdobení, extra dlouhé nehty a sundání se počítají zvlášť, proto níže rozepisujeme, z čeho se konečná cena skládá.</p>
-<p>Ceny jsou z aktuálního ceníku na Bělehradské 643/77 u I. P. Pavlova a platí k ${dateCs(MODIFIED)}.</p>
+<p>Ceny jsou z aktuálního ceníku na Bělehradské 643/77 u I. P. Pavlova a platí k ${dateCs(PUBLISHED_3)}. Pokud váháte mezi modelací a gel lakem, podívejte se na <a href="/blog/gel-lak-vs-gelove-nehty/">srovnání gel laku a gelových nehtů</a>.</p>
 
 <h2>Kolik stojí nové gelové nehty a doplnění?</h2>
 <p>Cena modelace se liší hlavně tím, jestli děláte nové nehty, nebo doplnění už hotových. Doplnění je levnější než nový set.</p>
@@ -90,11 +91,12 @@ ${where()}`,
     slug: 'sundani-gelovych-nehtu',
     category: 'nehty',
     published: PUBLISHED_2,
+    modified: PUBLISHED_3,
     services: ['gelove-akrylove-nehty-praha-2', 'manikura-praha-2'],
-    see: ['kolik-stoji-gelove-nehty-praha', 'shellac-vs-gellak', 'gel-nebo-akryl-gel-x'],
+    see: ['pece-o-nehty-po-sundani-gelu', 'kolik-stoji-gelove-nehty-praha', 'shellac-vs-gellak'],
     keyword: ['sundání gelových nehtů'],
-    title: 'Sundání gelových nehtů: cena a postup | ICONO STUDIO',
-    description: 'Sundání gelových nehtů v Praze 2: cena odstranění umělých nehtů, Shellacu a Gellaku, proč je nestrhávat doma a jak to ve studiu probíhá. Rezervace online.',
+    title: 'Sundání gelových nehtů: 150–250 Kč | ICONO STUDIO',
+    description: 'Sundání gelových nehtů v Praze 2: umělé nehty 250 Kč, Gellak 150 Kč, CND Shellac 200 Kč. Jak odstranění probíhá a proč nehty nestrhávat doma.',
     h1: 'Sundání gelových nehtů: cena, postup a proč je nestrhávat doma',
     crumb: 'Sundání gelových nehtů',
     teaser: 'Kolik stojí odstranění umělých nehtů, Shellacu a Gellaku, čím se liší postup a co dělat, když se nehet zvedá.',
@@ -146,7 +148,7 @@ ${figNail(4, 'Gelové nehty s černou francií a 3D zdobením z nail salonu ICON
   <li>Na kůžičku pravidelně používejte olejíček.</li>
   <li>Při úklidu a mytí nádobí noste rukavice.</li>
   <li>Nehty nepoužívejte jako nástroj (otevírání plechovek, odlepování nálepek).</li>
-  <li>Pokud chcete nehty jen upravit a nalakovat, zvolte <a href="/manikura-praha-2/">manikúru</a>, nebo nenabarvenou klasiku.</li>
+  <li>Pokud chcete nehty jen upravit a nalakovat, zvolte <a href="/manikura-praha-2/">manikúru</a>, nebo nenabarvenou klasiku. Celý postup regenerace popisuje článek <a href="/blog/pece-o-nehty-po-sundani-gelu/">péče o nehty po sundání gelových nehtů</a>.</li>
 </ul>
 
 <h2>Kdy je čas na sundání nebo doplnění?</h2>
@@ -167,8 +169,9 @@ ${where()}`,
     slug: 'gel-nebo-akryl-gel-x',
     category: 'nehty',
     published: PUBLISHED_2,
+    modified: PUBLISHED_3,
     services: ['gelove-akrylove-nehty-praha-2'],
-    see: ['kolik-stoji-gelove-nehty-praha', 'sundani-gelovych-nehtu', 'shellac-vs-gellak'],
+    see: ['gel-lak-vs-gelove-nehty', 'kolik-stoji-gelove-nehty-praha', 'sundani-gelovych-nehtu'],
     keyword: ['gel nebo akryl'],
     title: 'Gel nebo akryl: rozdíl, výběr a Gel X | ICONO STUDIO',
     description: 'Gel nebo akryl? Srovnání materiálů, pro koho se hodí, co je Gel X a kolik stojí nové nehty v Praze 2. Tabulka a rozhodovací seznam z nail salonu.',
@@ -215,7 +218,7 @@ ${figNail(2, 'Mandlové nehty s 3D mašlemi z nail salonu ICONO STUDIO.')}
   <li><strong>Umělé nehty zkoušíte poprvé a chcete lehký pocit:</strong> gel, případně Gel X.</li>
   <li><strong>Pracujete rukama, chcete delší nebo výraznější tvar:</strong> akryl.</li>
   <li><strong>Chcete prodloužit rychle a přirozeně:</strong> Gel X.</li>
-  <li><strong>Nechcete prodlužovat, jen barvu:</strong> manikúra s gel lakem, viz <a href="/blog/shellac-vs-gellak/">Shellac vs. Gellak</a>.</li>
+  <li><strong>Nechcete prodlužovat, jen barvu:</strong> manikúra s gel lakem, viz <a href="/blog/shellac-vs-gellak/">Shellac vs. Gellak</a> nebo <a href="/blog/gel-lak-vs-gelove-nehty/">gel lak vs. gelové nehty</a>.</li>
 </ul>
 <p>Nevíte, co vybrat? Napište nám, jak ruce používáte a jaké nehty si představujete. Poradíme materiál i tvar.</p>
 
@@ -237,11 +240,12 @@ ${where()}`,
     slug: 'manikura-cena-praha-2',
     category: 'ceny',
     published: PUBLISHED_2,
+    modified: PUBLISHED_3,
     services: ['manikura-praha-2'],
-    see: ['shellac-vs-gellak', 'sundani-gelovych-nehtu', 'kolik-stoji-gelove-nehty-praha'],
+    see: ['gel-lak-vs-gelove-nehty', 'shellac-vs-gellak', 'pece-o-nehty-po-sundani-gelu'],
     keyword: ['manikúra cena'],
-    title: 'Manikúra cena Praha 2: klasická i Gellak | ICONO STUDIO',
-    description: 'Manikúra cena v Praze 2: klasická, s Gellakem i CND Shellac, balíčky s hand spa a příplatky za zdobení. Přehled z ceníku u I. P. Pavlova. Rezervace online.',
+    title: 'Manikúra cena: 350–700 Kč (Praha 2) | ICONO STUDIO',
+    description: 'Manikúra cena v Praze 2: klasická 350 Kč, Gellak 550 Kč, CND Shellac 650 Kč, balíček s hand spa od 490 Kč. Aktuální ceník u I. P. Pavlova.',
     h1: 'Manikúra cena Praha 2: kolik stojí klasická, Gellak i CND Shellac',
     crumb: 'Manikúra: cena',
     teaser: 'Ceny klasické manikúry, Gellaku a CND Shellac, balíčků s hand spa a zdobení. A jak vybrat, co se vyplatí.',
@@ -311,11 +315,12 @@ ${where()}`,
     slug: 'head-spa-co-to-je',
     category: 'pece',
     published: PUBLISHED_2,
+    modified: PUBLISHED_3,
     services: ['head-spa-praha-2', 'panska-kosmetika-praha-2', 'kosmetika-praha-2'],
     see: ['barbershop-nebo-kadernictvi', 'pansky-strih-praha-2-cena'],
     keyword: ['head spa'],
-    title: 'Head Spa: co to je, co obsahuje a cena | ICONO STUDIO',
-    description: 'Head Spa: co to je, co obsahuje (bílý zvuk, exfoliace, asijské mytí a masáž hlavy), pro koho je a kolik stojí v Praze 2. Rezervace online u I. P. Pavlova.',
+    title: 'Head Spa: co to je, postup a cena 890 Kč | ICONO',
+    description: 'Head Spa v Praze 2 za 890 Kč: co to je, 5 kroků japonské masáže hlavy, bílý zvuk, exfoliace pokožky a regenerační olej. Rezervace online.',
     h1: 'Head Spa: co to je, co obsahuje a kolik stojí v Praze 2',
     crumb: 'Head Spa: co to je',
     teaser: 'Pět kroků péče o pokožku hlavy, pro koho je Head Spa vhodné, v čem se liší od mytí a masáže hlavy a kolik stojí.',
@@ -523,11 +528,12 @@ ${where()}`,
     slug: 'uprava-vousu-jak-casto',
     category: 'barber',
     published: PUBLISHED_2,
+    modified: PUBLISHED_3,
     services: ['uprava-vousu-praha-2', 'panske-strihy-praha-2'],
     see: ['barbershop-nebo-kadernictvi', 'pansky-strih-praha-2-cena'],
     keyword: ['úprava vousů'],
-    title: 'Úprava vousů: jak často a jaký tvar | ICONO STUDIO',
-    description: 'Úprava vousů: jak často chodit k barberovi, jak vybrat tvar podle obličeje a co obsahuje úprava a Timer. Ceny v Praze 2 u I. P. Pavlova. Rezervace online.',
+    title: 'Úprava vousů: jak často, tvar a 420 Kč | ICONO STUDIO',
+    description: 'Úprava vousů v Praze 2 za 420 Kč (Timer 200 Kč): jak často chodit k barberovi, výběr tvaru podle obličeje a domácí péče. Rezervace online.',
     h1: 'Úprava vousů: jak často chodit k barberovi a jaký tvar zvolit',
     crumb: 'Úprava vousů: jak často',
     teaser: 'Jak často upravovat vousy, jak vybrat tvar podle obličeje a čím se liší úprava vousů, Timer a VIP Cut.',

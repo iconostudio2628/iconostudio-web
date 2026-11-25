@@ -103,7 +103,17 @@
     opener = from;
     show(i);
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
-    (window.dataLayer = window.dataLayer || []).push({ event: 'gallery_open', gallery_item: i + 1 });
+    window.dataLayer = window.dataLayer || [];
+    function sendGtag() {
+      if (typeof window.gtag === 'function') window.gtag.apply(window, arguments);
+      else window.dataLayer.push(arguments);
+    }
+    sendGtag('event', 'gallery_open', {
+      gallery_item: i + 1,
+      gallery_tag: buttons[i].dataset.tag || '',
+      page_route: document.body.dataset.route || '',
+      lang: document.body.dataset.lang || 'cs',
+    });
   };
   buttons.forEach((b, i) => b.addEventListener('click', () => open(i, b)));
   dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());

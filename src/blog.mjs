@@ -5,9 +5,10 @@
 import { site } from './data.mjs';
 import { breadcrumbs, breadcrumbSchema, faqSection, finalCta, layout, btnBook, btnCall, esc } from './layout.mjs';
 import {
-  NAME, PUBLISHED, MODIFIED, price, hours, dateCs, table, fig, figNail, where,
+  NAME, PUBLISHED, MODIFIED, PUBLISHED_3, price, hours, dateCs, table, fig, figNail, where,
 } from './blog-kit.mjs';
 import { posts2 } from './blog-posts-2.mjs';
+import { posts3 } from './blog-posts-3.mjs';
 
 /* ================================================================== články */
 const postsBase = [
@@ -16,8 +17,9 @@ const postsBase = [
     slug: 'shellac-vs-gellak',
     category: 'nehty',
     published: PUBLISHED,
+    modified: PUBLISHED_3,
     services: ['manikura-praha-2', 'gelove-akrylove-nehty-praha-2'],
-    see: ['manikura-cena-praha-2', 'sundani-gelovych-nehtu', 'gel-nebo-akryl-gel-x'],
+    see: ['gel-lak-vs-gelove-nehty', 'manikura-cena-praha-2', 'sundani-gelovych-nehtu'],
     keyword: ['shellac', 'gellak'],
     title: 'Shellac vs. Gellak: rozdíl, výdrž a ceny | ICONO STUDIO',
     description: 'Shellac vs. Gellak: výdrž, odstranění a ceny. Srovnání z nail salonu v Praze 2 u I. P. Pavlova a tabulka, co zvolit podle toho, jak žijete.',
@@ -71,6 +73,7 @@ ${table('Srovnání CND Shellac a Gellak', ['Vlastnost', 'CND Shellac', 'Gellak'
 
 <h2>A co když chcete delší nehty?</h2>
 <p>Gel lak nehet obarví, ale nepřidá mu délku. Na prodloužení nebo zpevnění je modelace gelem, akrylem nebo Gel X. <strong>Gel</strong> je pružný a působí lehce a přirozeně. <strong>Akryl</strong> je tvrdší a hodí se i pro klientky, které často pracují rukama. <strong>Gel X</strong> prodlužuje nehet předtvarovanými měkkými gelovými tipy.</p>
+<p>Rozdíl mezi gelem a lakem rozebírá také článek <a href="/blog/gel-lak-vs-gelove-nehty/">gel lak nebo gelové nehty</a>.</p>
 <p>Gel X stojí ${price('mod-gelx')}, doplnění gelových nebo akrylových nehtů s barvou ${price('mod-dopl')}. Srovnání materiálů najdete na stránce <a href="/gelove-akrylove-nehty-praha-2/">gelové a akrylové nehty</a>.</p>
 
 <h2>Kolik stojí Shellac a Gellak v Praze 2?</h2>
@@ -81,7 +84,7 @@ ${table('Srovnání CND Shellac a Gellak', ['Vlastnost', 'CND Shellac', 'Gellak'
   <li>Manikúra s CND Shellac: ${price('man-cnd')}, v balíčku s hand spa ${price('man-pk-cnd')}</li>
   <li>Pedikúra s CND Shellac nebo Gellakem: ${price('ped-lakem')}</li>
 </ul>
-<p>Kompletní nabídku najdete v <a href="/cenik/">ceníku</a>, přehled všech variant manikúry v článku <a href="/blog/manikura-cena-praha-2/">manikúra: cena</a>. Na pedikúru se hodí i <a href="/blog/pedikura-footlogix-vs-klasicka/">srovnání klasické a Footlogix pedikúry</a>.</p>
+<p>Kompletní nabídku najdete v <a href="/cenik/">ceníku</a>, přehled všech variant manikúry v článku <a href="/blog/manikura-cena-praha-2/">manikúra: cena</a>. Na pedikúru se hodí <a href="/blog/pedikura-footlogix-vs-klasicka/">srovnání klasické a Footlogix pedikúry</a> a kompletní přehled <a href="/blog/pedikura-cena-praha-2/">cen pedikúry v Praze 2</a>.</p>
 ${where()}`,
     faq: () => [
       { q: 'Jak dlouho vydrží CND Shellac a Gellak?', a: 'CND Shellac vydrží přibližně od 10 dnů do 3 týdnů, Gellak obvykle déle. Skutečná výdrž závisí na kvalitě přirozených nehtů a na tom, jak často jsou ruce ve vodě nebo v kontaktu s čisticími prostředky.' },
@@ -96,11 +99,12 @@ ${where()}`,
     slug: 'pansky-strih-praha-2-cena',
     category: 'barber',
     published: PUBLISHED,
+    modified: PUBLISHED_3,
     services: ['panske-strihy-praha-2', 'uprava-vousu-praha-2'],
     see: ['barbershop-nebo-kadernictvi', 'uprava-vousu-jak-casto', 'head-spa-co-to-je'],
     keyword: ['pánský střih praha 2'],
-    title: 'Pánský střih Praha 2: ceny a obsah cutů | ICONO STUDIO',
-    description: 'Pánský střih Praha 2: co přesně je v ceně Klasického, Premium a VIP cutu. Tabulka obsahu a cen z barbershopu u I. P. Pavlova. Rezervace online.',
+    title: 'Pánský střih Praha 2: ceny od 540 Kč | ICONO STUDIO',
+    description: 'Pánský střih Praha 2: Klasický Cut 640 Kč, Premium 770 Kč, VIP 990 Kč, studenti od 540 Kč. Co je v ceně v barbershopu u I. P. Pavlova.',
     h1: 'Pánský střih Praha 2: co je v ceně Klasického, Premium a VIP cutu',
     crumb: 'Pánský střih Praha 2: ceny',
     teaser: 'Rozpis všech barber cutů v tabulce: co je v ceně, v čem se liší a který vybrat pro první návštěvu, pravidelný střih nebo vousy.',
@@ -163,11 +167,12 @@ ${where()}`,
     slug: 'pedikura-footlogix-vs-klasicka',
     category: 'pece',
     published: PUBLISHED,
+    modified: PUBLISHED_3,
     services: ['pedikura-praha-2'],
-    see: ['shellac-vs-gellak', 'manikura-cena-praha-2', 'head-spa-co-to-je'],
+    see: ['pedikura-cena-praha-2', 'shellac-vs-gellak', 'manikura-cena-praha-2'],
     keyword: ['pedikúra footlogix'],
-    title: 'Pedikúra Footlogix: co to je a ceny | ICONO STUDIO',
-    description: 'Pedikúra Footlogix: co to je, čím se liší od klasické pedikúry, pro koho je a kolik stojí. Nail salon v Praze 2 u I. P. Pavlova. Rezervace online.',
+    title: 'Pedikúra Footlogix: co to je (od 650 Kč) | ICONO',
+    description: 'Co je pedikúra Footlogix (od 650 Kč) a kdy stačí klasická pedikúra (520 Kč)? Srovnání péče o paty, recenze účinků a ceny v Praze 2 u I. P. Pavlova.',
     h1: 'Pedikúra Footlogix: co to je a kdy se vyplatí oproti klasické pedikúře',
     crumb: 'Pedikúra Footlogix vs. klasická',
     teaser: 'Co je Footlogix a kdy stačí klasická pedikúra. Srovnání s cenami a upozorněním, kdy jít nejdřív k lékaři.',
@@ -178,7 +183,7 @@ ${where()}`,
       { label: 'Footlogix: oficiální web značky (Toronto, Kanada)', url: 'https://www.footlogix.com/' },
     ],
     body: () => `
-<p>V ceníku nail salonu vedle sebe stojí „Pedikúra Classic“ a „Medicinální pedikúra Footlogix“. Na první pohled jde o stejnou službu s jinou cenou. Rozdíl je v tom, na co se zaměřuje a jaké produkty se používají.</p>
+<p>V ceníku nail salonu vedle sebe stojí „Pedikúra Classic“ a „Medicinální pedikúra Footlogix“. Na první pohled jde o stejnou službu s jinou cenou. Rozdíl je v tom, na co se zaměřuje a jaké produkty se používají. Kompletní rozpis částek najdete v článku <a href="/blog/pedikura-cena-praha-2/">pedikúra cena Praha 2</a>.</p>
 <p>Tady je vysvětlení pro zákazníky našeho studia na Bělehradské 643/77 v Praze 2, kousek od I. P. Pavlova.</p>
 
 <h2>Co je pedikúra Footlogix?</h2>
@@ -235,7 +240,7 @@ ${where()}`,
   },
 ];
 
-export const posts = [...postsBase, ...posts2];
+export const posts = [...postsBase, ...posts2, ...posts3];
 export const postBySlug = (slug) => posts.find((x) => x.slug === slug);
 
 /* ============================================================ renderers */
@@ -259,7 +264,7 @@ const SERVICE_LABELS = {
 
 /* ---------- internal linking: articles shown on service pages, hubs, home and the price list (Czech only) ---------- */
 /** Articles about a given service page (route slug). Newest first is not wanted – the order in `posts` is editorial. */
-export const articlesFor = (serviceSlug, max = 4) => posts.filter((p) => (p.services || []).includes(serviceSlug)).slice(0, max);
+export const articlesFor = (serviceSlug, max = 6) => posts.filter((p) => (p.services || []).includes(serviceSlug)).slice(0, max);
 const cards = (list) => `<div class="post-cards">${list.map((o) => `<a class="post-card" href="${postUrl(o)}"><strong>${esc(o.crumb)}</strong><span>${esc(o.teaser)}</span></a>`).join('')}</div>`;
 /** “Průvodci a články” section – returns '' when there is nothing to show. `slugs` = article slugs, or pass posts directly. */
 export const articlesBlock = (list, { tone = 'light', heading = 'Související články', eyebrow = 'Průvodci', id = 'clanky' } = {}) => (list.length ? `
@@ -348,6 +353,7 @@ export function blogPost(slug) {
   return layout({
     title: p.title, description: p.description, path: postUrl(p), body,
     selfCanonical: true, ogType: 'article',
+    pageType: 'blog', articleSlug: p.slug, articleCategory: p.category,
     schema: [(abs) => breadcrumbSchema(trail, abs), postSchema(p)],
   });
 }
