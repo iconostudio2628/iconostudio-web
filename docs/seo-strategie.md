@@ -1,21 +1,42 @@
-# SEO & GEO strategie ICONO STUDIO (stav 2026-11-25)
+# SEO & GEO strategie ICONO STUDIO (stav 2026-12-04)
 
-Podklad: export Google Search Console `icono-studio.cz` (`Chart.csv`, `Pages.csv`, `Queries.csv`, `Countries.csv`, `Devices.csv`, `Filters.csv`, `Search appearance.csv`; **2026-10-08 až 2026-11-23**) + audit GTM/GA4 (`GTM-5LQGCHTJ` / `G-WXLSVQBN3C`).  
-Položky hotové v 1. vlně jsou označeny ✅, akce vyžadující zásah majitele nebo externí účty ⏳.
+Podklad: export Google Search Console `icono-studio.cz` (`Chart.csv`, `Pages.csv`, `Queries.csv`, `Countries.csv`, `Devices.csv`, `Filters.csv`, `Search appearance.csv`; **2026-10-08 až 2026-12-02**) + audit GTM/GA4 (`GTM-5LQGCHTJ` / `G-WXLSVQBN3C`).  
+Položky hotové v 1. a 2. vlně jsou označeny ✅, akce vyžadující zásah majitele nebo externí účty ⏳.
 
 ---
 
-## 1. Co říkají data z Google Search Console (`2026-10-08` – `2026-11-23`)
+## 1. Co říkají data z Google Search Console (`2026-10-08` – `2026-12-02`)
 
-| Ukazatel | Hodnota | Interpretace a dopad |
+| Ukazatel | Hodnota | Srovnání & dopad |
 |---|---|---|
-| Kliknutí / zobrazení / CTR | `138` / `3 945` / `3,50 %` | Růst oproti prvním 4 týdnům (`48` / `836` v prvních 24 dnech → **`90` / `3 109` v posledních 23 dnech**) |
-| Zařízení | Mobil: `113` kliknutí / `2 893` zobr. (`3,91 %`, poz. `6,0`) · Desktop: `25` / `1 023` (`2,44 %`, poz. `15,32`) | Mobil přináší `82 %` kliknutí; sticky CTA a rychlá rezervace přes Setmore jsou kritické |
-| Hlavní trhy | CZ: `118` / `3 304` (poz. `8,23`) · DACH: **`350` zobr.** (`DE 200`, `AT 120`, `CH 30`) | DACH + mezinárodní EN (`en/` `205` zobr., `en/gel-acrylic-nails-prague-2/` `168` zobr.) tvoří druhý největší potenciál |
-| Problém CTR u cenových dotazů | `/blog/kolik-stoji-gelove-nehty-praha/` (`8` / `763`, CTR `1,05 %`), `kolik stojí gelové nehty` (`0` / `55`, poz. `2,91`), `kolik stoji gelove nehty` (`0` / `18`, poz. `2,06`), `manikúra cena` (`0` / `10`, poz. `2,2`), `/cenik/` (`1` / `293`, poz. `22,58`) | Vysoké pozice bez kliků — v titulcích a popiscích chyběly konkrétní částky v Kč (`650 Kč`, `350 Kč` apod.) |
-| Neobsloužené dotazy (1. vlna přidala obsah) | `pedikúra cena praha`, `gel lak cena salon`, `péče o nehty po sundání gelových`, `nagelstudio prag`, `prag nägel machen`, `walk in barber prague`, `eyelash extensions` | Přidány `3` nové CS články, přeloženo FAQ do EN/DE (`/en/faq/`, `/de/faq/`) a přidáno `6` EN/DE průvodců (`/en/guides/`, `/de/ratgeber/`) |
-| Search appearance | `Product snippets`: `2` kliknutí / `378` zobr. (`0,53 %`, poz. `6,4`) | Ceny ze strukturovaných dat se v Google už zobrazují jako Product snippets; 1. vlna zpřesnila titulky a `Review` schema |
-| Parametrické URL `/?rwg_token=` | `147` URL z Reserve with Google (`1` klik) | Správně sjednoceno přes `<link rel="canonical">`, neblokovat |
+| Kliknutí / zobrazení / CTR | `186` / `6 038` / `3,08 %` | Oproti `2026-11-23` (`138` / `3 945`): **po nasazení 1. vlny (25. 11. – 2. 12.)** zrychlily kliky ze **`2,96/den` na `5,50/den` (`+86 %`)** a zobrazení ze **`86,5/den` na `235,5/den` (`+172 %`)** |
+| Zařízení | Mobil: `142` kliknutí / `4 313` zobr. (`3,29 %`, poz. `6,49`) · Desktop: `43` / `1 684` (`2,55 %`, poz. `13,64`) | Mobil drží `76,3 %` kliknutí; sticky CTA a rychlá rezervace přes Setmore jsou klíčové |
+| Hlavní trhy | CZ: `160` / `5 053` (poz. `7,97`) · DACH: **`514` zobr. / `11` kliknutí** (`DE 302`, `AT 174`, `CH 38`) | DACH a EN návštěvnost roste (`/en/` `255` zobr. / `11` kliků, `/en/gel-acrylic-nails-prague-2/` `211` zobr. / `5` kliků, `/de/preisliste/` `59` zobr. / `3` kliky, `/de/ratgeber/nagelstudio-prag-preise/` na poz. `4,8` pro `nagelstudio prag preise`) |
+| Search appearance (`Product snippets`) | `8` kliknutí / `552` zobr. (`1,45 %`, poz. `6,64`) | Nárůst oproti `23. 11.` (`2` kliky / `378` zobr., `0,53 %`, poz. `6,4`) — bohatší výsledky s cenou a recenzemi rostou |
+| Top CTR příležitosti řešené ve 2. vlně | `sundání gelových nehtů` (`2` / `578` = `0,35 %`), `kolik stojí akrylové nehty` / `gelové a akrylové nehty` (`0` / `103` na službě), `úprava vousů` (`1` / `211` na článku), `barber praha 2` (poz. `45,33`), `nehty praha 2` (poz. `10,19`) | Viz 2. vlna níže (`2026-12-04`) |
+| Parametrické URL `/?rwg_token=` | Reserve with Google tokeny na `/` | Sjednoceno přes `<link rel="canonical">`, neblokovat |
+
+---
+
+## 1B. Co bylo realizováno ve 2. vlně (`2026-12-04`) ✅
+
+* **Reálný sociální důkaz (`src/data.mjs`, `src/layout.mjs`, `src/pages.mjs`, `src/service-extras.mjs`, `css/style.css`):**
+  * Vloženo všech **20 reálných Google recenzí** (`5,0 ★`), napojeno na plné GBP Place URL + přidán trust odkaz `★★★★★ 5,0 / 5 · 20 recenzí na Googlu` do hero sekce na homepage, hubů (`/nail-studio-praha-2/`, `/barbershop-praha-2/`), všech `10` detailů služeb, `/kontakt/` i patičky.
+  * Sekce recenzí nově běží i na obou oborových hubech (`/nail-studio-praha-2/` a `/barbershop-praha-2/`), a na `/uprava-vousu-praha-2/`, `/gelove-akrylove-nehty-praha-2/`, `/manikura-praha-2/` i `/panske-strihy-praha-2/` se propisují relevantní citace zákazníků do `#realizace`.
+  * V `LocalBusiness` JSON-LD přidáno ověřené `AggregateRating` (`5.0` / `20` recenzí) a odfiltrované neprázdné `Review` položky.
+* **Firmy.cz & Google Maps iframe integrace (`src/data.mjs`, `src/layout.mjs`, `src/pages.mjs`, `scripts/build.mjs`):**
+  * Přidán profil `https://www.firmy.cz/detail/14105215-icono-studio-praha-vinohrady.html` do `LocalBusiness.sameAs`, patičky, `/kontakt/`, sekce recenzí a `llms.txt`.
+  * Přímý Google Maps place embed `<iframe>` (`Bělehradská 643/77`) nasazen v `/kontakt/` (`#mapa`, všechny jazyky) i v `<footer>` všech `75` stránek.
+* **13 nových reálných fotek nehtů (`images/work/`, `src/data.mjs`, `src/i18n/ui.{cs,en,de}.mjs`):**
+  * Zkonvertováno `13` nových fotografií do `-640.webp` a `-1200.webp`; karusel `Naše práce` na `/` a `/nail-studio-praha-2/` se rozšířil z `9` na **`22` prací** včetně `ImageGallery` schématu a lokalizovaných popisů v CS/EN/DE.
+  * `12` prací namapováno do `site.gallery` pro služby `/manikura-praha-2/` a `/gelove-akrylove-nehty-praha-2/` (`#realizace`).
+* **Cílené SEO + CRO úpravy pro 8 prioritních klíčových slov:**
+  * **`nehty praha 2`:** Optimalizován titulek (`Nehty Praha 2 · Nail Salon & Manikúra od 350 Kč | ICONO`), H1, meta popis a úvodní text na `/nail-studio-praha-2/`.
+  * **`barber belehradska` & `barber praha 2`:** H1 na `/barbershop-praha-2/` rozšířen na `Barber Praha 2 – Bělehradská 77 u I. P. Pavlova`, odlehčen titulek homepage proti kanibalizaci.
+  * **`kolik stojí akrylové nehty`:** Do `<title>` stránky `/gelove-akrylove-nehty-praha-2/` doplněna cena `od 590 Kč`; v `/blog/kolik-stoji-gelove-nehty-praha/` doplněny akrylové nehty do `<title>`, H1 i prvního odstavce + inline SVG cenový graf + inline Setmore callout box.
+  * **`sundání gelových nehtů cena` & `sundání gelových nehtů`:** Přepracován titulek (`Sundání gelových nehtů cena: 150–250 Kč | ICONO`), H1, meta description, přidán inline SVG cenový graf a Setmore callout box pod tabulku cen; přidán interní proklik z `/nail-studio-praha-2/`.
+  * **`úprava vousů`:** Optimalizován článek `/blog/uprava-vousu-jak-casto/` (nový `<title>`, SVG cenový graf, inline Setmore callout box), propojeny recenze na `/uprava-vousu-praha-2/`.
+  * **`nagelstudio prag preise`:** V `/de/ratgeber/nagelstudio-prag-preise/` (i ostatních EN/DE průvodcích) přidány inline Setmore callout boxy přímo pod tabulkami, zpřesněno datum `2026-12-04` a hodnocení `5,0 ★ · 20 Bewertungen` v meta description.
 
 ---
 
@@ -59,9 +80,9 @@ Položky hotové v 1. vlně jsou označeny ✅, akce vyžadující zásah majite
 Podrobná diagnóza viz [`GEO-ANALYSIS.md`](../GEO-ANALYSIS.md#5-backlink-profile--brand-mention-analysis) (`Backlink Health Score: INSUFFICIENT DATA`). Zjištěné konkrétní mezery:
 
 1. **`matejboska.cz` (nejrychlejší kvalitní zpětný odkaz):** Portfolio dnes zobrazuje logo a recenzi ICONO STUDIO bez prokliku. Přidat v projektu portfolia čistý odkaz `https://icono-studio.cz/` s relevantním textem (`ICONO STUDIO — Barber & Nail Salon Praha 2`).
-2. **`firmy.cz` & `mapy.cz` (kritické pro lokální SEO + AI vyhledávání v ČR):**
-   * Založit a ověřit zápis `ICONO STUDIO` (`Bělehradská 643/77, 120 00 Praha 2 – Nové Město`, `+420 721 376 737`, `IČO 24640077`, `https://icono-studio.cz/`, kategorie Nehtová studia + Pánské kadeřnictví / Barbershop).
-   * Na stejné adrese `Bělehradská 643/77` u `firmy.cz` požádat o archivaci/přesun neaktuálního záznamu **`CHOP-CHOP PRAHA`**, aby Seznam/Mapy nespojovaly adresu se starým nájemcem.
+2. **`firmy.cz` & `mapy.cz` (napojeno 2026-12-04 ✅, sledovat čistotu adresy ⏳):**
+   * Profil `ICONO STUDIO` na Firmy.cz (`https://www.firmy.cz/detail/14105215-icono-studio-praha-vinohrady.html`) je nyní propojen z webu (patička, `/kontakt/`, `llms.txt` i `LocalBusiness.sameAs`).
+   * Na stejné adrese `Bělehradská 643/77` u `firmy.cz` případně ověřit, že už nefiguruje starý záznam předchozího nájemce, aby Mapy.cz ukazovaly čistě `ICONO STUDIO`.
 3. **`najisto.centrum.cz` a `zlatestranky.cz`:** Vložit konzistentní NAP zápisy (shodné znak po znaku se `src/data.mjs`).
 4. **Sociální profily (`sameAs`):** Po dodání URL Instagramu a Facebooku zapsat do `src/data.mjs` (`instagram`, `facebook`) — automaticky se propíší do patičky i JSON-LD `sameAs`.
 5. **Google Business Profile (GBP):** Přidat kompletní položky služeb s cenami (odpovídající `src/data.mjs`), nahrát čerstvé fotky interiéru + nehtů a pravidelně týdně přidávat příspěvky s odkazem na `https://icono-studio.cz/` nebo rezervační URL.

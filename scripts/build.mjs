@@ -51,6 +51,8 @@ function llmsTxt() {
 - Otevírací doba: ${site.hours.map((h) => `${h.dayKey === 'weekdays' ? 'Po–Pá' : 'So'} ${h.display}`).join(', ')}; neděle zavřeno, nebo dle rezervace
 - Rezervace: ${site.booking.page}
 - Google profil: ${site.googleBusinessUrl}
+- Hodnocení: ${site.ratingSummary.value}/5 (${site.ratingSummary.count} recenzí na Googlu)
+- Firmy.cz: ${site.firmyUrl}
 - Jazyky webu: čeština, angličtina (/en/), němčina (/de/)
 - IČO: ${site.ico}
 
@@ -109,7 +111,7 @@ await write('404.html', pages.notFound());
 built += 1;
 
 if (site.url) {
-  const lastmod = process.env.LASTMOD || '2026-11-25'; // content date – not the build date, so unchanged pages keep a stable lastmod
+  const lastmod = process.env.LASTMOD || '2026-12-04'; // content date – not the build date, so unchanged pages keep a stable lastmod
   const entry = (r, l) => {
     const alts = LANGS.map((x) => `    <xhtml:link rel="alternate" hreflang="${LANG_META[x].htmlLang}" href="${site.url}${pathFor(r.key, x)}"/>`);
     alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}${pathFor(r.key, 'cs')}"/>`);

@@ -17,7 +17,7 @@ import { site, links, itemById, allItems, formatPrice, kc } from './data.mjs';
 import { t, getLang, merge, tx } from './i18n/index.mjs';
 import { getServicePages, servicePagesBase } from './content.mjs';
 import {
-  esc, icon, breadcrumbs, btnBook, btnCall, svcPhoto, promoPill, promoFor,
+  esc, icon, breadcrumbs, btnBook, btnCall, svcPhoto, promoPill, promoFor, trustBadge,
 } from './layout.mjs';
 import { extrasCs } from './i18n/extras.cs.mjs';
 import { extrasEn } from './i18n/extras.en.mjs';
@@ -485,6 +485,7 @@ export function serviceHero({ p, trail, d, c }) {
         ${promoFor(p.slug) ? `<p class="promo-line" data-hero>${promoPill('ink')}</p>` : ''}
         <div class="btn-row" data-hero>${btnBook(d.heroCta, 'btn--lg', 'hero')}${btnCall(t('btn.call'), 'btn--lg', 'hero')}</div>
         <p class="hero-micro" data-hero>${icon('check')}<span>${esc(c.micro)}</span></p>
+        <div class="hero-trust" data-hero>${trustBadge('light')}</div>
       </div>
       <figure class="svc-hero-img svc-hero-img--art" data-hero><img src="${svcPhoto(p.art).src}" srcset="${svcPhoto(p.art).srcset}" sizes="(min-width: 900px) 520px, 90vw" alt="${esc(p.artAlt)}" width="1120" height="1400" fetchpriority="high" decoding="async"></figure>
     </div>
@@ -506,7 +507,7 @@ export const chipLabels = (slug) => extrasFor(slug).c.chips;
 
 /* ---------- real evidence, rendered only when it exists (never invented) ---------- */
 export const workItems = (slug) => (site.gallery || []).filter((g) => (g.services || []).includes(slug));
-export const reviewItems = (slug) => (site.reviews || []).filter((r) => r.service === slug);
+export const reviewItems = (slug) => (site.reviews || []).filter((r) => r.text && (r.services ? r.services.includes(slug) : r.service === slug));
 
 /* ================================================================ integrity checks (run by the build) */
 const placeholders = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');

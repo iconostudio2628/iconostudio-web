@@ -264,7 +264,7 @@ const SERVICE_LABELS = {
 
 /* ---------- internal linking: articles shown on service pages, hubs, home and the price list (Czech only) ---------- */
 /** Articles about a given service page (route slug). Newest first is not wanted – the order in `posts` is editorial. */
-export const articlesFor = (serviceSlug, max = 6) => posts.filter((p) => (p.services || []).includes(serviceSlug)).slice(0, max);
+export const articlesFor = (serviceSlug, max = 8) => posts.filter((p) => (p.services || []).includes(serviceSlug)).slice(0, max);
 const cards = (list) => `<div class="post-cards">${list.map((o) => `<a class="post-card" href="${postUrl(o)}"><strong>${esc(o.crumb)}</strong><span>${esc(o.teaser)}</span></a>`).join('')}</div>`;
 /** “Průvodci a články” section – returns '' when there is nothing to show. `slugs` = article slugs, or pass posts directly. */
 export const articlesBlock = (list, { tone = 'light', heading = 'Související články', eyebrow = 'Průvodci', id = 'clanky' } = {}) => (list.length ? `

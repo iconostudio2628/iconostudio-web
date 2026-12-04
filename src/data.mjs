@@ -24,8 +24,8 @@ export const site = {
   postalCode: '120 00',
   city: 'Praha 2',
   district: 'Nové Město', // as on the Google Business Profile
-  // Taken from OpenStreetMap (house node Bělehradská 77) – verify against the Google Business Profile pin.
-  geo: { lat: 50.07356, lng: 14.43288 },
+  // Pin coordinates matching the verified Google Business Profile embed for Bělehradská 77.
+  geo: { lat: 50.07355, lng: 14.43282 },
 
   // Regular opening hours. `display` is what visitors read, the rest feeds JSON-LD and the “open now” badge.
   hours: [
@@ -57,25 +57,55 @@ export const site = {
   // Profiles / links (leave null until confirmed)
   instagram: null,
   facebook: null,
-  googleBusinessUrl: 'https://share.google/QKUBG4xTRUuR7ceYm', // GBP short link supplied by the owner (2026-10-09)
+  googleBusinessUrl: 'https://www.google.com/maps/place/ICONO+STUDIO/@50.0735508,14.432819,17z/data=!3m1!4b1!4m6!3m5!1s0x470b9578afba7bf7:0x137f218a62dbfa7!8m2!3d50.0735508!4d14.432819!16s%2Fg%2F11zz4322lt?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D',
+  googleShortUrl: 'https://share.google/QKUBG4xTRUuR7ceYm', // GBP short link supplied by the owner (2026-10-09)
   googleReviewsUrl: 'https://g.page/r/Cae_LaYY8jcBEBM/review', // “Napsat recenzi” link from the Google Business Profile
+  firmyUrl: 'https://www.firmy.cz/detail/14105215-icono-studio-praha-vinohrady.html',
+  ratingSummary: { value: '5.0', count: 20 },
 
-  // Photo alt texts are UI strings (photos.*). Real content only below – each entry renders automatically when present.
-  //   gallery: [{ src: '/images/x.webp', width: 1200, height: 1500, alt: '…', services: ['manikura-praha-2'] }]
+  // Photo alt texts are UI strings (photos.* / showcase.items.*). Real content only below – each entry renders automatically when present.
+  //   gallery: [{ src: '/images/x.webp', width: 1080, height: 1350, showcaseIndex?: 12, services: ['manikura-praha-2'] }]
   //            `services` (optional) = service-page slugs where this work also appears (“Z naší práce” block)
-  //   reviews: [{ text: '…', author: 'Jméno', stars: 5, service: 'manikura-praha-2' }]
-  //            `service` (optional) = the service page that shows this review as well
+  //   reviews: [{ text: '…', author: 'Jméno', stars: 5, services: ['manikura-praha-2'] }]
+  //            `services` / `service` = service pages that show this review as well
   //   team:    [{ name: 'Jméno', role: 'Barber', src: '/images/x.webp', width: 800, height: 1000 }]
-  gallery: [],
-  // Real Google reviews (copied 2026-10-20 from the Google Business Profile; only reviews that contain text, original wording).
-  // `lang` = language of the text (it is never translated); `note: 'translated'` = Google's machine translation of a German review.
+  gallery: [
+    { showcaseIndex: 12, src: '/images/work/kratke-nude-stribrne-vlny-icono-studio-praha-2-1200.webp', srcset: '/images/work/kratke-nude-stribrne-vlny-icono-studio-praha-2-640.webp 640w, /images/work/kratke-nude-stribrne-vlny-icono-studio-praha-2-1200.webp 1080w', width: 1080, height: 1350, services: ['manikura-praha-2'] },
+    { showcaseIndex: 13, src: '/images/work/kratke-kvetinova-francie-icono-studio-praha-2-1200.webp', srcset: '/images/work/kratke-kvetinova-francie-icono-studio-praha-2-640.webp 640w, /images/work/kratke-kvetinova-francie-icono-studio-praha-2-1200.webp 1080w', width: 1080, height: 1350, services: ['manikura-praha-2'] },
+    { showcaseIndex: 14, src: '/images/work/kratke-cow-print-design-icono-studio-praha-2-1200.webp', srcset: '/images/work/kratke-cow-print-design-icono-studio-praha-2-640.webp 640w, /images/work/kratke-cow-print-design-icono-studio-praha-2-1200.webp 1080w', width: 1080, height: 1350, services: ['manikura-praha-2'] },
+    { showcaseIndex: 19, src: '/images/work/ovalne-jemne-babyboomer-ombre-icono-studio-praha-2-1200.webp', srcset: '/images/work/ovalne-jemne-babyboomer-ombre-icono-studio-praha-2-640.webp 640w, /images/work/ovalne-jemne-babyboomer-ombre-icono-studio-praha-2-1200.webp 1080w', width: 1080, height: 1350, services: ['manikura-praha-2'] },
+    { showcaseIndex: 20, src: '/images/work/kratke-cerna-francie-stribro-icono-studio-praha-2-1200.webp', srcset: '/images/work/kratke-cerna-francie-stribro-icono-studio-praha-2-640.webp 640w, /images/work/kratke-cerna-francie-stribro-icono-studio-praha-2-1200.webp 1080w', width: 1080, height: 1350, services: ['manikura-praha-2'] },
+    { showcaseIndex: 15, src: '/images/work/ovalne-modrofialove-aura-ombre-icono-studio-praha-2-1200.webp', srcset: '/images/work/ovalne-modrofialove-aura-ombre-icono-studio-praha-2-640.webp 640w, /images/work/ovalne-modrofialove-aura-ombre-icono-studio-praha-2-1200.webp 1080w', width: 1080, height: 1350, services: ['manikura-praha-2', 'gelove-akrylove-nehty-praha-2'] },
+    { showcaseIndex: 9, src: '/images/work/dlouhe-hrana-krajka-kaminky-icono-studio-praha-2-1200.webp', srcset: '/images/work/dlouhe-hrana-krajka-kaminky-icono-studio-praha-2-640.webp 640w, /images/work/dlouhe-hrana-krajka-kaminky-icono-studio-praha-2-1200.webp 1080w', width: 1080, height: 1350, services: ['gelove-akrylove-nehty-praha-2'] },
+    { showcaseIndex: 10, src: '/images/work/mandlove-cerna-francie-krystaly-icono-studio-praha-2-1200.webp', srcset: '/images/work/mandlove-cerna-francie-krystaly-icono-studio-praha-2-640.webp 640w, /images/work/mandlove-cerna-francie-krystaly-icono-studio-praha-2-1200.webp 1080w', width: 1080, height: 1350, services: ['gelove-akrylove-nehty-praha-2'] },
+    { showcaseIndex: 11, src: '/images/work/dlouhe-ledove-modre-trpytky-icono-studio-praha-2-1200.webp', srcset: '/images/work/dlouhe-ledove-modre-trpytky-icono-studio-praha-2-640.webp 640w, /images/work/dlouhe-ledove-modre-trpytky-icono-studio-praha-2-1200.webp 1080w', width: 1080, height: 1350, services: ['gelove-akrylove-nehty-praha-2'] },
+    { showcaseIndex: 17, src: '/images/work/coffin-graficka-cerna-francie-icono-studio-praha-2-1200.webp', srcset: '/images/work/coffin-graficka-cerna-francie-icono-studio-praha-2-640.webp 640w, /images/work/coffin-graficka-cerna-francie-icono-studio-praha-2-1200.webp 1080w', width: 1080, height: 1350, services: ['gelove-akrylove-nehty-praha-2'] },
+    { showcaseIndex: 18, src: '/images/work/mandlove-vinove-krystaly-icono-studio-praha-2-1200.webp', srcset: '/images/work/mandlove-vinove-krystaly-icono-studio-praha-2-640.webp 640w, /images/work/mandlove-vinove-krystaly-icono-studio-praha-2-1200.webp 1080w', width: 1080, height: 1350, services: ['gelove-akrylove-nehty-praha-2'] },
+    { showcaseIndex: 21, src: '/images/work/mandlove-cervene-kvety-francie-icono-studio-praha-2-1200.webp', srcset: '/images/work/mandlove-cervene-kvety-francie-icono-studio-praha-2-640.webp 640w, /images/work/mandlove-cervene-kvety-francie-icono-studio-praha-2-1200.webp 1080w', width: 1080, height: 1350, services: ['gelove-akrylove-nehty-praha-2'] },
+  ],
+  // All 20 real Google reviews from the Google Business Profile (copied verbatim 2026-12-04).
+  // `lang` = language of the text (it is never translated); `note: 'translated'` = Google's machine translation.
   reviews: [
-    { text: 'Pokaždé jsem moc spokojená, moc krásné nehty.', author: 'Paulina P.', stars: 5, lang: 'cs' },
-    { text: 'Luxusní a relaxační mytí hlavy. A stříhání i vousy bez chyb, přesně jak jsem si přál. Doporučuji 10 z 10', author: 'Milan P.', stars: 5, lang: 'cs' },
-    { text: 'Friendly staff, amazing service, and well priced ☺️ we did several treatments there and definitely would recommend!', author: 'Nicole S.', stars: 5, lang: 'en' },
-    { text: 'Top stříhání, doporučuji!', author: 'Jakub H.', stars: 5, lang: 'cs' },
-    { text: 'Great nail salon, excellent and clean work.', author: 'Duong D.', stars: 5, lang: 'en', note: 'translated' },
-    { text: 'chodim k nemu uz par let a jsem vzdycky spokojenej na 100%', author: 'Matěj C.', stars: 5, lang: 'cs' },
+    { text: 'Velmi spokojena se sluzbami a cenami v salonu! Doporucuju!', author: 'thuy dung', stars: 5, lang: 'cs', services: ['manikura-praha-2', 'gelove-akrylove-nehty-praha-2'] },
+    { text: 'Byl jsem se zde už ostříhat vícekrát a můžu jen doporučit. Příjemné chovaní, dobrá cena a hezké prostředí.', author: 'martin kr', stars: 5, lang: 'cs', services: ['panske-strihy-praha-2'] },
+    { text: 'The service was very inexpensive, the staff was friendly, and my nails look absolutely amazing! I would absolutely recommend this place!', author: 'Kathryn', stars: 5, lang: 'en', services: ['gelove-akrylove-nehty-praha-2', 'manikura-praha-2'] },
+    { text: 'Krásné místo, příjemná atmosféra, skvělé místo odpočinku. 10/10!!!', author: 'Jaroslav Ondruš', stars: 5, lang: 'cs', services: ['head-spa-praha-2'] },
+    { text: 'K Michalovi chodím na střih už roky a vždycky jsem byl maximálně spokojený, ať stříhal kdekoliv. O to víc mě těší, že má teď konečně svůj vlastní barbershop. Prostory se fakt povedly, je vidět, že si na tom dal záležet. Střih je jako …', author: 'lukas krasny', stars: 5, lang: 'cs', services: ['panske-strihy-praha-2'] },
+    { text: 'Velmi milá obsluha a velice šikovné slečny.  Budu se vrace.', author: 'Irena Jelínková', stars: 5, lang: 'cs', services: ['manikura-praha-2', 'pedikura-praha-2', 'prodluzovani-ras-praha-2'] },
+    { text: 'Beautiful modern interior and a barber that never disappoints', author: 'Anh Khoa Vu', stars: 5, lang: 'en', services: ['panske-strihy-praha-2'] },
+    { text: 'spokojenost,perfektní přístup,krásné nehty. Doporučuji', author: 'Kateřina Osohová', stars: 5, lang: 'cs', services: ['manikura-praha-2', 'gelove-akrylove-nehty-praha-2'] },
+    { text: 'Rychlý a precizní střih i úprava vousů na příjemném místě. Moc milý a profesionální personál, takže se rozhodně rád vrátím.', author: 'Jan “Malda” Malík', stars: 5, lang: 'cs', services: ['uprava-vousu-praha-2', 'panske-strihy-praha-2'] },
+    { text: 'Nehty vydrží přes měsíc a jsem velmi spoko 🙏🏻☘️ …', author: 'Baru Pulmanová', stars: 5, lang: 'cs', services: ['gelove-akrylove-nehty-praha-2'] },
+    { text: '', author: 'Žofie Řezníčková', stars: 5, lang: 'cs' },
+    { text: 'Opravdu ikonické služby. Nehty mám skvělé a výborně udělané, kresba přesně podle mých představ. Střih, respektive podholení vlasů dopadlo také na jedničku, přestože mám opravdu citlivou pokožku. Děkuji moc a těším se na příště 🌹 …', author: 'Hana Domkářová', stars: 5, lang: 'cs', services: ['gelove-akrylove-nehty-praha-2', 'panske-strihy-praha-2'] },
+    { text: "Clean and pleasant environment, I've been going there for years and always satisfied.", author: 'Matyáš Baňka', stars: 5, lang: 'en', note: 'translated' },
+    { text: 'Luxusní a relaxační mytí hlavy. A stříhání i vousy bez chyb, přesně jak jsem si přál. Doporučuji 10 z 10', author: 'Milan Parik', stars: 5, lang: 'cs', services: ['uprava-vousu-praha-2', 'panske-strihy-praha-2', 'panska-kosmetika-praha-2'] },
+    { text: 'Friendly staff, amazing service, and well priced ☺️ we did several treatments there and definitely would recommend!', author: 'nicole strickland', stars: 5, lang: 'en' },
+    { text: 'Great nail salon, excellent and clean work.', author: 'Duong Duong', stars: 5, lang: 'en', note: 'translated', services: ['manikura-praha-2', 'gelove-akrylove-nehty-praha-2'] },
+    { text: '', author: 'Alan Kulifaj', stars: 5, lang: 'cs' },
+    { text: 'chodim k nemu uz par let a jsem vzdycky spokojenej na 100%', author: 'Matěj Císařovský', stars: 5, lang: 'cs', services: ['panske-strihy-praha-2'] },
+    { text: '', author: 'Tomas Pokorny', stars: 5, lang: 'cs' },
+    { text: 'Top stříhání, doporučuji!', author: 'Jakub Hájek', stars: 5, lang: 'cs', services: ['panske-strihy-praha-2'] },
   ],
   team: [],
   photos: {
@@ -94,6 +124,20 @@ export const site = {
       { slug: 'stiletto-nehty-ombre-oranzova', src640: '/images/work/stiletto-nehty-ombre-oranzova-icono-studio-praha-2-640.webp', src1200: '/images/work/stiletto-nehty-ombre-oranzova-icono-studio-praha-2-1200.webp', w640: 640, h640: 600, w1200: 1200, h1200: 1125, pos: '45% 55%' },
       { slug: 'stiletto-nehty-neon-ruzova', src640: '/images/work/stiletto-nehty-neon-ruzova-icono-studio-praha-2-640.webp', src1200: '/images/work/stiletto-nehty-neon-ruzova-icono-studio-praha-2-1200.webp', w640: 640, h640: 853, w1200: 1200, h1200: 1600, pos: '50% 45%' },
       { slug: 'nehty-ruzova-francie-malovany-design', src640: '/images/work/nehty-ruzova-francie-malovany-design-icono-studio-praha-2-640.webp', src1200: '/images/work/nehty-ruzova-francie-malovany-design-icono-studio-praha-2-1200.webp', w640: 640, h640: 648, w1200: 1200, h1200: 1215, pos: '50% 60%' },
+      // 13 additional real nail photos added 2026-12-04 (1080×1350 natural resolution)
+      { slug: 'dlouhe-hrana-krajka-kaminky', src640: '/images/work/dlouhe-hrana-krajka-kaminky-icono-studio-praha-2-640.webp', src1200: '/images/work/dlouhe-hrana-krajka-kaminky-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 50%' },
+      { slug: 'mandlove-cerna-francie-krystaly', src640: '/images/work/mandlove-cerna-francie-krystaly-icono-studio-praha-2-640.webp', src1200: '/images/work/mandlove-cerna-francie-krystaly-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 55%' },
+      { slug: 'dlouhe-ledove-modre-trpytky', src640: '/images/work/dlouhe-ledove-modre-trpytky-icono-studio-praha-2-640.webp', src1200: '/images/work/dlouhe-ledove-modre-trpytky-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 50%' },
+      { slug: 'kratke-nude-stribrne-vlny', src640: '/images/work/kratke-nude-stribrne-vlny-icono-studio-praha-2-640.webp', src1200: '/images/work/kratke-nude-stribrne-vlny-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 60%' },
+      { slug: 'kratke-kvetinova-francie', src640: '/images/work/kratke-kvetinova-francie-icono-studio-praha-2-640.webp', src1200: '/images/work/kratke-kvetinova-francie-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 55%' },
+      { slug: 'kratke-cow-print-design', src640: '/images/work/kratke-cow-print-design-icono-studio-praha-2-640.webp', src1200: '/images/work/kratke-cow-print-design-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 50%' },
+      { slug: 'ovalne-modrofialove-aura-ombre', src640: '/images/work/ovalne-modrofialove-aura-ombre-icono-studio-praha-2-640.webp', src1200: '/images/work/ovalne-modrofialove-aura-ombre-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 55%' },
+      { slug: 'mandlove-nude-sedmikrasky', src640: '/images/work/mandlove-nude-sedmikrasky-icono-studio-praha-2-640.webp', src1200: '/images/work/mandlove-nude-sedmikrasky-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 55%' },
+      { slug: 'coffin-graficka-cerna-francie', src640: '/images/work/coffin-graficka-cerna-francie-icono-studio-praha-2-640.webp', src1200: '/images/work/coffin-graficka-cerna-francie-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 50%' },
+      { slug: 'mandlove-vinove-krystaly', src640: '/images/work/mandlove-vinove-krystaly-icono-studio-praha-2-640.webp', src1200: '/images/work/mandlove-vinove-krystaly-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 55%' },
+      { slug: 'ovalne-jemne-babyboomer-ombre', src640: '/images/work/ovalne-jemne-babyboomer-ombre-icono-studio-praha-2-640.webp', src1200: '/images/work/ovalne-jemne-babyboomer-ombre-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 55%' },
+      { slug: 'kratke-cerna-francie-stribro', src640: '/images/work/kratke-cerna-francie-stribro-icono-studio-praha-2-640.webp', src1200: '/images/work/kratke-cerna-francie-stribro-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 50%' },
+      { slug: 'mandlove-cervene-kvety-francie', src640: '/images/work/mandlove-cervene-kvety-francie-icono-studio-praha-2-640.webp', src1200: '/images/work/mandlove-cervene-kvety-francie-icono-studio-praha-2-1200.webp', w640: 640, h640: 800, w1200: 1080, h1200: 1350, pos: '50% 50%' },
     ],
     // real work (supplied by the owner, 2026-10-07)
     work: [
@@ -335,7 +379,7 @@ export const links = {
   call: `tel:${site.phone}`,
   get book() { return site.booking.services[bookingSlug] ?? site.booking.page; },
   directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`,
-  get mapEmbed() { return `https://www.google.com/maps?q=${encodeURIComponent(address)}&hl=${getLang()}&output=embed`; },
+  get mapEmbed() { return `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.680185471884!2d14.432818999999999!3d50.07355079999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b9578afba7bf7%3A0x137f218a62dbfa7!2sICONO%20STUDIO!5e0!3m2!1s${getLang()}!2scz!4v1796387649396!5m2!1s${getLang()}!2scz`; },
   mapPlace: site.googleBusinessUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`ICONO STUDIO ${site.street}, ${site.city}`)}`,
 };
 

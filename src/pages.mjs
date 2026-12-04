@@ -7,7 +7,7 @@ import { getServicePages, pageBySlug, photos, areaMeta } from './content.mjs';
 import {
   esc, icon, btnBook, btnCall, breadcrumbs, breadcrumbSchema, serviceSchema, priceListSchema,
   hoursList, hoursRows, hoursSummary, addressLine, openBadge, locationSection, studioSection, workSection, showcaseSection, showcaseSchema, faqSection, finalCta, galleryGrid,
-  reviewsSection, teamSection, priceTable, optionCards, serviceGrid, fromPrice, layout, mapEmbed, svcPhoto, promoPill, promoBand,
+  reviewsSection, teamSection, priceTable, optionCards, serviceGrid, fromPrice, layout, mapEmbed, svcPhoto, promoPill, promoBand, trustBadge,
 } from './layout.mjs';
 import { t, tList, getLang, pathFor, lp } from './i18n/index.mjs';
 import { articlesFor, articlesBlock, postBySlug } from './blog.mjs';
@@ -198,6 +198,7 @@ export function home() {
           <a class="text-link" href="/cenik/">${t('home.hero.pricelist')}</a>
         </div>
         <p class="hero-addr" data-hero>${icon('pin')}<span>${site.street} · ${t('city')} – ${site.district}</span></p>
+        <div class="hero-trust" data-hero>${trustBadge('light')}</div>
       </div>
       <div class="hero-side">
       <div class="hero-photos">
@@ -292,13 +293,16 @@ export function home() {
     </div>
   </section>
 
-  ${site.gallery.length ? `
+  ${(() => {
+    const extraGallery = (site.gallery || []).filter((g) => g.showcaseIndex == null);
+    return extraGallery.length ? `
   <section class="section section--light" id="galerie-preview">
     <div class="wrap">
       <div class="section-head" data-reveal><div><p class="eyebrow">${t('gallery.eyebrow')}</p><h2>${t('gallery.heading')}</h2></div></div>
-      ${galleryGrid(site.gallery.slice(0, 6))}
+      ${galleryGrid(extraGallery.slice(0, 6))}
     </div>
-  </section>` : ''}
+  </section>` : '';
+  })()}
 
   ${workSection('light')}
   ${studioSection('light')}
@@ -328,6 +332,7 @@ export function nailStudio() {
   const body = `
   ${svcHero({
     trail, eyebrow: t('hubs.nails.eyebrow'), h1: t('hubs.nails.h1'), text: t('hubs.nails.lead'),
+    extra: `<div class="hero-trust" data-hero>${trustBadge('light')}</div>`,
     image: { src: photos.nails.src, alt: t('hubs.nails.imageAlt'), width: photos.nails.width, height: photos.nails.height, kind: 'photo' },
   })}
   ${factsBar(kc(groupMin(['rasy', 'oboci', 'manikura', 'pedikura', 'modelace', 'headspa'])))}
@@ -363,14 +368,14 @@ export function nailStudio() {
   </section>
 
   ${showcaseSection('white')}
-
+  ${reviewsSection('light')}
   ${priceTeaser(['nails', 'beauty'], { tone: 'white', heading: t('hubs.nails.teaser') })}
-  ${articles(['kolik-stoji-gelove-nehty-praha', 'manikura-cena-praha-2', 'shellac-vs-gellak', 'gel-nebo-akryl-gel-x', 'gel-lak-vs-gelove-nehty', 'pece-o-nehty-po-sundani-gelu'], { tone: 'light', heading: 'Nehty, pedikúra a péče: průvodce', id: 'pruvodci' }) || langGuides(['nail-prices', 'lashes-spa-guide'], { tone: 'light', id: 'pruvodci' })}
+  ${articles(['kolik-stoji-gelove-nehty-praha', 'sundani-gelovych-nehtu', 'manikura-cena-praha-2', 'shellac-vs-gellak', 'gel-nebo-akryl-gel-x', 'pece-o-nehty-po-sundani-gelu'], { tone: 'light', heading: 'Nehty, pedikúra a péče: průvodce', id: 'pruvodci' }) || langGuides(['nail-prices', 'lashes-spa-guide'], { tone: 'light', id: 'pruvodci' })}
   ${faqSection([
     { q: t('hubs.nails.faqServices'), a: `${[...nails, ...beauty].map((p) => `<a href="/${p.slug}/">${esc(p.name)}</a>`).join(', ')}.` },
     faqOrder(), faqHours(), faqPrices(),
-  ], { tone: 'light' })}
-  ${locationSection({ tone: 'white' })}
+  ], { tone: 'white' })}
+  ${locationSection({ tone: 'light' })}
   ${finalCta({ heading: t('cta.heading') })}`;
 
   return layout({
@@ -387,6 +392,7 @@ export function barbershop() {
   const body = `
   ${svcHero({
     trail, eyebrow: t('hubs.barber.eyebrow'), h1: t('hubs.barber.h1'), text: t('hubs.barber.lead'),
+    extra: `<div class="hero-trust" data-hero>${trustBadge('light')}</div>`,
     image: { src: photos.barber.src, alt: t('hubs.barber.imageAlt'), width: photos.barber.width, height: photos.barber.height, kind: 'photo' },
   })}
   ${factsBar(kc(groupMin(['cuts', 'vousy', 'pece'])))}
@@ -415,8 +421,9 @@ export function barbershop() {
   </section>
 
   ${workSection('white')}
-  ${priceTeaser(['barber'], { tone: 'light', heading: t('hubs.barber.teaser') })}
-  ${articles(['pansky-strih-praha-2-cena', 'barbershop-nebo-kadernictvi', 'uprava-vousu-jak-casto', 'head-spa-co-to-je'], { tone: 'white', heading: 'Barber: průvodce střihem a vousy', id: 'pruvodci' }) || langGuides(['barber-guide'], { tone: 'white', id: 'pruvodci' })}
+  ${reviewsSection('light')}
+  ${priceTeaser(['barber'], { tone: 'white', heading: t('hubs.barber.teaser') })}
+  ${articles(['pansky-strih-praha-2-cena', 'barbershop-nebo-kadernictvi', 'uprava-vousu-jak-casto', 'head-spa-co-to-je'], { tone: 'light', heading: 'Barber: průvodce střihem a vousy', id: 'pruvodci' }) || langGuides(['barber-guide'], { tone: 'light', id: 'pruvodci' })}
   ${faqSection([
     { q: t('hubs.barber.faqServices'), a: `${barber.map((p) => `<a href="/${p.slug}/">${esc(p.name)}</a>`).join(', ')}.` },
     faqOrder(), faqHours(), faqPrices(),
@@ -444,10 +451,10 @@ const evidenceSection = (slug, tone) => {
   return `
   <section class="section section--${tone}" id="realizace">
     <div class="wrap">
-      <div data-reveal><p class="eyebrow">${work.length ? t('gallery.eyebrow') : t('reviews.eyebrow')}</p><h2>${work.length ? t('gallery.heading') : t('reviews.heading')}</h2></div>
+      <div class="section-head" data-reveal><div><p class="eyebrow">${work.length ? t('gallery.eyebrow') : t('reviews.eyebrow')}</p><h2>${work.length ? t('gallery.heading') : t('reviews.heading')}</h2></div>${reviews.length ? trustBadge(tone === 'black' ? 'dark' : 'light') : ''}</div>
       ${work.length ? galleryGrid(work.slice(0, 6)) : ''}
-      ${reviews.length ? `<div class="reviews" data-stagger>${reviews.slice(0, 3).map((r) => `
-        <figure class="review"><div class="stars" role="img" aria-label="${r.stars || 5} ${t('reviews.stars')}">${'★'.repeat(r.stars || 5)}</div><blockquote>${esc(r.text)}</blockquote><figcaption><strong>${esc(r.author)}</strong></figcaption></figure>`).join('')}</div>` : ''}
+      ${reviews.length ? `<div class="reviews" data-stagger>${reviews.slice(0, 6).map((r) => `
+        <figure class="review"><div class="stars" role="img" aria-label="${r.stars || 5} ${t('reviews.stars')}">${'★'.repeat(r.stars || 5)}</div><blockquote lang="${r.lang || 'cs'}">${esc(r.text)}</blockquote><figcaption><strong>${esc(r.author)}</strong><span>${t('reviews.source')}${r.note ? ` · ${t(`reviews.${r.note}`)}` : ''}</span></figcaption></figure>`).join('')}</div>` : ''}
     </div>
   </section>`;
 };
@@ -622,7 +629,11 @@ export function kontakt() {
       <div class="contact-card" data-reveal>
         <p class="eyebrow">${t('kontakt.premises')}</p>
         <address class="address"><strong>${site.name}</strong><br>${site.street}<br>${addressLine()}<br>${phoneLink()}</address>
-        ${site.googleReviewsUrl ? `<p><a class="text-link" href="${site.googleReviewsUrl}" target="_blank" rel="noopener" data-track="click_review">${t('footer.review')}</a></p>` : ''}
+        <div class="contact-links">
+          ${trustBadge('light')}
+          ${site.googleReviewsUrl ? `<a class="text-link" href="${site.googleReviewsUrl}" target="_blank" rel="noopener" data-track="click_review">${t('footer.review')}</a>` : ''}
+          ${site.firmyUrl ? `<a class="text-link" href="${site.firmyUrl}" target="_blank" rel="noopener" data-track="click_firmy">${t('footer.firmy')}</a>` : ''}
+        </div>
       </div>
       <div class="contact-card" data-reveal>
         <p class="eyebrow">${t('kontakt.legal')}</p>

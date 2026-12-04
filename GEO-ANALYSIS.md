@@ -1,21 +1,21 @@
 # GEO & SEO Funnel Analysis — ICONO STUDIO (`icono-studio.cz`)
 
-**Datum analýzy:** 25. listopadu 2026  
+**Datum analýzy:** 4. prosince 2026 (aktualizace po 2. vlně; původní audit 25. listopadu 2026)  
 **Cíl funnelu:** Zvýšení organických poptávek a rezervací termínu na `https://iconostudio.setmore.com/` a telefonických objednávek (`+420 721 376 737`), napříč klasickým Google Search i AI vyhledáváním (Google AI Overviews, Google AI Mode, ChatGPT Search, Perplexity, Bing Copilot).  
-**Podklady:** Google Search Console export `icono-studio.cz` (`2026-10-08` až `2026-11-23`), audit zdrojového kódu a výstupu (`75` statických stránek), živá kontrola `GTM-5LQGCHTJ` / `G-WXLSVQBN3C` v headless Chrome.
+**Podklady:** Google Search Console export `icono-studio.cz` (`2026-10-08` až `2026-12-02`), audit zdrojového kódu a výstupu (`75` statických stránek), živá kontrola `GTM-5LQGCHTJ` / `G-WXLSVQBN3C`.
 
 ---
 
-## 1. GEO Readiness Score: 74 / 100 (po 1. vlně úprav)
+## 1. GEO Readiness Score: 83 / 100 (po 2. vlně úprav)
 
-| Oblast | Skóre | Poznámka po 1. vlně |
+| Oblast | Skóre | Poznámka po 2. vlně (`2026-12-04`) |
 |---|---|---|
-| Statické HTML (SSR / SSG) & crawlability | 18 / 20 | 100 % předrenderované HTML bez nutnosti JS pro obsah, čistý `robots.txt` a vícejazyčný `sitemap.xml` |
-| Struktura odpovědí & citovatelnost pasáží | 16 / 20 | Answer-first TL;DR boxy, HTML srovnávací tabulky, nově inline SVG grafy a EN/DE průvodci v `src/guides.mjs` |
-| Strukturovaná data (Entity & Offer graph) | 15 / 20 | `BeautySalon`/`HairSalon`/`NailSalon`, `Review` (6 ověřených recenzí), `Service`, `OfferCatalog`, `BlogPosting` (`mentions`) |
-| Externí autorita, backlinky & brand mentions | 6 / 20 | Nejslabší článek: 0 odkazů v českých katalozích (`firmy.cz` zobrazuje starého nájemce), chybí zpětný odkaz z `matejboska.cz` |
-| Multijazyčné pokrytí pro AI dotazy (CS/EN/DE) | 19 / 20 | Plné pokrytí CS (`/blog/` + `/caste-dotazy/`), EN (`/en/faq/` + `/en/guides/`), DE (`/de/faq/` + `/de/ratgeber/`) |
-| **Celkem** | **74 / 100** | **Silný on-page základ; hlavní nevyužitý potenciál leží off-page (entity, adresáře, recenze, autorská bio)** |
+| Statické HTML (SSR / SSG) & crawlability | 19 / 20 | 100 % předrenderované HTML včetně přímého Google Maps `<iframe>` v `/kontakt/` a patičce, čistý `robots.txt`, vícejazyčný `sitemap.xml` (`lastmod 2026-12-04`) |
+| Struktura odpovědí & citovatelnost pasáží | 17 / 20 | Answer-first TL;DR boxy, HTML srovnávací tabulky, inline SVG grafy + nově inline Setmore CRO callouty u článků a EN/DE průvodců |
+| Strukturovaná data (Entity & Offer graph) | 19 / 20 | `BeautySalon`/`HairSalon`/`NailSalon`, ověřené `AggregateRating` (`5.0` / `20` recenzí), `Review` položky, `Service`, `OfferCatalog`, `BlogPosting` (`mentions`), `ImageGallery` (`22` fotek) |
+| Externí autorita, backlinky & brand mentions | 9 / 20 | Založen a v `sameAs` napojen oficiální profil **`firmy.cz`** (`14105215`); stále chybí dofollow odkaz z `matejboska.cz` a URL sociálních sítí |
+| Multijazyčné pokrytí pro AI dotazy (CS/EN/DE) | 19 / 20 | Plné pokrytí CS (`/blog/` + `/caste-dotazy/`), EN (`/en/faq/` + `/en/guides/`), DE (`/de/faq/` + `/de/ratgeber/`) včetně `Nagelstudio Prag Preise` |
+| **Celkem** | **83 / 100** | **Výrazný skok v entitních signálech a sociálním důkazu (`20` recenzí + `Firmy.cz` + `22` reálných fotek); prioritou zůstává `matejboska.cz` odkaz, Setmore GA4 a sociální sítě** |
 
 > **Metodická poznámka (Google Search Relations — AI Optimization Guide, 2026):**  
 > Veškerá doporučení níže odlišují doložené technické standardy (kvalita obsahu, statický HTML rendering, struktura entity, GBP, reálné recenze) od neověřených mýtů (`llms.txt` Google Search ignoruje; `FAQPage` rich snippets Google ukončil 7. 5. 2026).
@@ -63,10 +63,9 @@ Soubor `robots.txt` (`https://icono-studio.cz/robots.txt`) explicitně povoluje 
 ## 4. `llms.txt` Status
 
 - **Stav:** **Přítomno a aktualizováno** (`https://icono-studio.cz/llms.txt`).
-- **Co obsahuje po 1. vlně:**
-  - Základní NAP fakta (adresa, telefon, otevírací doba, IČO `24640077`), Setmore URL a odkaz na Google Business Profile.
-  - Automaticky odstraněna expirovaná akce (`promoOver() === true`, akce skončila `2026-11-16`).
-  - Všech `10` služeb, CS/EN/DE FAQ huby (`/caste-dotazy/`, `/en/faq/`, `/de/faq/`), všech `14` českých blogových článků i nové sekce `/en/guides/` a `/de/ratgeber/`.
+- **Co obsahuje po 2. vlně (`2026-12-04`):**
+  - Základní NAP fakta (adresa, telefon, otevírací doba, IČO `24640077`), Setmore URL, odkaz na Google Business Profile (`5.0/5` · `20` recenzí) a nově i profil **`Firmy.cz`** (`14105215`).
+  - Všech `10` služeb, CS/EN/DE FAQ huby (`/caste-dotazy/`, `/en/faq/`, `/de/faq/`), všech `14` českých blogových článků i sekce `/en/guides/` a `/de/ratgeber/`.
 - **Realistické očekávání:** Google Search `llms.txt` aktivně nevyužívá. Soubor slouží jako čistá strojová mapa faktů a URL pro AI asistenty a MCP nástroje pracující na vyžádání.
 
 ---
@@ -76,25 +75,25 @@ Soubor `robots.txt` (`https://icono-studio.cz/robots.txt`) explicitně povoluje 
 > **Backlink Health Score: INSUFFICIENT DATA**  
 > Numerické metriky backlink profilu (Domain Authority/Rating, celkový počet odkazujících domén, dofollow/nofollow poměr, toxic score) jsou **`Not Assessed`** — externí SEO API (Ahrefs, Moz, Bing Webmaster, DataForSEO) nejsou v prostředí nakonfigurována a index `Common Crawl` (`CC-MAIN-2026-39`) neobsahoval pro `icono-studio.cz/*` žádné záznamy.
 
-### Přímá ověřená zjištění (live web / SERP kontrola k 25. 11. 2026)
+### Přímá ověřená zjištění (aktualizace k 4. 12. 2026)
 
 | Zdroj / entita | Zjištěný stav | Dopad a náprava |
 |---|---|---|
 | `https://matejboska.cz/` | Zobrazuje logo ICONO STUDIO a textovou referenci, ale obsahuje **0 odkazů** na `https://icono-studio.cz/` (zatímco `icono-studio.cz` z patičky odkazuje ven na `matejboska.cz`) | **Okamžitá oprava:** přidat v portfoliu na `matejboska.cz` přímý dofollow odkaz na `https://icono-studio.cz/` + krátký case study popis (`Bělehradská 643/77, Praha 2`). Mimo tento repozitář (nutno udělat v repu portfolia). |
-| `firmy.cz` & `mapy.cz` | Pro `"ICONO STUDIO"` **0 indexovaných profilů**; na adrese `Bělehradská 643/77` je na `firmy.cz` stále veden předchozí podnik **`CHOP-CHOP PRAHA`** | **Kritický místní blokátor:** zaregistrovat `ICONO STUDIO` na `firmy.cz` (napojí se do `mapy.cz` a českého Seznam ekosystému) a nahlásit přesun/uzavření starého profilu `CHOP-CHOP PRAHA` na této adrese. |
+| `firmy.cz` & `mapy.cz` | **✅ Profil `ICONO STUDIO` založen** (`firmy.cz/detail/14105215-icono-studio-praha-vinohrady.html`) a od 4. 12. 2026 propojen z webu (`sameAs`, patička, `/kontakt/`, `llms.txt`) | Na adrese `Bělehradská 643/77` u `firmy.cz` případně ověřit archivaci předchozího subjektu, aby Mapy.cz ukazovaly čistě `ICONO STUDIO`. |
 | `najisto.centrum.cz` & `zlatestranky.cz` | **0 indexovaných záznamů** pro `"ICONO STUDIO"` | Vytvořit konzistentní NAP zápisy (`ICONO STUDIO`, `Bělehradská 643/77, 120 00 Praha 2`, `+420 721 376 737`, `https://icono-studio.cz/`). |
-| Wikipedia, Reddit, YouTube, LinkedIn | Žádná zjištěná brandová zmínka mimo Google Business Profile | Pro ChatGPT & Perplexity autoritu přidat profil na sociálních sítích (`sameAs` v `src/data.mjs` je připraven na `instagram` a `facebook`, momentálně `null`) a krátká showcase videa / Reels s odkazem v profilu. |
-| Google Search Console (`Pages.csv`) | `147` parametrických URL `/?rwg_token=...` (Reserve with Google) s `1` kliknutím | V pořádku — stránky mají správně nastavený `<link rel="canonical" href="https://icono-studio.cz/">`, tokeny nekanibalizují a netřeba je blokovat v `robots.txt`. |
+| Wikipedia, Reddit, YouTube, LinkedIn | Žádná zjištěná brandová zmínka mimo Google Business Profile a Firmy.cz | Pro ChatGPT & Perplexity autoritu přidat profil na sociálních sítích (`sameAs` v `src/data.mjs` je připraven na `instagram` a `facebook`, momentálně `null`) a krátká showcase videa / Reels s odkazem v profilu. |
+| Google Search Console (`Pages.csv`) | Parametrické URL `/?rwg_token=...` (Reserve with Google) na `/` | V pořádku — stránky mají správně nastavený `<link rel="canonical" href="https://icono-studio.cz/">`, tokeny nekanibalizují a netřeba je blokovat v `robots.txt`. |
 
 ---
 
-## 6. GSC Funnel Data & Passage-Level Citability (`2026-10-08` – `2026-11-23`)
+## 6. GSC Funnel Data & Passage-Level Citability (`2026-10-08` – `2026-12-02`)
 
-- **Celkem v GSC:** `138` kliknutí, `3 945` zobrazení, CTR `3,50 %` (posledních 23 dnů: `90` kliknutí / `3 109` zobr. vs. prvních 24 dnů `48` / `836` — organický dosah roste ~`3,7×`).
-- **Zařízení:** Mobil `113` kliknutí / `2 893` zobr. (`3,91 %` CTR, poz. `6,0`), Desktop `25` kliknutí / `1 023` zobr. (`2,44 %` CTR, poz. `15,32`).
-- **Země:** CZ `118` / `3 304` (`poz. 8,23`), DACH dohromady `350` zobr. (DE `200`, AT `120`, CH `30`), EN/mezinárodní návštěvnost roste na `/en/` (`205` zobr.) a `/en/gel-acrylic-nails-prague-2/` (`168` zobr.).
-- **Citovatelnost pasáží po 1. vlně:**
-  - Všechny články v `src/blog.mjs`, `src/blog-posts-2.mjs`, nově `src/blog-posts-3.mjs` a průvodci v `src/guides.mjs` mají answer-first `<aside class="post-tldr">`, odstavce `≤ 75` slov, srovnávací `<table class="cmp cmp--text">` a inline SVG grafy (`<figure class="post-chart">`), vše v prvních 25–30 % textu a s reálnými čísly z `src/data.mjs`.
+- **Celkem v GSC:** `186` kliknutí, `6 038` zobrazení, CTR `3,08 %` (po nasazení 1. vlny `25. 11.` – `2. 12.` zrychlilo tempo kliků ze `2,96/den` na **`5,50/den`**, zobrazení z `86,5/den` na **`235,5/den`**).
+- **Zařízení:** Mobil `142` kliknutí / `4 313` zobr. (`3,29 %` CTR, poz. `6,49`), Desktop `43` / `1 684` (`2,55 %` CTR, poz. `13,64`), Tablet `1` / `41`.
+- **Země:** CZ `160` / `5 053` (`poz. 7,97`), DACH dohromady **`514` zobr. / `11` kliknutí** (DE `302/5`, AT `174/4`, CH `38/2`), EN stránka `/en/` má `11` kliků / `255` zobr. a `/en/gel-acrylic-nails-prague-2/` narostla na `211` zobr. (`5` kliků).
+- **Citovatelnost pasáží po 2. vlně:**
+  - Všechny články v `src/blog*.mjs` a průvodci v `src/guides.mjs` mají answer-first `<aside class="post-tldr">`, odstavce `≤ 75` slov, srovnávací `<table class="cmp cmp--text">`, inline SVG grafy a ve klíčových cenových/barber článcích nově i inline konverzní blok `<aside class="post-callout">`.
 
 ---
 
@@ -105,13 +104,13 @@ Soubor `robots.txt` (`https://icono-studio.cz/robots.txt`) explicitně povoluje 
 
 ---
 
-## 8. Top 5 Highest-Impact Next Changes (2. vlna)
+## 8. Další doporučené kroky mimo repozitář (po 2. vlně)
 
 1. **Propojit Setmore s GA4 `G-WXLSVQBN3C` a nastavit Key Events v GA4 Adminu:** Bez toho měříte proklik na Setmore (`click_book`, `generate_lead`), ale nevidíte dokončení rezervace uvnitř `iconostudio.setmore.com`.
-2. **Založit `firmy.cz` / `mapy.cz` + opravit starý profil `CHOP-CHOP PRAHA` + doplnit zpětný odkaz z `matejboska.cz`:** Okamžité odblokování lokálních backlinků a správného přiřazení adresy `Bělehradská 643/77` v českých mapách a AI vyhledávačích.
-3. **Vyplnit `site.instagram` a `site.facebook` v `src/data.mjs` + rozjet Google Business Profile (služby s cenami + Q&A + týdenní posty):** Uzavře `sameAs` entitní graf v `LocalBusiness` JSON-LD a zlepší viditelnost na lokální dotazy `barber praha 2` (poz. `44,25`) a `barber ip pavlova` (poz. `4,74`).
+2. **Doplnit zpětný odkaz z `matejboska.cz` + zápisy `najisto.centrum.cz` / `zlatestranky.cz`:** Odblokuje přímý dofollow backlink a posílí entitní autoritu pro `barber praha 2` (poz. `45,33`) i `barber ip pavlova` (poz. `4,67`).
+3. **Vyplnit `site.instagram` a `site.facebook` v `src/data.mjs` + rozjet Google Business Profile (služby s cenami + Q&A + týdenní posty):** Uzavře `sameAs` entitní graf v `LocalBusiness` JSON-LD.
 4. **Doplnit reálný kontaktní formulář (nebo potvrdit e-mail pro příjem poptávek) na `/kontakt/`:** Sledování `contact_form_submit` + `generate_lead` je už v `js/cta.js` připravené, ale na webu zatím fyzicky není `<form>` ani e-mailová adresa studia.
-5. **Přidat reálná jména a medailonky týmu (`site.team` v `src/data.mjs`) a autentické fotky k článkům (sundání nehtů, Head Spa, řasy):** Odemkne `Person` schema + zlepší E-E-A-T signály (Google "Who/How/Why") a konverzi v Search/AI.
+5. **Přidat reálná jména a medailonky týmu (`site.team` v `src/data.mjs`) a autentické fotky z barber křesla (úprava vousů / břitva):** Odemkne `Person` schema + zlepší E-E-A-T signály a konverzi u `úprava vousů`.
 
 ---
 
@@ -119,9 +118,9 @@ Soubor `robots.txt` (`https://icono-studio.cz/robots.txt`) explicitně povoluje 
 
 | Schema typ | Kde je nasazeno | Stav |
 |---|---|---|
-| `BeautySalon` / `HairSalon` / `NailSalon` (`/#business`) | Všech `75` stránek | ✅ Doplněno `knowsAbout` (CS/EN/DE), `ReserveAction`, otevírací doba, IČO; na homepage nově `6` ověřených `Review` položek ze `site.reviews`. |
-| `AggregateRating` | *Záměrně nenasazeno* | ⏳ Chybí ověřený aktuální počet všech GBP recenzí a průměrné skóre — vkládat až po ověření (nikdy nevymýšlet). |
-| `Service` + `OfferCatalog` | 10 služeb × 3 jazyky + `/cenik/` (3 jazyky) | ✅ Generuje `Product snippets` v Search (`378` zobr. v `Search appearance.csv`). |
+| `BeautySalon` / `HairSalon` / `NailSalon` (`/#business`) | Všech `75` stránek | ✅ Doplněno `knowsAbout` (CS/EN/DE), `ReserveAction`, otevírací doba, IČO, `Firmy.cz` + GBP `sameAs`; na homepage `17` neprázdných `Review` položek z celkových `20` Google recenzí. |
+| `AggregateRating` | Všech `75` stránek (`/#business`) | ✅ Nasazeno ověřené skóre **`5.0` z `5`** při **`20` recenzích** na Googlu. |
+| `Service` + `OfferCatalog` | 10 služeb × 3 jazyky + `/cenik/` (3 jazyky) | ✅ Generuje `Product snippets` v Search (`552` zobr. / `8` kliknutí, CTR `1,45 %` v `Search appearance.csv`). |
 | `BlogPosting` | `14` CS článků + `6` EN/DE průvodců | ✅ Obsahuje `wordCount`, `datePublished`, `dateModified`, `mentions` (propojení na konkrétní `Service` URL). |
 | `FAQPage` | Stránky s viditelným FAQ | ℹ️ Synchronní s viditelným textem (hlídá `check.mjs`), Google FAQ rich results ukončil 7. 5. 2026 — ponechat jako čistý datový popis bez spoléhání na SERP rozšíření. |
 | `Person` (autor / tým) | *Zatím `Organization`* | ⏳ Napojit, jakmile majitel dodá reálná jména a praxi barbera/manikérky. |

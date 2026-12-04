@@ -102,7 +102,11 @@ for (const lang of LANGS) {
     }
     if (lang !== 'cs') {
       if (/\bKč\b/.test(text)) warn(f, 'contains “Kč” (use CZK)');
-      const noReviews = decode(main.replace(/<section[^>]*id="recenze"[\s\S]*?<\/section>/, ' ').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+      const noReviews = decode(main
+        .replace(/<section[^>]*id="recenze"[\s\S]*?<\/section>/g, ' ')
+        .replace(/<figure class="review">[\s\S]*?<\/figure>/g, ' ')
+        .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ')
+        .replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
       const left = noReviews.replace(CZECH_OK, '').match(CZECH_ONLY);
       if (left) warn(f, `leftover Czech characters (${[...new Set(left)].join('')}) – untranslated text?`);
     }
@@ -314,12 +318,13 @@ for (const { lang, file: f, isIndex, guide } of guideFiles) {
   console.log(`${f.padEnd(52)} words ${String(words).padStart(5)}  title ${title.length}  desc ${desc.length}`);
 }
 
-// ---- “Naše práce” carousel: 9 real photos on home and the nail hub, each with a descriptive alt ----
+// ---- “Naše práce” carousel: real photos on home and the nail hub, each with a descriptive alt ----
+const expectedShowcase = (site.photos.showcase || []).length;
 for (const lang of LANGS) for (const key of ['home', 'nails']) {
   const f = fileFor(pathFor(key, lang));
   const html = await readFile(join(root, f), 'utf8');
   const imgs = [...html.matchAll(/<li class="showcase-card"[\s\S]*?<img [^>]*alt="([^"]*)"/g)].map((m) => decode(m[1]));
-  if (imgs.length !== 9) warn(f, `showcase has ${imgs.length} photos, expected 9`);
+  if (imgs.length !== expectedShowcase) warn(f, `showcase has ${imgs.length} photos, expected ${expectedShowcase}`);
   imgs.forEach((a, i) => { if (a.length < 45) warn(f, `showcase photo ${i + 1}: alt too short (“${a}”)`); });
   if (new Set(imgs).size !== imgs.length) warn(f, 'showcase alts are not unique');
   if (!html.includes('"@type":"ImageGallery"')) warn(f, 'no ImageGallery JSON-LD');

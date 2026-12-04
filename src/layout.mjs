@@ -117,8 +117,16 @@ export const openBadge = (cls = '') => {
 /* ---------- map / location ---------- */
 export const mapEmbed = () => `
   <div class="map" data-map data-src="${links.mapEmbed}" data-title="${esc(t('map.title'))}">
-    <noscript><a class="btn btn--dark" href="${links.mapPlace}">${t('btn.openMap')}</a></noscript>
+    <iframe src="${links.mapEmbed}" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="${esc(t('map.title'))}"></iframe>
   </div>`;
+
+export const trustBadge = (tone = 'light') => (site.googleBusinessUrl && site.ratingSummary ? `
+  <a class="trust-pill trust-pill--${tone}" href="${site.googleBusinessUrl}" target="_blank" rel="noopener" data-track="click_reviews_all">
+    <span class="trust-stars" aria-hidden="true">★★★★★</span>
+    <strong>${site.ratingSummary.value} / 5</strong>
+    <span aria-hidden="true">·</span>
+    <span>${t('reviews.trustCount', { count: site.ratingSummary.count })}</span>
+  </a>` : '');
 
 export const idLine = () => `<p class="ico-line">${esc(site.legalName)} · ${t('legal.ico')} ${site.ico}</p>`;
 export const addressLine = () => `${site.postalCode} ${t('city')} – ${site.district}`;
@@ -301,35 +309,43 @@ export const workSection = (tone = 'light') => {
 };
 
 /* ---------- reviews / team / gallery (rendered only when real content exists) ---------- */
-export const galleryGrid = (items) => `
+export const galleryGrid = (items) => {
+  const alts = tList('showcase.items');
+  return `
   <div class="gallery" data-stagger>
-    ${items.map((g, i) => `<figure class="gallery-item gallery-item--${i % 6}"><img src="${g.src}" alt="${esc(g.alt)}" width="${g.width}" height="${g.height}" loading="lazy" decoding="async"></figure>`).join('')}
+    ${items.map((g, i) => {
+      const alt = g.showcaseIndex !== undefined && alts[g.showcaseIndex] ? alts[g.showcaseIndex].alt : (g.alt || '');
+      const srcset = g.srcset ? ` srcset="${g.srcset}" sizes="(min-width: 900px) 30vw, 48vw"` : '';
+      return `<figure class="gallery-item gallery-item--${i % 6}"><img src="${g.src}"${srcset} alt="${esc(alt)}" width="${g.width}" height="${g.height}" loading="lazy" decoding="async"></figure>`;
+    }).join('')}
   </div>`;
+};
 
 /* ---------- reviews: two marquee rows moving in opposite directions (pure CSS, pauses on hover / focus) ---------- */
-const initials = (name) => name.replace(/\./g, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+const initials = (name) => name.replace(/[.“”]/g, '').split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 const reviewCard = (r, hidden) => `
         <figure class="rv-card"${hidden ? ' aria-hidden="true"' : ''}>
           <div class="rv-stars" role="img" aria-label="${r.stars || 5} ${t('reviews.stars')}">${'★'.repeat(r.stars || 5)}</div>
-          <blockquote><p lang="${r.lang || 'cs'}">${esc(r.text)}</p></blockquote>
+          <blockquote${r.text ? '' : ' class="rv-quote-empty"'}><p lang="${r.text ? (r.lang || 'cs') : getLang()}">${r.text ? esc(r.text) : t('reviews.starsOnly')}</p></blockquote>
           <figcaption><span class="rv-avatar" aria-hidden="true">${esc(initials(r.author))}</span><span class="rv-who"><strong>${esc(r.author)}</strong><small>${t('reviews.source')}${r.note ? ` · ${t(`reviews.${r.note}`)}` : ''}</small></span></figcaption>
         </figure>`;
 const reviewRow = (items, reverse) => `
       <div class="rv-row${reverse ? ' rv-row--rev' : ''}">${[0, 1, 2, 3].map((k) => `<div class="rv-set">${items.map((r) => reviewCard(r, k > 0)).join('')}</div>`).join('')}
       </div>`;
-export const reviewsSection = () => {
-  const all = site.reviews.filter((r) => r.text);
+export const reviewsSection = (tone = 'light') => {
+  const all = site.reviews || [];
   if (!all.length) return '';
   const half = Math.ceil(all.length / 2);
   return `
-  <section class="section section--light reviews-sec" id="recenze" aria-label="${esc(t('reviews.aria'))}">
+  <section class="section section--${tone} reviews-sec" id="recenze" aria-label="${esc(t('reviews.aria'))}">
     <div class="wrap">
-      <div class="section-head" data-reveal><div><p class="eyebrow">${t('reviews.eyebrow')}</p><h2>${t('reviews.heading')}</h2><p class="lead">${t('reviews.lead')}</p></div></div>
+      <div class="section-head" data-reveal><div><p class="eyebrow">${t('reviews.eyebrow')}</p><h2>${t('reviews.heading')}</h2><p class="lead">${t('reviews.lead')}</p></div>${trustBadge(tone === 'black' ? 'dark' : 'light')}</div>
     </div>
     <div class="rv-marquee">${reviewRow(all.slice(0, half), false)}${reviewRow(all.slice(half), true)}
     </div>
     <div class="wrap rv-links">
       ${site.googleBusinessUrl ? `<a class="text-link" href="${site.googleBusinessUrl}" target="_blank" rel="noopener" data-track="click_reviews_all">${t('reviews.all')}</a>` : ''}
+      ${site.firmyUrl ? `<a class="text-link" href="${site.firmyUrl}" target="_blank" rel="noopener" data-track="click_firmy">${t('reviews.firmy')}</a>` : ''}
       ${site.googleReviewsUrl ? `<a class="btn btn--dark" href="${site.googleReviewsUrl}" target="_blank" rel="noopener" data-track="click_review">${t('reviews.write')}</a>` : ''}
     </div>
   </section>`;
@@ -406,7 +422,7 @@ const PRICE_MIN_MAX = (() => {
 })();
 
 export function localBusinessSchema(absolute, { includeReviews = false } = {}) {
-  const sameAs = [site.instagram, site.facebook, site.googleBusinessUrl].filter(Boolean);
+  const sameAs = [site.instagram, site.facebook, site.googleBusinessUrl, site.googleShortUrl, site.firmyUrl].filter(Boolean);
   const obj = {
     '@context': 'https://schema.org',
     '@type': ['BeautySalon', 'HairSalon', 'NailSalon'],
@@ -417,6 +433,16 @@ export function localBusinessSchema(absolute, { includeReviews = false } = {}) {
     telephone: site.phone,
     identifier: { '@type': 'PropertyValue', propertyID: 'IČO', value: site.ico },
     priceRange: PRICE_MIN_MAX,
+    ...(site.ratingSummary ? {
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: site.ratingSummary.value,
+        bestRating: '5',
+        worstRating: '1',
+        ratingCount: String(site.ratingSummary.count),
+        reviewCount: String(site.ratingSummary.count),
+      },
+    } : {}),
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.street,
@@ -452,7 +478,7 @@ export function localBusinessSchema(absolute, { includeReviews = false } = {}) {
     },
   };
   if (includeReviews && site.reviews && site.reviews.length) {
-    obj.review = site.reviews.map((r) => ({
+    obj.review = site.reviews.filter((r) => r.text).map((r) => ({
       '@type': 'Review',
       author: { '@type': 'Person', name: r.author },
       reviewRating: { '@type': 'Rating', ratingValue: String(r.stars || 5), bestRating: '5' },
@@ -731,7 +757,11 @@ ${body}
         </address>
         <p class="footer-title footer-title--hours">${t('hours.title')}</p>
         ${hoursList()}
+        ${trustBadge('dark')}
         <p class="footer-ico">${esc(site.legalName)} · ${t('legal.ico')} ${site.ico}</p>
+        <div class="footer-map">
+          <iframe src="${links.mapEmbed}" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="${esc(t('map.title'))}"></iframe>
+        </div>
       </div>
       <nav class="footer-links" aria-label="${esc(t('footer.servicesAria'))}">
         <p class="footer-title">${t('footer.services')}</p>
@@ -750,7 +780,9 @@ ${body}
         <a href="${links.book}" target="_blank" rel="noopener" data-track="click_book">${t('btn.book')}</a>
         <a href="${links.call}" data-track="click_call">${t('btn.call')}</a>
         <a href="${links.directions}" target="_blank" rel="noopener" data-track="click_directions">${t('btn.directions')}</a>
+        ${site.googleBusinessUrl ? `<a href="${site.googleBusinessUrl}" target="_blank" rel="noopener" data-track="click_reviews_all">${t('reviews.all')}</a>` : ''}
         ${site.googleReviewsUrl ? `<a href="${site.googleReviewsUrl}" target="_blank" rel="noopener" data-track="click_review">${t('footer.review')}</a>` : ''}
+        ${site.firmyUrl ? `<a href="${site.firmyUrl}" target="_blank" rel="noopener" data-track="click_firmy">${t('footer.firmy')}</a>` : ''}
         ${site.instagram ? `<a href="${site.instagram}" target="_blank" rel="noopener me" data-track="click_instagram">Instagram</a>` : ''}
         ${site.facebook ? `<a href="${site.facebook}" target="_blank" rel="noopener me">Facebook</a>` : ''}
       </nav>

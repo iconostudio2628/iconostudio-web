@@ -10,6 +10,7 @@ export const PUBLISHED = '2026-10-09'; // first three articles
 export const MODIFIED = '2026-11-04'; // content review batch 1–2
 export const PUBLISHED_2 = '2026-11-04'; // second batch of articles
 export const PUBLISHED_3 = '2026-11-25'; // third batch + refreshed price/CTR articles
+export const MODIFIED_4 = '2026-12-04'; // Dec 2026 GSC CTR + CRO wave
 
 /** “650 Kč” – a single amount, or `label` picks one variant of a multi-price item (e.g. 'Gellak'). */
 export const price = (id, label) => {
@@ -77,6 +78,19 @@ export const figNail = (i, caption) => {
   <figcaption>${caption}</figcaption>
 </figure>`;
 };
+
+/** High-contrast inline booking callout mid-article (Setmore booking + optional service link). */
+export const postCallout = ({ title, text, bookLabel, href, linkLabel }) => `
+<aside class="post-callout">
+  <div class="post-callout-copy">
+    <strong>${esc(title)}</strong>
+    <p>${esc(text)}</p>
+  </div>
+  <div class="post-callout-actions">
+    <a class="btn btn--dark" href="${site.booking.page}" target="_blank" rel="noopener" data-track="click_book" data-cta="post">${esc(bookLabel)}</a>
+    ${href && linkLabel ? `<a class="btn btn--ghost" href="${href}">${esc(linkLabel)}</a>` : ''}
+  </div>
+</aside>`;
 
 export const where = () => `
 <h2>Kde nás najdete a jak se objednat?</h2>

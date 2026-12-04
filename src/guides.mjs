@@ -5,7 +5,7 @@ import {
   breadcrumbs, breadcrumbSchema, faqSection, finalCta, layout, esc, btnBook, btnCall, hoursSummary,
 } from './layout.mjs';
 import { getLang, LANG_META, lp } from './i18n/index.mjs';
-import { NAME, PUBLISHED_3, table, barChart, fig, figNail } from './blog-kit.mjs';
+import { NAME, PUBLISHED_3, MODIFIED_4, table, barChart, fig, figNail, postCallout } from './blog-kit.mjs';
 
 const amt = (id, variantIdx) => {
   const it = itemById(id);
@@ -60,14 +60,14 @@ export const guidePairs = [
     id: 'nail-prices',
     category: 'nails',
     published: PUBLISHED_3,
-    modified: PUBLISHED_3,
+    modified: MODIFIED_4,
     services: ['manikura-praha-2', 'gelove-akrylove-nehty-praha-2', 'pedikura-praha-2'],
     en: {
       slug: 'nail-salon-prague-prices',
-      crumb: 'Nail Salon Prices Prague 2',
+      crumb: 'Nail Salon Prague Prices',
       teaser: 'Manicure, Shellac, Gellak, gel extensions & Footlogix pedicure rates in CZK near I. P. Pavlova.',
       title: 'Nail Salon Prague Prices 2026 · from 350 CZK | ICONO',
-      description: 'Transparent 2026 nail salon prices in Prague 2 near I. P. Pavlova: classic manicure 350 CZK, Gellak 550 CZK, gel nails 650 CZK, Footlogix pedicure 650 CZK.',
+      description: 'Nail salon Prague prices 2026 (5.0 ★ · 20 reviews): manicure from 350 CZK, Gellak 550 CZK, gel nails 650 CZK, Footlogix pedicure 650 CZK. Book online.',
       h1: 'Nail Salon Prague Prices: Manicure, Gel Nails & Pedicure in Prague 2',
       about: 'Nail salon prices in Prague 2',
       keyword: ['nail salon prague prices', 'gel nails prague 2', 'manicure i p pavlova'],
@@ -76,7 +76,7 @@ export const guidePairs = [
 <h2>What does a nail salon in Prague 2 cost in 2026?</h2>
 <p>Looking for transparent nail salon Prague prices without surprise add-ons at checkout? ICONO STUDIO on Bělehradská 643/77 sits three minutes on foot from I. P. Pavlova metro (Line C) and a short walk from Náměstí Míru (Line A). Every manicure, gel extension, Gel X, pedicure and removal rate in Czech crowns (CZK) is published upfront and matches our <a href="/cenik/">studio price list</a>.</p>
 <p>Short on time during a Prague trip or looking for a regular studio in Vinohrady? Choose between natural-nail care (classic manicure, CND Shellac, Gellak), structural extensions (gel, acrylic or Gel X), and studio pedicure including Canadian Footlogix treatments.</p>
-${barChart('en-nail-prices-chart', 'Nail & Pedicure Rates at ICONO STUDIO (CZK)', 'Published prices from the ICONO STUDIO Prague 2 price list (November 2026).', [
+${barChart('en-nail-prices-chart', 'Nail & Pedicure Rates at ICONO STUDIO (CZK)', 'Published prices from the ICONO STUDIO Prague 2 price list (December 2026).', [
   { label: 'Classic manicure', value: rawVal('man-classic'), display: amt('man-classic') },
   { label: 'Classic pedicure', value: rawVal('ped-classic'), display: amt('ped-classic') },
   { label: 'Manicure Gellak', value: rawVal('man-gellak'), display: amt('man-gellak') },
@@ -93,6 +93,13 @@ ${table('Manicure and Hand Spa package rates in CZK', ['Treatment', 'Standard', 
   ['Manicure with Gellak', amt('man-gellak'), amt('man-pk-gellak')],
   ['Manicure with CND Shellac', amt('man-cnd'), amt('man-pk-cnd')],
 ])}
+${postCallout({
+  title: 'Ready to book your nail appointment in Prague 2?',
+  text: 'Reserve a chair on Bělehradská 643/77 (I. P. Pavlova) in under a minute — rated 5.0 ★ (20 Google reviews).',
+  bookLabel: 'Book nails online',
+  href: '/nail-studio-praha-2/',
+  linkLabel: 'Nail studio overview',
+})}
 <h2>Gel, acrylic & Gel X nail extension prices</h2>
 <p>Need extra length, a sharper almond or coffin silhouette, or structural reinforcement for thin nails? Our <a href="/gelove-akrylove-nehty-praha-2/">gel and acrylic nails in Prague 2</a> cost ${amt('mod-nove')} for a brand-new set with single colour, and ${amt('mod-dopl')} for a regular refill every two to four weeks.</p>
 <p>Prefer pre-shaped soft gel full-cover tips that feel featherlight? Gel X nail extensions cost ${amt('mod-gelx')}. You can also pair extensions with soothing hand spa care (${amt('mod-pk')} for a new set, ${amt('mod-pk-dopl')} for a refill). Extra-long lengths carry a transparent surcharge starting at ${amt('ost-dlouhe')} (50 / 150 / 200 CZK by length).</p>
@@ -116,9 +123,9 @@ ${figNail(0, 'White French tips with crisp gold lines crafted at ICONO STUDIO in
     de: {
       slug: 'nagelstudio-prag-preise',
       crumb: 'Nagelstudio Prag Preise',
-      teaser: 'Maniküre, Shellac, Gellak, Gelnägel & Footlogix-Pediküre in Prag 2 mit Preisen in CZK.',
+      teaser: 'Nagelstudio Prag Preise 2026: Maniküre ab 350 CZK, Gelnägel 650 CZK, Shellac & Footlogix-Pediküre.',
       title: 'Nagelstudio Prag Preise 2026 · ab 350 CZK | ICONO',
-      description: 'Nagelstudio Prag Preise 2026 bei I. P. Pavlova: Maniküre ab 350 CZK, Gellak 550 CZK, Gelnägel 650 CZK, Footlogix-Pediküre 650 CZK. Online buchen.',
+      description: 'Nagelstudio Prag Preise 2026 (5,0 ★ · 20 Bewertungen): Maniküre ab 350 CZK, Gellak 550 CZK, Gelnägel 650 CZK, Footlogix-Pediküre 650 CZK. Online buchen.',
       h1: 'Nagelstudio Prag Preise 2026: Maniküre, Gelnägel & Pediküre in Prag 2',
       about: 'Nagelstudio Prag Preise',
       keyword: ['nagelstudio prag preise', 'gelnägel prag 2', 'maniküre i p pavlova'],
@@ -127,7 +134,7 @@ ${figNail(0, 'White French tips with crisp gold lines crafted at ICONO STUDIO in
 <h2>Was kostet ein Nagelstudio in Prag 2 im Jahr 2026?</h2>
 <p>Wer in Prag ein zuverlässiges Nagelstudio nahe I. P. Pavlova oder Náměstí Míru sucht, wünscht sich vor allem eins: klare Preise ohne versteckte Zuschläge vor Ort. Im ICONO STUDIO auf der Bělehradská 643/77 in Prag 2 (Vinohrady) stehen sämtliche Preise für Maniküre, Gelnägel, Acrylnägel, Gel X, Pediküre und Entfernung transparent in tschechischen Kronen (CZK) fest und entsprechen 1:1 unserer <a href="/cenik/">Studio-Preisliste</a>.</p>
 <p>Ob während einer Städtereise in Prag oder als festes Stammstudio im Zentrum: Sie wählen vor der Buchung genau zwischen Naturnagelpflege (klassische Maniküre, Gellak, CND Shellac), stabiler Modellage (Gel, Acryl oder Gel X) und gepflegten Füßen mit klassischer oder Footlogix-Pediküre.</p>
-${barChart('de-nail-prices-chart', 'Nagelstudio & Pediküre Preise im ICONO STUDIO (CZK)', 'Offizielle Preise laut aktueller Preisliste Prag 2 (Stand November 2026).', [
+${barChart('de-nail-prices-chart', 'Nagelstudio & Pediküre Preise im ICONO STUDIO (CZK)', 'Offizielle Preise laut aktueller Preisliste Prag 2 (Stand Dezember 2026).', [
   { label: 'Klassische Maniküre', value: rawVal('man-classic'), display: amt('man-classic') },
   { label: 'Klassische Pediküre', value: rawVal('ped-classic'), display: amt('ped-classic') },
   { label: 'Maniküre Gellak', value: rawVal('man-gellak'), display: amt('man-gellak') },
@@ -144,6 +151,13 @@ ${table('Maniküre- und Hand-Spa-Pakete in CZK', ['Leistung', 'Einzeln', 'Mit Ha
   ['Maniküre mit Gellak', amt('man-gellak'), amt('man-pk-gellak')],
   ['Maniküre mit CND Shellac', amt('man-cnd'), amt('man-pk-cnd')],
 ])}
+${postCallout({
+  title: 'Wunschtermin im Nagelstudio Prag 2 sichern',
+  text: 'Direkt online bei I. P. Pavlova (Bělehradská 643/77) buchen – 5,0 ★ bei 20 Google-Bewertungen.',
+  bookLabel: 'Termin online buchen',
+  href: '/nail-studio-praha-2/',
+  linkLabel: 'Nagelstudio Prag 2',
+})}
 <h2>Gel-, Acryl- und Gel-X-Nägel in Prag 2</h2>
 <p>Sie wünschen sich längere Nägel, eine definierte Mandel- oder Ballerina-Form oder mehr Stabilität bei dünnen Nägeln? Unsere <a href="/gelove-akrylove-nehty-praha-2/">Gel- und Acrylnägel in Prag 2</a> kosten als Neuanlage mit Farbe ${amt('mod-nove')}. Das regelmäßige Auffüllen alle zwei bis vier Wochen kostet ${amt('mod-dopl')}.</p>
 <p>Wer vorgeformte Soft-Gel-Tips mit besonders leichtem Tragegefühl sucht, wählt Gel X (${amt('mod-gelx')}). Auf Wunsch gibt es auch Hand-Spa-Pakete für die Neuanlage (${amt('mod-pk')}) oder das Auffüllen (${amt('mod-pk-dopl')}). Für extralange Nägel fällt je nach Länge ein Aufpreis ab ${amt('ost-dlouhe')} (50 / 150 / 200 CZK) an.</p>
@@ -169,7 +183,7 @@ ${figNail(2, 'Mandel-Gelnägel mit klassischer French-Spitze und 3D-Akzent aus d
     id: 'barber-guide',
     category: 'barber',
     published: PUBLISHED_3,
-    modified: PUBLISHED_3,
+    modified: MODIFIED_4,
     services: ['panske-strihy-praha-2', 'uprava-vousu-praha-2', 'panska-kosmetika-praha-2'],
     en: {
       slug: 'walk-in-barber-prague-2',
@@ -205,6 +219,13 @@ ${table('Men’s haircut tiers and inclusions at ICONO STUDIO', ['Service tier',
   ['Student cut (under 18)', `from ${amt('cut-student')}`, 'Cut, styling, balm/cologne'],
   ['Children under 8', amt('cut-deti'), 'Kids haircut'],
 ])}
+${postCallout({
+  title: 'Book your chair near I. P. Pavlova',
+  text: 'Reserve a haircut or beard trim at Bělehradská 643/77 — rated 5.0 ★ (20 Google reviews).',
+  bookLabel: 'Book barber online',
+  href: '/barbershop-praha-2/',
+  linkLabel: 'Barbershop Prague 2',
+})}
 ${fig(site.photos.work[1], 'photos.workB', 'Clean taper and platinum blond styling from the ICONO STUDIO barber chair.')}
 <h2>Beard trim, skin fade & razor detailing</h2>
 <p>A crisp cheek and neckline transforms the whole silhouette even between haircuts. Our <a href="/uprava-vousu-praha-2/">beard trim in Prague 2</a> costs ${amt('vous-uprava')} and covers length grading with clipper/trimmer, clean contour work with shaver or razor, and soothing finishing balm or cologne.</p>
@@ -256,6 +277,13 @@ ${table('Herrenschnitt-Varianten und enthaltene Leistungen', ['Paket', 'Preis', 
   ['Schüler bis 18 Jahre', `ab ${amt('cut-student')}`, 'Schnitt, Styling, Balsam/Cologne'],
   ['Kinder unter 8 Jahren', amt('cut-deti'), 'Kinderschnitt'],
 ])}
+${postCallout({
+  title: 'Stuhl im Barbershop Prag 2 reservieren',
+  text: 'Jetzt Termin in der Bělehradská 643/77 bei I. P. Pavlova sichern – 5,0 ★ (20 Google-Bewertungen).',
+  bookLabel: 'Barber online buchen',
+  href: '/barbershop-praha-2/',
+  linkLabel: 'Barbershop Prag 2',
+})}
 ${fig(site.photos.work[0], 'photos.workA', 'Sauberer Übergang und Platinblond-Styling aus dem Barbershop in Prag 2.')}
 <h2>Bartpflege, Konturen & Rasur</h2>
 <p>Saubere Wangen- und Halslinien lassen auch zwischen zwei Haarschnitten alles ordentlich wirken. Unsere <a href="/uprava-vousu-praha-2/">Bartpflege in Prag 2</a> kostet ${amt('vous-uprava')} und umfasst das Kürzen mit Maschine und Trimmer, klare Konturen per Shaver oder Rasiermesser sowie pflegenden Balsam.</p>
