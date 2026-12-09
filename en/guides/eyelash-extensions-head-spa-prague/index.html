@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" class="promo-over">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>if(Date.now()>=1794783600000)document.documentElement.classList.add('promo-over')</script>
+  <script>if(Date.now()>=1798758000000)document.documentElement.classList.add('promo-over')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
   window.dataLayer = window.dataLayer || [];
@@ -73,10 +73,6 @@
 </head>
 <body class="" data-route="" data-lang="en" data-page-type="guide" data-article-slug="eyelash-extensions-head-spa-prague" data-article-category="beauty">
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <div class="promo-bar" data-promo-live>
-    <a href="/en/offer-15-percent/" data-track="click_promo"><strong>−15%</strong><span class="promo-bar-text">15% off everything except barber · 9–15 Nov 2026</span><span class="promo-bar-link">See the offer <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
-  </div>
   <header class="site-header" data-header>
     <div class="wrap header-inner">
       <a class="brand" href="/en/" aria-label="ICONO STUDIO – Nails &amp; Barber, home page">
@@ -302,7 +298,7 @@
         <a href="/en/guides/">Guides</a>
         <a href="/blog/" hreflang="cs" lang="cs">Blog (in Czech)</a>
         <a href="/en/faq/">FAQ</a>
-        <a href="/en/offer-15-percent/" data-promo-live>Offer −15%: nails, lashes, Head Spa</a>
+        <a href="/en/offer-15-percent/" data-promo-live>−15% with code IconoVánoce until the end of the year</a>
         <p class="footer-title footer-title--gap">Book</p>
         <a href="https://iconostudio.setmore.com" target="_blank" rel="noopener" data-track="click_book">Book an appointment</a>
         <a href="tel:+420721376737" data-track="click_call">Call</a>
@@ -330,6 +326,23 @@
       <a class="sc-book" href="https://iconostudio.setmore.com" target="_blank" rel="noopener" data-track="click_book" data-cta="sticky"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span class="sc-text"><span class="sc-label">Book</span></span></a>
     </div>
   </nav>
+  
+  <dialog class="promo-popup" data-promo-popup data-promo-live aria-labelledby="promo-popup-title" aria-label="15% off all services">
+    <button type="button" class="promo-popup-close" data-promo-popup-close aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <p class="eyebrow">Year-end offer</p>
+    <p class="promo-popup-mark" aria-hidden="true">−15%</p>
+    <h2 class="promo-popup-title" id="promo-popup-title">15% off all services</h2>
+    <p class="promo-popup-text">Nails, lashes, brows, facials, Head Spa and barber. Valid until 31 Dec 2026.</p>
+    <div class="promo-popup-code">
+      <span class="promo-popup-code-label">Code</span>
+      <strong class="promo-popup-code-value" data-promo-code>IconoVánoce</strong>
+      <button type="button" class="promo-popup-copy" data-promo-copy data-label-copy="Copy" data-label-copied="Copied">Copy</button>
+    </div>
+    <div class="promo-popup-actions">
+      <a class="btn btn--book btn--lg" href="https://iconostudio.setmore.com" target="_blank" rel="noopener" data-track="click_book" data-cta="promo-popup"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Book an appointment</span></a>
+      <a class="btn btn--ghost btn--lg" href="/en/offer-15-percent/" data-track="click_promo" data-cta="promo-popup">Offer details</a>
+    </div>
+  </dialog>
   
   <aside class="cookie-banner" id="cookie-consent" data-consent-banner role="dialog" aria-modal="false" aria-labelledby="cookie-consent-title" aria-label="Cookie preferences and analytics consent" hidden>
     <div class="cookie-banner-head">
@@ -365,6 +378,7 @@
   <script src="/js/main.js" defer></script>
   <script src="/js/consent.js" defer></script>
   <script src="/js/cta.js" defer></script>
+  <script src="/js/promo-popup.js" defer></script>
   
 </body>
 </html>

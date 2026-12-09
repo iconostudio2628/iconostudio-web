@@ -4,7 +4,8 @@
    - click_book / click_call / contact_form_submit / click_directions
    Funnel & engagement events:
    - view_service, view_hub, view_price_list, view_contact, view_blog_article, view_faq, view_promo, view_not_found
-   - click_service_card, click_blog_card, click_promo, click_review, click_reviews_all, faq_expand, scroll_depth, language_switch */
+   - click_service_card, click_blog_card, click_promo, click_review, click_reviews_all, faq_expand, scroll_depth, language_switch,
+   - promo_popup_view, promo_popup_close (js/promo-popup.js) */
 (() => {
   'use strict';
 

@@ -1,4 +1,4 @@
-// /akce-manikura-pedikura/ – landing page of the week promotion (15 % off everything except the barber, 9–15 Nov 2026).
+// /akce-manikura-pedikura/ – landing page of the week promotion (15 % off all services, barber included, 9–31 Dec 2026).
 // Built for search and for AI answers: the answer (what, how much, when, where) is in the first paragraph and in the
 // fact list, the discount's scope is the literal ceník (price tables are rendered from priceGroups, no amounts typed
 // here), the Q&A mirrors the visible FAQ as FAQPage JSON-LD (layout does that), SaleEvent + WebPage JSON-LD carry the
@@ -35,8 +35,8 @@ const saleEventSchema = (abs) => {
     offers: promo.slugs.map((slug) => {
       const p = pageBySlug(slug);
       return {
-        '@type': 'Offer', name: `${p.name} ${t('promo.badge')}`, url: abs(pathFor(slug)),
-        description: `${t('promo.page.facts.discount')}: ${t('promo.page.facts.discountV')}. ${t('promo.page.facts.when')}: ${t('promo.page.facts.whenV')}.`,
+        '@type': 'Offer', name: `${p.name} ${t('promo.badge')}`, ...{ serialNumber: promo.code }, url: abs(pathFor(slug)),
+        description: `${t('promo.page.facts.discount')}: ${t('promo.page.facts.discountV')}. ${t('promo.page.facts.code')}: ${promo.code}. ${t('promo.page.facts.when')}: ${t('promo.page.facts.whenV')}.`,
         validFrom: promo.startsAt, validThrough: promo.endsAt, availability: 'https://schema.org/InStock',
         seller: biz, itemOffered: { '@type': 'Service', name: p.name, url: abs(pathFor(slug)) },
       };
@@ -46,7 +46,7 @@ const saleEventSchema = (abs) => {
 const webPageSchema = (abs) => ({
   '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${abs(pathFor('akce'))}#page`, url: abs(pathFor('akce')),
   name: t('promo.page.title'), description: t('promo.page.description'), inLanguage: LANG_META[getLang()].locale.replace('_', '-'),
-  datePublished: '2026-11-05', dateModified: '2026-11-05',
+  datePublished: '2026-11-05', dateModified: '2026-12-09',
   about: { '@id': abs('/#business') }, mainEntity: { '@id': `${abs(pathFor('akce'))}#akce` },
   speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.promo-lead', '.promo-facts'] },
 });
@@ -85,7 +85,7 @@ export function promoPage() {
   <section class="section section--light" id="akce-v-kostce" aria-label="${esc(t('promo.page.factsAria'))}">
     <div class="wrap">
       <dl class="promo-facts" data-reveal>
-        ${['discount', 'when', 'what', 'where', 'book'].map((k) => `<div><dt>${t(`promo.page.facts.${k}`)}</dt><dd>${fill(t(`promo.page.facts.${k}V`))}</dd></div>`).join('')}
+        ${['discount', 'code', 'when', 'what', 'where', 'book'].map((k) => `<div><dt>${t(`promo.page.facts.${k}`)}</dt><dd>${fill(t(`promo.page.facts.${k}V`))}</dd></div>`).join('')}
       </dl>
     </div>
   </section>

@@ -66,7 +66,7 @@ function llmsTxt() {
 ${svc}
 
 ${promoOver() ? '' : `## Aktuální akce
-- [Sleva ${promo.percent} % na manikúru a pedikúru, ${czDate(promo.from)}–${czDate(promo.to)} 2026](${u(promo.path)}): ${promo.percent} % z ceny služeb ze skupin Manikúra a Pedikúra v ceníku, platí od pondělí ${czDate(promo.from)} do neděle ${czDate(promo.to)} 2026
+- [Sleva ${promo.percent} % na všechny služby do konce roku, ${czDate(promo.from)}–${czDate(promo.to)} 2026](${u(promo.path)}): ${promo.percent} % z ceny všech služeb z ceníku (nehty, řasy, obočí, kosmetika, Head Spa i barber), po zadání kódu ${promo.code}, platí od ${czDate(promo.from)} do ${czDate(promo.to)} 2026
 
 `}## Časté dotazy (CS / EN / DE)
 - [Časté dotazy: nehty, pedikúra, řasy a barber](${u('/caste-dotazy/')}): rychlé odpovědi na ceny, doplnění, sundání gel laku, Footlogix, Head Spa a pánský střih

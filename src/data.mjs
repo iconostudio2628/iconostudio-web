@@ -391,18 +391,20 @@ export const nav = [
 ];
 
 /* ---------- time-limited promotion ---------- */
-// Week promotion: 15 % off everything except the barber, Monday 9 – Sunday 15 November 2026 (owner's brief, 2026-11-05/06).
-// Badges, the top bar and the home band carry `data-promo-live`; they disappear on their own after `endsAt`
+// Year-end promotion: 15 % off EVERY service (nails, beauty and barber), from 9 December until 31 December 2026
+// (owner's brief, 2026-12-09; replaces the November week promotion for nails/beauty only).
+// Badges, the top bar, the home band and the popup carry `data-promo-live`; they disappear on their own after `endsAt`
 // (client-side script + class on <html>, and again at the next build). The promotion page stays online
 // and switches to an "offer has ended" notice. To retire the promotion completely delete the `promo` import in layout.mjs.
-const promoGroups = priceGroups.filter((g) => g.area !== 'barber');
+const promoGroups = priceGroups; // every price group, barber included
 export const promo = {
   percent: 15,
-  from: '2026-11-09',
-  to: '2026-11-15',
-  startsAt: '2026-11-09T00:00:00+01:00', // Prague time (CET)
-  endsAt: '2026-11-16T00:00:00+01:00', // end of Sunday 15 November
-  groups: promoGroups.map((g) => g.id), // price groups the discount applies to: every nails + beauty group, no barber
+  code: 'IconoVánoce', // discount code given by the owner (2026-12-09)
+  from: '2026-12-09',
+  to: '2026-12-31',
+  startsAt: '2026-12-09T00:00:00+01:00', // Prague time (CET)
+  endsAt: '2027-01-01T00:00:00+01:00', // end of 31 December 2026
+  groups: promoGroups.map((g) => g.id), // price groups the discount applies to: all of them
   slugs: [...new Set(promoGroups.map((g) => g.page))], // the service pages (booking links)
   path: '/akce-15-procent/',
 };

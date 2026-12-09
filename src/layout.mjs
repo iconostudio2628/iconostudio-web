@@ -55,15 +55,11 @@ export const btnBook = (label = t('btn.book'), cls = '', place = '') =>
 export const btnCall = (label = t('btn.call'), cls = '', place = '') =>
   `<a class="btn btn--ghost ${cls}" href="${links.call}" data-track="click_call"${placeAttr(place)}>${icon('phone')}<span>${label}</span></a>`;
 
-/* ---------- time-limited promotion (15 % off everything except the barber) ---------- */
+/* ---------- time-limited promotion (15 % off all services until the end of 2026) ---------- */
 // Everything promo carries `data-promo-live`: it is hidden by CSS once <html> has the class `promo-over`
 // (set at build time after the end date, and by the inline script in <head> for visitors on an older deploy).
 export const promoBadge = (cls = '') => `<span class="promo-badge${cls ? ` ${cls}` : ''}" data-promo-live><b>${t('promo.badge')}</b><span>${t('promo.dates')}</span></span>`;
 export const promoPill = (tone = 'dark') => `<a class="promo-pill promo-pill--${tone}" href="${promo.path}" data-promo-live data-track="click_promo">${promoBadge('promo-badge--inline')}<span class="promo-pill-text">${t('promo.pill')}</span>${icon('arrow')}</a>`;
-export const promoBar = () => `
-  <div class="promo-bar" data-promo-live>
-    <a href="${promo.path}" data-track="click_promo"><strong>${t('promo.badge')}</strong><span class="promo-bar-text">${t('promo.bar.text')}</span><span class="promo-bar-link">${t('promo.bar.link')} ${icon('arrow')}</span></a>
-  </div>`;
 export const promoBand = () => `
   <section class="band promo-band" data-promo-live aria-label="${esc(t('promo.band.title'))}">
     <div class="wrap band-in">
@@ -73,6 +69,24 @@ export const promoBand = () => `
     </div>
   </section>`;
 export const promoFor = (slug) => promo.slugs.includes(slug);
+// Popup (native <dialog>): shown once per browser session by js/promo-popup.js, never on the promotion page itself.
+export const promoPopup = () => `
+  <dialog class="promo-popup" data-promo-popup data-promo-live aria-labelledby="promo-popup-title" aria-label="${esc(t('promo.popup.aria'))}">
+    <button type="button" class="promo-popup-close" data-promo-popup-close aria-label="${esc(t('promo.popup.close'))}">${icon('close')}</button>
+    <p class="eyebrow">${t('promo.popup.eyebrow')}</p>
+    <p class="promo-popup-mark" aria-hidden="true">${t('promo.badge')}</p>
+    <h2 class="promo-popup-title" id="promo-popup-title">${t('promo.popup.title')}</h2>
+    <p class="promo-popup-text">${t('promo.popup.text')}</p>
+    <div class="promo-popup-code">
+      <span class="promo-popup-code-label">${t('promo.popup.codeLabel')}</span>
+      <strong class="promo-popup-code-value" data-promo-code>${promo.code}</strong>
+      <button type="button" class="promo-popup-copy" data-promo-copy data-label-copy="${esc(t('promo.popup.copy'))}" data-label-copied="${esc(t('promo.popup.copied'))}">${t('promo.popup.copy')}</button>
+    </div>
+    <div class="promo-popup-actions">
+      ${btnBook(t('btn.book'), 'btn--lg', 'promo-popup')}
+      <a class="btn btn--ghost btn--lg" href="${promo.path}" data-track="click_promo" data-cta="promo-popup">${t('promo.popup.more')}</a>
+    </div>
+  </dialog>`;
 
 /* ---------- breadcrumbs ---------- */
 export const breadcrumbs = (trail) => {
@@ -698,7 +712,6 @@ export function layout({ title, description, path, body, robots, schema = [], bo
 </head>
 <body class="${bodyClass}" ${bodyData}>
   <a class="skip-link" href="#main">${t('skip')}</a>
-${promoBar()}
   <header class="site-header" data-header>
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="${esc(t('brandLabel'))}">
@@ -797,6 +810,7 @@ ${body}
   </footer>
 
   ${stickyBar(cta)}
+  ${key === 'akce' ? '' : promoPopup()}
   ${consentBanner()}
 
   <script src="/js/gsap.min.js" defer></script>
@@ -804,6 +818,7 @@ ${body}
   <script src="/js/main.js" defer></script>
   <script src="/js/consent.js" defer></script>
   <script src="/js/cta.js" defer></script>
+  ${key === 'akce' ? '' : '<script src="/js/promo-popup.js" defer></script>'}
   ${scripts.map((src) => `<script src="${src}" defer></script>`).join('\n  ')}
 </body>
 </html>
