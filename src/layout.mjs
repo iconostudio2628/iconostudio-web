@@ -685,6 +685,9 @@ export function layout({ title, description, path, body, robots, schema = [], bo
   ${robots ? `<meta name="robots" content="${robots}">` : '<meta name="robots" content="index, follow, max-image-preview:large">'}
   ${canonical}
   ${alternates}
+  ${site.url ? `<link rel="alternate" type="text/plain" title="llms.txt" href="${absolute('/llms.txt')}">` : ''}
+  ${site.url ? `<link rel="alternate" type="text/plain" title="llms-full.txt" href="${absolute('/llms-full.txt')}">` : ''}
+  ${site.url && (home || key === 'cenik') ? `<link rel="alternate" type="text/markdown" title="Structured Price List (Markdown)" href="${absolute('/pricing.md')}">` : ''}
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="${ogType}">
   <meta property="og:locale" content="${meta.locale}">

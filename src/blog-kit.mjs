@@ -10,7 +10,9 @@ export const PUBLISHED = '2026-10-09'; // first three articles
 export const MODIFIED = '2026-11-04'; // content review batch 1–2
 export const PUBLISHED_2 = '2026-11-04'; // second batch of articles
 export const PUBLISHED_3 = '2026-11-25'; // third batch + refreshed price/CTR articles
+export const PUBLISHED_4 = '2026-12-14'; // fourth batch (Dec 14 GSC + AI-SEO gaps)
 export const MODIFIED_4 = '2026-12-04'; // Dec 2026 GSC CTR + CRO wave
+export const MODIFIED_5 = '2026-12-14'; // Dec 14 AI-SEO & GSC refresh wave
 
 /** “650 Kč” – a single amount, or `label` picks one variant of a multi-price item (e.g. 'Gellak'). */
 export const price = (id, label) => {

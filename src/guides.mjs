@@ -5,7 +5,7 @@ import {
   breadcrumbs, breadcrumbSchema, faqSection, finalCta, layout, esc, btnBook, btnCall, hoursSummary,
 } from './layout.mjs';
 import { getLang, LANG_META, lp } from './i18n/index.mjs';
-import { NAME, PUBLISHED_3, MODIFIED_4, table, barChart, fig, figNail, postCallout } from './blog-kit.mjs';
+import { NAME, PUBLISHED_3, MODIFIED_5, table, barChart, fig, figNail, postCallout } from './blog-kit.mjs';
 
 const amt = (id, variantIdx) => {
   const it = itemById(id);
@@ -60,7 +60,7 @@ export const guidePairs = [
     id: 'nail-prices',
     category: 'nails',
     published: PUBLISHED_3,
-    modified: MODIFIED_4,
+    modified: MODIFIED_5,
     services: ['manikura-praha-2', 'gelove-akrylove-nehty-praha-2', 'pedikura-praha-2'],
     en: {
       slug: 'nail-salon-prague-prices',
@@ -183,7 +183,7 @@ ${figNail(2, 'Mandel-Gelnägel mit klassischer French-Spitze und 3D-Akzent aus d
     id: 'barber-guide',
     category: 'barber',
     published: PUBLISHED_3,
-    modified: MODIFIED_4,
+    modified: MODIFIED_5,
     services: ['panske-strihy-praha-2', 'uprava-vousu-praha-2', 'panska-kosmetika-praha-2'],
     en: {
       slug: 'walk-in-barber-prague-2',
@@ -308,7 +308,7 @@ ${fig(site.photos.work[0], 'photos.workA', 'Sauberer Übergang und Platinblond-S
     id: 'lashes-spa-guide',
     category: 'beauty',
     published: PUBLISHED_3,
-    modified: PUBLISHED_3,
+    modified: MODIFIED_5,
     services: ['prodluzovani-ras-praha-2', 'oboci-praha-2', 'kosmetika-praha-2', 'head-spa-praha-2'],
     en: {
       slug: 'eyelash-extensions-head-spa-prague',
@@ -345,6 +345,13 @@ ${table('Eyelash extension & lift prices in Prague 2 (CZK)', ['Lash service', 'N
   ['Lash lift', amt('ras-lifting'), '—'],
   ['Lash extension removal', amt('ras-odstr'), '—'],
 ])}
+${postCallout({
+  title: 'Ready to book eyelash extensions or Head Spa?',
+  text: 'Reserve at Bělehradská 643/77 (I. P. Pavlova) in under a minute — rated 5.0 ★ (20 Google reviews).',
+  bookLabel: 'Book beauty online',
+  href: '/head-spa-praha-2/',
+  linkLabel: 'Head Spa details',
+})}
 ${fig(site.photos.studio[1], 'photos.studioA', 'Shopfront of ICONO STUDIO on Bělehradská 643/77 in Prague 2.')}
 <h2>What happens inside the 5-step Head Spa ritual?</h2>
 <p>Scalp fatigue, styling product build-up and mental tension respond poorly to a hurried two-minute shampoo. Our <a href="/head-spa-praha-2/">Head Spa in Prague 2</a> (${amt('hs')}) follows a structured five-step sequence: white-sound therapy, acupressure points on the head, deep scalp exfoliation, Asian hair-wash and scalp massage technique, and blow-drying without heavy styling topped with regenerating hair oil.</p>
@@ -396,6 +403,13 @@ ${table('Preise für Wimpernverlängerung & Wimpernlifting (CZK)', ['Behandlung'
   ['Wimpernlifting', amt('ras-lifting'), '—'],
   ['Entfernen von Extensions', amt('ras-odstr'), '—'],
 ])}
+${postCallout({
+  title: 'Wimpern oder Head Spa in Prag 2 online buchen',
+  text: 'Direkt bei I. P. Pavlova (Bělehradská 643/77) reservieren – 5,0 ★ bei 20 Google-Bewertungen.',
+  bookLabel: 'Termin online buchen',
+  href: '/head-spa-praha-2/',
+  linkLabel: 'Head Spa Prag 2',
+})}
 ${fig(site.photos.studio[1], 'photos.studioA', 'Außenansicht des ICONO STUDIO in der Bělehradská 643/77, Prag 2.')}
 <h2>Wie läuft das 5-Schritte Head Spa Ritual ab?</h2>
 <p>Müde Kopfhaut, Styling-Rückstände und Stress verschwinden nicht mit einer schnellen Wäsche. Unser <a href="/head-spa-praha-2/">Head Spa in Prag 2</a> (${amt('hs')}) folgt einem klaren Ablauf in fünf Schritten: Therapie mit Weißem Rauschen, Stimulation der Akupressurpunkte am Kopf, Kopfhaut-Peeling, asiatische Wasch- und Massagetechnik sowie Föhnen (ohne schweres Styling) mit pflegendem Regenerationsöl.</p>

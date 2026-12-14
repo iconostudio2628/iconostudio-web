@@ -13,6 +13,11 @@
 - Jazyky webu: čeština, angličtina (/en/), němčina (/de/)
 - IČO: 24640077
 
+## Strojově čitelné soubory (AI Agents)
+- [Plný kontext studia v jednom souboru (llms-full.txt)](https://icono-studio.cz/llms-full.txt)
+- [Strukturovaný ceník v Markdownu (pricing.md)](https://icono-studio.cz/pricing.md)
+- [XML Sitemap](https://icono-studio.cz/sitemap.xml)
+
 ## Hlavní stránky
 - [Barber Praha 2](https://icono-studio.cz/barbershop-praha-2/)
 - [Nail salon Praha 2](https://icono-studio.cz/nail-studio-praha-2/)
@@ -52,8 +57,10 @@
 - [Barbershop nebo kadeřnictví: kam na pánský střih v Praze 2?](https://icono-studio.cz/blog/barbershop-nebo-kadernictvi/): V čem se barbershop liší od kadeřnictví, co dostanete za cenu pánského střihu a kdy se vyplatí které.
 - [Úprava vousů: jak často chodit k barberovi a jaký tvar zvolit](https://icono-studio.cz/blog/uprava-vousu-jak-casto/): Jak často upravovat vousy, jak vybrat tvar podle obličeje a čím se liší úprava vousů, Timer a VIP Cut.
 - [Pedikúra cena Praha 2: kolik stojí klasická, gel lak i Footlogix](https://icono-studio.cz/blog/pedikura-cena-praha-2/): Přehled cen pedikúry v Praze 2: klasická, s Gellakem nebo CND Shellac, medicinální Footlogix i samotné lakování a masáž.
-- [Gel lak nebo gelové nehty: jaký je rozdíl v ceně, výdrži a délce](https://icono-studio.cz/blog/gel-lak-vs-gelove-nehty/): Rozdíl mezi gel lakem (Gellak, Shellac) a modelací gelových nehtů: kdy stačí zpevnění přírodního nehtu a kdy zvolit gel či Gel X.
+- [Gel lak nebo gelové nehty: co to je a jaký je rozdíl v ceně](https://icono-studio.cz/blog/gel-lak-vs-gelove-nehty/): Rozdíl mezi gel lakem (Gellak, Shellac) a modelací gelových nehtů: kdy stačí zpevnění přírodního nehtu a kdy zvolit gel či Gel X.
 - [Péče o nehty po sundání gelových nehtů a kdy zvolit doplnění](https://icono-studio.cz/blog/pece-o-nehty-po-sundani-gelu/): Jak ošetřit nehty po sundání modelace, kolik stojí P-Shine, vitamin a klasická manikúra, a kdy raději vybrat včasné doplnění.
+- [Gel X nehty: co to je, jak drží, srovnání s gelem i polygelem a cena](https://icono-studio.cz/blog/gel-x-nehty-co-to-je-cena/): Co jsou Gel X nehty, kolik stojí v Praze 2 (650 Kč), jak se liší od gelu, akrylu i polygelu (akrylgelu) a pro koho se hodí.
+- [Úprava obočí Praha 2: barvení, jak na spojené obočí a ceny](https://icono-studio.cz/blog/uprava-oboci-a-spojene-oboci-praha-2/): Ceny úpravy a barvení obočí v Praze 2 (100 a 200 Kč), jak bezpečně upravit spojené obočí a kdy přidat kosmetiku nebo řasy.
 
 ## Guides & Ratgeber (EN / DE)
 - [English Guides Hub](https://icono-studio.cz/en/guides/)

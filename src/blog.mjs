@@ -2,13 +2,19 @@
 // service notes – amounts come from itemById() so they can never drift from the ceník – plus a few external
 // sources that were opened and verified (listed under “Zdroje” on the page). Nothing is invented.
 // Writing checklist: docs/blog-checklist.md (enforced where possible by `npm run check`).
-import { site } from './data.mjs';
+import { site, itemById } from './data.mjs';
 import { breadcrumbs, breadcrumbSchema, faqSection, finalCta, layout, btnBook, btnCall, esc } from './layout.mjs';
 import {
-  NAME, PUBLISHED, MODIFIED, PUBLISHED_3, price, hours, dateCs, table, fig, figNail, where,
+  NAME, PUBLISHED, MODIFIED, MODIFIED_5, price, hours, dateCs, table, barChart, fig, figNail, postCallout, where,
 } from './blog-kit.mjs';
 import { posts2 } from './blog-posts-2.mjs';
 import { posts3 } from './blog-posts-3.mjs';
+import { posts4 } from './blog-posts-4.mjs';
+
+const rawVal = (id, label) => {
+  const it = itemById(id);
+  return label ? it.variants.find((v) => v.label === label).price : it.price;
+};
 
 /* ================================================================== články */
 const postsBase = [
@@ -17,12 +23,12 @@ const postsBase = [
     slug: 'shellac-vs-gellak',
     category: 'nehty',
     published: PUBLISHED,
-    modified: PUBLISHED_3,
+    modified: MODIFIED_5,
     services: ['manikura-praha-2', 'gelove-akrylove-nehty-praha-2'],
     see: ['gel-lak-vs-gelove-nehty', 'manikura-cena-praha-2', 'sundani-gelovych-nehtu'],
     keyword: ['shellac', 'gellak'],
     title: 'Shellac vs. Gellak: rozdíl, výdrž a ceny | ICONO STUDIO',
-    description: 'Shellac vs. Gellak: výdrž, odstranění a ceny. Srovnání z nail salonu v Praze 2 u I. P. Pavlova a tabulka, co zvolit podle toho, jak žijete.',
+    description: 'Co je gel lak Shellac vs. Gellak? Výdrž, odstranění a ceny v Praze 2 u I. P. Pavlova: Gellak 550 Kč, CND Shellac 650 Kč (5,0 ★ · 20 recenzí).',
     h1: 'Shellac vs. Gellak: který gel lak zvolit, když chcete nehty bez starostí',
     crumb: 'Shellac vs. Gellak',
     teaser: 'Dva gel laky, dvě povahy. Srovnání výdrže, odstranění a cen a rozhodovací tabulka podle vašeho každodenního života.',
@@ -36,8 +42,8 @@ const postsBase = [
 <p>Kdo hledá nail salon v Praze, narazí na dvě podobně znějící položky: <strong>Shellac a Gellak</strong>. Oba jsou gel laky, které se nanášejí na podkladovou bázi a vytvrzují v lampě, takže jsou hned suché a nemažou se. Rozdíl nepoznáte na pohled, ale za tři týdny a při odstranění.</p>
 <p>Článek vychází z podkladů, které používáme ve studiu na Bělehradské 643/77 u I. P. Pavlova, z našeho aktuálního ceníku a z jednoho ověřeného externího zdroje.</p>
 
-<h2>Jaký je rozdíl mezi Shellac a Gellak?</h2>
-<p>Shellac je tenký a snadno se odstraňuje, Gellak je tvrdší a drží déle. Výdrž se vždy odvíjí od kvality přirozeného nehtu a od vašich návyků, proto jde o rozmezí, ne o slib.</p>
+<h2>Co je gel lak a jaký je rozdíl mezi Shellac a Gellak?</h2>
+<p>Gel lak je barevný lak na podkladové bázi vytvrzovaný v UV/LED lampě, takže nehet nezvětšuje ani neprodlužuje, ale barva ihned zaschne a vydrží týdny bez oprýskání. Shellac je tenčí a snadno se odmočí, Gellak je tvrdší a drží déle. Výdrž se vždy odvíjí od kvality přirozeného nehtu a vašich návyků.</p>
 ${table('Srovnání CND Shellac a Gellak', ['Vlastnost', 'CND Shellac', 'Gellak'], [
     ['Charakter', 'Tenký, lehký, působí přirozeně', 'Tvrdší, vyšší přilnavost'],
     ['Výdrž (podle ICONO STUDIO)', 'Přibližně od 10 dnů do 3 týdnů', 'Obvykle déle než Shellac'],
@@ -48,6 +54,21 @@ ${table('Srovnání CND Shellac a Gellak', ['Vlastnost', 'CND Shellac', 'Gellak'
     ['Samotné lakování (např. na pedikúře)', price('ped-lak', 'Shellac'), price('ped-lak', 'Gellak')],
     ['Odstranění ve studiu', price('ost-odstr-lak', 'Shellac'), price('ost-odstr-lak', 'Gellak')],
   ])}
+${barChart('chart-shellac-gellak', 'Srovnání cen manikúry a odstranění (Kč)', 'Přímé ceny z aktuálního ceníku ICONO STUDIO na Bělehradské 77.', [
+    { label: 'Odstranění Gellak', value: rawVal('ost-odstr-lak', 'Gellak'), display: price('ost-odstr-lak', 'Gellak') },
+    { label: 'Odstranění CND Shellac', value: rawVal('ost-odstr-lak', 'Shellac'), display: price('ost-odstr-lak', 'Shellac') },
+    { label: 'Manikúra Gellak', value: rawVal('man-gellak'), display: price('man-gellak') },
+    { label: 'Gellak + hand spa', value: rawVal('man-pk-gellak'), display: price('man-pk-gellak') },
+    { label: 'Manikúra CND Shellac', value: rawVal('man-cnd'), display: price('man-cnd') },
+    { label: 'CND Shellac + hand spa', value: rawVal('man-pk-cnd'), display: price('man-pk-cnd') },
+  ])}
+${postCallout({
+    title: 'Objednejte se na manikúru se Shellacem nebo Gellakem',
+    text: 'Rezervujte online na Bělehradské 77 u I. P. Pavlova – hodnoceno 5,0 ★ (20 recenzí na Googlu).',
+    bookLabel: 'Rezervovat manikúru online',
+    href: '/manikura-praha-2/',
+    linkLabel: 'Detail manikúry',
+  })}
 <p>Čísla z oboru jsou podobná. Podle <a href="https://www.healthline.com/health/shellac-vs-gel" rel="noopener" target="_blank">Healthline</a> vydrží gel typicky 2 až 3 týdny a Shellac zhruba 10 až 14 dní. Odmočení Shellacu zabere asi 10 až 15 minut, u gelu 15 až 30 minut a často i více pilování. Healthline ale srovnává Shellac s gelem obecně, zatímco Gellak je gelový lak, takže čísla berte jako orientační.</p>
 
 <h2>Který gel lak zvolit podle vašeho života?</h2>
@@ -74,10 +95,10 @@ ${table('Srovnání CND Shellac a Gellak', ['Vlastnost', 'CND Shellac', 'Gellak'
 <h2>A co když chcete delší nehty?</h2>
 <p>Gel lak nehet obarví, ale nepřidá mu délku. Na prodloužení nebo zpevnění je modelace gelem, akrylem nebo Gel X. <strong>Gel</strong> je pružný a působí lehce a přirozeně. <strong>Akryl</strong> je tvrdší a hodí se i pro klientky, které často pracují rukama. <strong>Gel X</strong> prodlužuje nehet předtvarovanými měkkými gelovými tipy.</p>
 <p>Rozdíl mezi gelem a lakem rozebírá také článek <a href="/blog/gel-lak-vs-gelove-nehty/">gel lak nebo gelové nehty</a>.</p>
-<p>Gel X stojí ${price('mod-gelx')}, doplnění gelových nebo akrylových nehtů s barvou ${price('mod-dopl')}. Srovnání materiálů najdete na stránce <a href="/gelove-akrylove-nehty-praha-2/">gelové a akrylové nehty</a>.</p>
+<p>Gel X stojí ${price('mod-gelx')}, doplnění gelových nebo akrylových nehtů s barvou ${price('mod-dopl')}. Podrobně nově rozepisuje článek <a href="/blog/gel-x-nehty-co-to-je-cena/">co jsou Gel X nehty a srovnání s gelem i polygelem</a> nebo stránka <a href="/gelove-akrylove-nehty-praha-2/">gelové a akrylové nehty</a>.</p>
 
 <h2>Kolik stojí Shellac a Gellak v Praze 2?</h2>
-<p>Ceny platné k ${dateCs(MODIFIED)}:</p>
+<p>Ceny platné k ${dateCs(MODIFIED_5)}:</p>
 <ul class="post-list">
   <li>Klasická manikúra bez barvy: ${price('man-classic')}</li>
   <li>Manikúra s Gellakem: ${price('man-gellak')}, v balíčku s hand spa ${price('man-pk-gellak')}</li>
@@ -99,12 +120,12 @@ ${where()}`,
     slug: 'pansky-strih-praha-2-cena',
     category: 'barber',
     published: PUBLISHED,
-    modified: PUBLISHED_3,
+    modified: MODIFIED_5,
     services: ['panske-strihy-praha-2', 'uprava-vousu-praha-2'],
     see: ['barbershop-nebo-kadernictvi', 'uprava-vousu-jak-casto', 'head-spa-co-to-je'],
     keyword: ['pánský střih praha 2'],
     title: 'Pánský střih Praha 2: ceny od 540 Kč | ICONO STUDIO',
-    description: 'Pánský střih Praha 2: Klasický Cut 640 Kč, Premium 770 Kč, VIP 990 Kč, studenti od 540 Kč. Co je v ceně v barbershopu u I. P. Pavlova.',
+    description: 'Pánský střih Praha 2 (5,0 ★ · 20 recenzí): Klasický Cut 640 Kč, Premium 770 Kč, VIP 990 Kč, studenti od 540 Kč. Co je v ceně u I. P. Pavlova.',
     h1: 'Pánský střih Praha 2: co je v ceně Klasického, Premium a VIP cutu',
     crumb: 'Pánský střih Praha 2: ceny',
     teaser: 'Rozpis všech barber cutů v tabulce: co je v ceně, v čem se liší a který vybrat pro první návštěvu, pravidelný střih nebo vousy.',
@@ -114,10 +135,18 @@ ${where()}`,
     sources: [],
     body: () => `
 <p>Pánský střih v Praze 2 se v ceníku skrývá za názvy Klasický, Premium a VIP. Smysl dávají až ve chvíli, kdy víte, co je v kterém. Tady je rozpis cutů v našem barbershopu na Bělehradské 643/77, kousek od metra I. P. Pavlova.</p>
-<p>Ceny a obsah jsou z aktuálního ceníku platného k ${dateCs(MODIFIED)}.</p>
+<p>Ceny a obsah jsou z aktuálního ceníku platného k ${dateCs(MODIFIED_5)}.</p>
 
 <h2>Co obsahuje který pánský střih?</h2>
 <p>Každý vyšší cut přidává přesně jednu věc: Premium je Klasický s masáží, VIP je Klasický s vousy a VIP All Inclusive je obojí dohromady.</p>
+${barChart('chart-pansky-strih', 'Srovnání cen pánských cutů v ICONO STUDIO (Kč)', 'Přímé ceny z ceníku barbershopu na Bělehradské 77.', [
+    { label: 'Děti do 8 let', value: rawVal('cut-deti'), display: price('cut-deti') },
+    { label: 'Studentský cut (od)', value: rawVal('cut-student'), display: `od ${price('cut-student')}` },
+    { label: 'Klasický Cut', value: rawVal('cut-klasicky'), display: price('cut-klasicky') },
+    { label: 'Premium Cut (+ masáž)', value: rawVal('cut-premium'), display: price('cut-premium') },
+    { label: 'VIP Cut (+ vousy)', value: rawVal('cut-vip'), display: price('cut-vip') },
+    { label: 'VIP All Inclusive', value: rawVal('cut-vip-all'), display: price('cut-vip-all') },
+  ])}
 ${table('Obsah pánských cutů v ICONO STUDIO', ['Cut', 'Cena', 'Mytí hlavy', 'Střih', 'Masáž', 'Vousy', 'Styling', 'Balzám'], [
     ['Studentský cut do 18 let', `od ${price('cut-student')}`, '–', 'ano', '–', '–', 'ano', 'ano'],
     ['Klasický Cut', price('cut-klasicky'), 'ano', 'ano', '–', '–', 'ano', 'ano'],
@@ -126,6 +155,13 @@ ${table('Obsah pánských cutů v ICONO STUDIO', ['Cut', 'Cena', 'Mytí hlavy', 
     ['VIP All Inclusive', price('cut-vip-all'), 'ano', 'ano', 'ano', 'ano', 'ano', 'ano'],
   ])}
 <p>„Balzám“ znamená balzám nebo kolínskou. Děti do 8 let platí ${price('cut-deti')}.</p>
+${postCallout({
+    title: 'Rezervujte si pánský střih u I. P. Pavlova',
+    text: 'Vyberte Klasický, Premium nebo VIP Cut na Bělehradské 77 – hodnoceno 5,0 ★ (20 recenzí na Googlu).',
+    bookLabel: 'Rezervovat střih online',
+    href: '/panske-strihy-praha-2/',
+    linkLabel: 'Detail služby',
+  })}
 ${fig(site.photos.work[0], 'photos.workA', 'Ukázka práce z barber křesla v ICONO STUDIO.')}
 
 <h2>Který cut zvolit?</h2>
@@ -167,12 +203,12 @@ ${where()}`,
     slug: 'pedikura-footlogix-vs-klasicka',
     category: 'pece',
     published: PUBLISHED,
-    modified: PUBLISHED_3,
+    modified: MODIFIED_5,
     services: ['pedikura-praha-2'],
     see: ['pedikura-cena-praha-2', 'shellac-vs-gellak', 'manikura-cena-praha-2'],
     keyword: ['pedikúra footlogix'],
-    title: 'Pedikúra Footlogix: co to je (od 650 Kč) | ICONO',
-    description: 'Co je pedikúra Footlogix (od 650 Kč) a kdy stačí klasická pedikúra (520 Kč)? Srovnání péče o paty, recenze účinků a ceny v Praze 2 u I. P. Pavlova.',
+    title: 'Pedikúra Footlogix: co to je a cena od 650 Kč | ICONO',
+    description: 'Co je pedikúra Footlogix (od 650 Kč) a kdy stačí klasická pedikúra (520 Kč)? Zkušenosti, recenze péče o paty a ceny v Praze 2 u I. P. Pavlova.',
     h1: 'Pedikúra Footlogix: co to je a kdy se vyplatí oproti klasické pedikúře',
     crumb: 'Pedikúra Footlogix vs. klasická',
     teaser: 'Co je Footlogix a kdy stačí klasická pedikúra. Srovnání s cenami a upozorněním, kdy jít nejdřív k lékaři.',
@@ -199,6 +235,24 @@ ${table('Srovnání klasické pedikúry a pedikúry Footlogix', ['', 'Klasická 
     ['S Gellakem', price('ped-lakem'), price('ped-med-gellak')],
     ['S CND Shellac', price('ped-lakem'), price('ped-med-cnd')],
   ])}
+${barChart('chart-footlogix', 'Porovnání cen klasické pedikúry a Footlogix (Kč)', 'Ceny pedikúry ICONO STUDIO v Praze 2 (platné k ' + dateCs(MODIFIED_5) + ').', [
+    { label: 'Klasická pedikúra', value: rawVal('ped-classic'), display: price('ped-classic') },
+    { label: 'Pedikúra Shellac / Gellak', value: rawVal('ped-lakem'), display: price('ped-lakem') },
+    { label: 'Footlogix Classic', value: rawVal('ped-med-classic'), display: price('ped-med-classic') },
+    { label: 'Footlogix Gellak', value: rawVal('ped-med-gellak'), display: price('ped-med-gellak') },
+    { label: 'Footlogix CND Shellac', value: rawVal('ped-med-cnd'), display: price('ped-med-cnd') },
+  ])}
+${postCallout({
+    title: 'Chcete vyzkoušet pedikúru Footlogix u I. P. Pavlova?',
+    text: 'Rezervujte online na Bělehradské 77 v Praze 2 – studio hodnocené 5,0 ★ (20 recenzí na Googlu).',
+    bookLabel: 'Rezervovat pedikúru online',
+    href: '/pedikura-praha-2/',
+    linkLabel: 'Detail pedikúry',
+  })}
+
+<h2>Co na Footlogix říkají recenze a zkušenosti z praxe?</h2>
+<p>Klientky, které hledají <strong>Footlogix pedikúru a recenze</strong> z praxe, nejčastěji oceňují rozdíl na suché pokožce pat oproti samotnému obrušování. Footlogix patří mezi průkopníky řady Pediceutical určené pro šetrné, ale cílené kosmetické ošetření namáhané kůže chodidel — bez zbytečného vysušení dlouhou koupelí.</p>
+<p>Pro pravidelnou údržbu bez potíží přitom plně stačí klasická pedikúra (${price('ped-classic')}); Footlogix dává největší smysl tehdy, když cítíte drsnější kůži nebo popraskané paty.</p>
 
 <h2>Kterou pedikúru zvolit?</h2>
 <p>Zvolte podle stavu nohou a toho, jestli chcete barvu:</p>
@@ -240,7 +294,7 @@ ${where()}`,
   },
 ];
 
-export const posts = [...postsBase, ...posts2, ...posts3];
+export const posts = [...postsBase, ...posts2, ...posts3, ...posts4];
 export const postBySlug = (slug) => posts.find((x) => x.slug === slug);
 
 /* ============================================================ renderers */

@@ -233,8 +233,8 @@ export default {
   },
 
   cenik: {
-    title: 'Ceník: gelové nehty, manikúra, barber Praha 2 | ICONO',
-    description: 'Ceník ICONO STUDIO Praha 2: manikúra od 350 Kč, gelové nehty 650 Kč, doplnění 590 Kč, pedikúra 520 Kč, pánský střih 640 Kč, řasy a Head Spa. Rezervace.',
+    title: 'Gelové nehty ceník, manikúra & barber Praha 2 | ICONO',
+    description: 'Ceník ICONO STUDIO Praha 2 (5,0 ★): manikúra od 350 Kč, gelové nehty 650 Kč, doplnění 590 Kč, pedikúra 520 Kč, pánský střih 640 Kč, řasy a Head Spa. Rezervace.',
     h1: 'Ceník služeb ICONO STUDIO',
     lead: 'Aktuální ceník nail salonu a barbershopu na Bělehradské 77 v Praze 2: manikúra od 350 Kč, gelové a akrylové nehty od 590 Kč, pedikúra od 520 Kč a pánský střih od 540 Kč.',
     chipsAria: 'Rychlá navigace v ceníku',

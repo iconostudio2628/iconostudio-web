@@ -101,7 +101,7 @@ export const servicePagesBase = [
   {
     slug: 'gelove-akrylove-nehty-praha-2', area: 'nails', name: 'Gelové a akrylové nehty', art: 'gelove-nehty', photo: null,
     cardText: 'Nové nehty s barvou, doplnění a Gel X. Zdobení podle přání.',
-    title: 'Gelové a akrylové nehty Praha 2 · od 590 Kč | ICONO',
+    title: 'Gelové a akrylové nehty Praha 2 · ceník od 590 Kč | ICONO',
     description: 'Gelové a akrylové nehty Praha 2 (Bělehradská 77): nový set s barvou 650 Kč, doplnění 590 Kč, Gel X 650 Kč. 5,0 ★ hodnocení, online rezervace.',
     h1: 'Gelové a akrylové nehty Praha 2', eyebrow: 'Nails · Bělehradská 77',
     lead: 'Modelace gelových, akrylových a Gel X nehtů s barvou. Nové nehty od 650 Kč, doplnění od 590 Kč, k tomu výhodný balíček s hand spa.',
@@ -190,7 +190,7 @@ export const servicePagesBase = [
   {
     slug: 'pedikura-praha-2', area: 'nails', name: 'Pedikúra', art: 'pedikura', photo: null,
     cardText: 'Classic, s gel lakem i medicinální pedikúra Footlogix.',
-    title: 'Pedikúra Praha 2 – Classic, Gellak, Footlogix | ICONO STUDIO',
+    title: 'Pedikúra Praha 2 · Footlogix i Classic od 520 Kč | ICONO',
     description: 'Pedikúra na Bělehradské 77 v Praze 2: klasická 520 Kč, s CND Shellac nebo Gellakem 650 Kč, medicinální pedikúra Footlogix od 650 Kč. Rezervace online.',
     h1: 'Pedikúra Praha 2', eyebrow: 'Nails · Bělehradská 77',
     lead: 'Klasická i lakovaná pedikúra a medicinální pedikúra Footlogix na Bělehradské 77. Vyberte si samotnou péči o chodidla, lakování nebo masáž navíc.',
@@ -542,7 +542,7 @@ export const servicePagesBase = [
     slug: 'panske-strihy-praha-2', area: 'barber', name: 'Pánský střih', art: 'pansky-strih', photo: null,
     cardText: 'Klasický, Premium a VIP cuts. Studenti a děti za zvýhodněnou cenu.',
     title: 'Pánský střih Praha 2 | Barber cuts od 540 Kč | ICONO STUDIO',
-    description: 'Pánský střih v barbershopu na Bělehradské 77 v Praze 2: Klasický cut 640 Kč, Premium 770 Kč, VIP 990 Kč. Studenti od 540 Kč, děti do 8 let 400 Kč.',
+    description: 'Pánský střih u I. P. Pavlova, Bělehradská 77 (5,0 ★ · 20 recenzí): Klasický cut 640 Kč, Premium 770 Kč, VIP 990 Kč, studenti od 540 Kč. Rezervace online.',
     h1: 'Pánský střih Praha 2', eyebrow: 'Barber · Bělehradská 77',
     lead: 'Barber cuts od klasického střihu po VIP All Inclusive. Styling a balzám nebo kolínská jsou v ceně, každé dva týdny o 100 Kč levněji.',
     imageAlt: 'Barber upravuje boky a zátylek strojkem při pánském střihu',

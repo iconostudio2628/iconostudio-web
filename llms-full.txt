@@ -1,0 +1,325 @@
+# ICONO STUDIO
+
+> Barber (barbershop) a nail salon (nehtové studio) na Praze 2 u I. P. Pavlova. Pánské střihy, úprava vousů, manikúra, gelové a akrylové nehty, pedikúra, prodlužování řas, obočí a Head Spa. Rezervace online, ceník na webu.
+
+## Fakta
+- Adresa: Bělehradská 643/77, 120 00 Praha 2 – Nové Město
+- Telefon: +420 721 376 737
+- Otevírací doba: Po–Pá 9:00–19:30, So 10:00–19:00; neděle zavřeno, nebo dle rezervace
+- Rezervace: https://iconostudio.setmore.com
+- Google profil: https://www.google.com/maps/place/ICONO+STUDIO/@50.0735508,14.432819,17z/data=!3m1!4b1!4m6!3m5!1s0x470b9578afba7bf7:0x137f218a62dbfa7!8m2!3d50.0735508!4d14.432819!16s%2Fg%2F11zz4322lt?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D
+- Hodnocení: 5.0/5 (20 recenzí na Googlu)
+- Firmy.cz: https://www.firmy.cz/detail/14105215-icono-studio-praha-vinohrady.html
+- Jazyky webu: čeština, angličtina (/en/), němčina (/de/)
+- IČO: 24640077
+
+## Strojově čitelné soubory (AI Agents)
+- [Plný kontext studia v jednom souboru (llms-full.txt)](https://icono-studio.cz/llms-full.txt)
+- [Strukturovaný ceník v Markdownu (pricing.md)](https://icono-studio.cz/pricing.md)
+- [XML Sitemap](https://icono-studio.cz/sitemap.xml)
+
+## Hlavní stránky
+- [Barber Praha 2](https://icono-studio.cz/barbershop-praha-2/)
+- [Nail salon Praha 2](https://icono-studio.cz/nail-studio-praha-2/)
+- [Ceník](https://icono-studio.cz/cenik/)
+- [Kontakt](https://icono-studio.cz/kontakt/)
+
+## Služby
+- [Manikúra](https://icono-studio.cz/manikura-praha-2/)
+- [Gelové a akrylové nehty](https://icono-studio.cz/gelove-akrylove-nehty-praha-2/)
+- [Pedikúra](https://icono-studio.cz/pedikura-praha-2/)
+- [Prodlužování řas](https://icono-studio.cz/prodluzovani-ras-praha-2/)
+- [Obočí](https://icono-studio.cz/oboci-praha-2/)
+- [Kosmetika](https://icono-studio.cz/kosmetika-praha-2/)
+- [Head Spa](https://icono-studio.cz/head-spa-praha-2/)
+- [Pánský střih](https://icono-studio.cz/panske-strihy-praha-2/)
+- [Úprava vousů](https://icono-studio.cz/uprava-vousu-praha-2/)
+- [Pánská kosmetika a mytí hlavy](https://icono-studio.cz/panska-kosmetika-praha-2/)
+
+## Aktuální akce
+- [Sleva 15 % na všechny služby do konce roku, 9. 12.–31. 12. 2026](https://icono-studio.cz/akce-15-procent/): 15 % z ceny všech služeb z ceníku (nehty, řasy, obočí, kosmetika, Head Spa i barber), po zadání kódu IconoVánoce, platí od 9. 12. do 31. 12. 2026
+
+## Časté dotazy (CS / EN / DE)
+- [Časté dotazy: nehty, pedikúra, řasy a barber](https://icono-studio.cz/caste-dotazy/): rychlé odpovědi na ceny, doplnění, sundání gel laku, Footlogix, Head Spa a pánský střih
+- [FAQ in English](https://icono-studio.cz/en/faq/): Prague 2 prices in CZK, walk-in info, Shellac vs. Gellak, Footlogix, lashes, Head Spa and barber
+- [FAQ auf Deutsch](https://icono-studio.cz/de/faq/): Preise in CZK, Termine ohne Anmeldung, Gelnägel, Footlogix, Wimpern und Barber
+
+## Blog (CS)
+- [Shellac vs. Gellak: který gel lak zvolit, když chcete nehty bez starostí](https://icono-studio.cz/blog/shellac-vs-gellak/): Dva gel laky, dvě povahy. Srovnání výdrže, odstranění a cen a rozhodovací tabulka podle vašeho každodenního života.
+- [Pánský střih Praha 2: co je v ceně Klasického, Premium a VIP cutu](https://icono-studio.cz/blog/pansky-strih-praha-2-cena/): Rozpis všech barber cutů v tabulce: co je v ceně, v čem se liší a který vybrat pro první návštěvu, pravidelný střih nebo vousy.
+- [Pedikúra Footlogix: co to je a kdy se vyplatí oproti klasické pedikúře](https://icono-studio.cz/blog/pedikura-footlogix-vs-klasicka/): Co je Footlogix a kdy stačí klasická pedikúra. Srovnání s cenami a upozorněním, kdy jít nejdřív k lékaři.
+- [Kolik stojí gelové nehty a akrylové nehty v Praze 2: ceník 2026](https://icono-studio.cz/blog/kolik-stoji-gelove-nehty-praha/): Nové gelové i akrylové nehty, doplnění, Gel X, zdobení a sundání: všechny ceny z Bělehradské 77.
+- [Sundání gelových nehtů: cena 150–250 Kč, postup a proč je nestrhávat doma](https://icono-studio.cz/blog/sundani-gelovych-nehtu/): Aktuální cena odstranění gelových nehtů, Shellacu a Gellaku, postup ve studiu a proč nehty nestrhávat doma.
+- [Gel nebo akryl: který materiál na nehty zvolit a co je Gel X](https://icono-studio.cz/blog/gel-nebo-akryl-gel-x/): Rozdíl mezi gelem, akrylem a Gel X, pro koho se hodí a jak si vybrat podle toho, co děláte rukama.
+- [Manikúra cena Praha 2: kolik stojí klasická, Gellak i CND Shellac](https://icono-studio.cz/blog/manikura-cena-praha-2/): Ceny klasické manikúry, Gellaku a CND Shellac, balíčků s hand spa a zdobení. A jak vybrat, co se vyplatí.
+- [Head Spa: co to je, co obsahuje a kolik stojí v Praze 2](https://icono-studio.cz/blog/head-spa-co-to-je/): Pět kroků péče o pokožku hlavy, pro koho je Head Spa vhodné, v čem se liší od mytí a masáže hlavy a kolik stojí.
+- [Prodlužování řas: klasické 1:1, Volume 2D–5D nebo Mega Volume? Rozdíl a ceny](https://icono-studio.cz/blog/prodluzovani-ras-klasika-volume/): Klasické 1:1, Volume 2D–5D, Mega Volume a designový efekt: čím se liší, kolik stojí nový set a doplnění a jak o řasy pečovat.
+- [Barbershop nebo kadeřnictví: kam na pánský střih v Praze 2?](https://icono-studio.cz/blog/barbershop-nebo-kadernictvi/): V čem se barbershop liší od kadeřnictví, co dostanete za cenu pánského střihu a kdy se vyplatí které.
+- [Úprava vousů: jak často chodit k barberovi a jaký tvar zvolit](https://icono-studio.cz/blog/uprava-vousu-jak-casto/): Jak často upravovat vousy, jak vybrat tvar podle obličeje a čím se liší úprava vousů, Timer a VIP Cut.
+- [Pedikúra cena Praha 2: kolik stojí klasická, gel lak i Footlogix](https://icono-studio.cz/blog/pedikura-cena-praha-2/): Přehled cen pedikúry v Praze 2: klasická, s Gellakem nebo CND Shellac, medicinální Footlogix i samotné lakování a masáž.
+- [Gel lak nebo gelové nehty: co to je a jaký je rozdíl v ceně](https://icono-studio.cz/blog/gel-lak-vs-gelove-nehty/): Rozdíl mezi gel lakem (Gellak, Shellac) a modelací gelových nehtů: kdy stačí zpevnění přírodního nehtu a kdy zvolit gel či Gel X.
+- [Péče o nehty po sundání gelových nehtů a kdy zvolit doplnění](https://icono-studio.cz/blog/pece-o-nehty-po-sundani-gelu/): Jak ošetřit nehty po sundání modelace, kolik stojí P-Shine, vitamin a klasická manikúra, a kdy raději vybrat včasné doplnění.
+- [Gel X nehty: co to je, jak drží, srovnání s gelem i polygelem a cena](https://icono-studio.cz/blog/gel-x-nehty-co-to-je-cena/): Co jsou Gel X nehty, kolik stojí v Praze 2 (650 Kč), jak se liší od gelu, akrylu i polygelu (akrylgelu) a pro koho se hodí.
+- [Úprava obočí Praha 2: barvení, jak na spojené obočí a ceny](https://icono-studio.cz/blog/uprava-oboci-a-spojene-oboci-praha-2/): Ceny úpravy a barvení obočí v Praze 2 (100 a 200 Kč), jak bezpečně upravit spojené obočí a kdy přidat kosmetiku nebo řasy.
+
+## Guides & Ratgeber (EN / DE)
+- [English Guides Hub](https://icono-studio.cz/en/guides/)
+- [Nail Salon Prague Prices: Manicure, Gel Nails & Pedicure in Prague 2](https://icono-studio.cz/en/guides/nail-salon-prague-prices/): Manicure, Shellac, Gellak, gel extensions & Footlogix pedicure rates in CZK near I. P. Pavlova.
+- [Walk-in Barber Prague 2: Haircuts, Skin Fades & Beard Trims Near I. P. Pavlova](https://icono-studio.cz/en/guides/walk-in-barber-prague-2/): Classic Cut 640 CZK, skin fade, beard trim & VIP packages near I. P. Pavlova with live Setmore slots.
+- [Eyelash Extensions & Head Spa in Prague 2: Prices, Styles & Guide](https://icono-studio.cz/en/guides/eyelash-extensions-head-spa-prague/): Eyelash extensions (Classic, Volume, Mega Volume), lash lift, brows, facials & 5-step Head Spa.
+- [Deutsche Ratgeber Übersicht](https://icono-studio.cz/de/ratgeber/)
+- [Nagelstudio Prag Preise 2026: Maniküre, Gelnägel & Pediküre in Prag 2](https://icono-studio.cz/de/ratgeber/nagelstudio-prag-preise/): Nagelstudio Prag Preise 2026: Maniküre ab 350 CZK, Gelnägel 650 CZK, Shellac & Footlogix-Pediküre.
+- [Barber Prag 2 ohne Termin & Preise: Herrenschnitt & Bart nahe I. P. Pavlova](https://icono-studio.cz/de/ratgeber/barber-prag-ohne-termin-preise/): Classic Cut 640 CZK, Bartpflege 420 CZK & kurzfristige Slots nahe I. P. Pavlova.
+- [Wimpernverlängerung & Head Spa in Prag 2: Preise, Methoden & Ablauf](https://icono-studio.cz/de/ratgeber/wimpern-head-spa-prag-preise/): Wimpernverlängerung (1:1, Volume, Mega), Wimpernlifting, Augenbrauen & 5-Schritte Head Spa.
+
+---
+
+## Kompletní ceník (CZ / EN, CZK)
+
+### Manikúra / Manicure
+- Service page: https://icono-studio.cz/manikura-praha-2/
+- Direct booking: https://iconostudio.setmore.com/services/29c0ab4e-13ae-45b5-bfec-62654ee7b636
+
+#### Výhodné balíčky
+- Výhodný balíček manikúra + hand spa (Value package: manicure + hand spa): **490 Kč**
+- Výhodný balíček CND + hand spa (Value package: CND + hand spa): **700 Kč**
+- Výhodný balíček Gellak + hand spa (Value package: Gellak + hand spa): **600 Kč**
+
+#### Jednotlivé služby
+- Manikúra classic (Classic manicure): **350 Kč**
+- Manikúra – CND Shellac (Manicure – CND Shellac): **650 Kč**
+- Manikúra – Gellak (Manicure – Gellak): **550 Kč**
+
+### Modelace umělých nehtů / Artificial nails
+- Service page: https://icono-studio.cz/gelove-akrylove-nehty-praha-2/
+- Direct booking: https://iconostudio.setmore.com/services/7d7ede64-7cad-45c1-977b-7d749a67588d
+- Výhodný balíček gel/akryl + hand spa (Value package: gel/acrylic + hand spa): **700 Kč**
+- Výhodný balíček gel/akryl + hand spa – doplnění (Value package: gel/acrylic + hand spa – refill): **650 Kč**
+- Nové gelové / akrylové nehty s barvou (New gel / acrylic nails with colour): **650 Kč**
+- Doplnění gelových / akrylových nehtů s barvou (Gel / acrylic nail refill with colour): **590 Kč**
+- Gel X nehty (Gel X nails): **650 Kč**
+
+### Pedikúra / Pedicure
+- Service page: https://icono-studio.cz/pedikura-praha-2/
+- Direct booking: https://iconostudio.setmore.com/services/10b1a4e1-39e2-4244-b6a7-f84ee6c5a9d1
+- Medicinální pedikúra Footlogix Classic (Medical pedicure Footlogix Classic): **650 Kč**
+- Medicinální pedikúra Footlogix CND Shellac (Medical pedicure Footlogix CND Shellac): **850 Kč**
+- Medicinální pedikúra Footlogix Gellak (Medical pedicure Footlogix Gellak): **750 Kč**
+- Pedikúra Classic (Classic pedicure): **520 Kč**
+- Pedikúra – CND Shellac / Gellak (Pedicure – CND Shellac / Gellak): **650 Kč**
+- Samotné lakování Shellac / Gellak (Polish only – Shellac / Gellak): **Shellac 400 Kč · Gellak 350 Kč**
+- Masáž (Massage): **200 Kč**
+
+### Zdobení / Nail art
+- Service page: https://icono-studio.cz/gelove-akrylove-nehty-praha-2/
+- Direct booking: https://iconostudio.setmore.com/services/7d7ede64-7cad-45c1-977b-7d749a67588d
+- 3 barvy (3 colours): **50 Kč**
+- 5 barev (5 colours): **100 Kč**
+- Třpytky (Glitter): **150 Kč**
+- Matný efekt (Matte effect): **100 Kč**
+- Cateyes / Metalický efekt (Cat-eye / metallic effect): **150 Kč**
+- Ombré / Francie (Ombré / French tips): **150 Kč**
+- Design / malování (Design / hand-painting): **od 20 Kč**
+- Kamínky (Rhinestones): **od 10 Kč**
+- Vitamin (Vitamin): **50 Kč**
+- P-Shine (P-Shine): **150 Kč**
+
+### Ostatní nehtové služby / Other nail services
+- Service page: https://icono-studio.cz/gelove-akrylove-nehty-praha-2/
+- Direct booking: https://iconostudio.setmore.com/services/7d7ede64-7cad-45c1-977b-7d749a67588d
+- Úprava jednoho nehtu (Single nail repair): **70 Kč**
+- Extra dlouhé nehty (Extra-long nails): **od 50 Kč** — příplatek 50 / 150 / 200 Kč
+- Odstranění umělých nehtů (Removal of artificial nails): **250 Kč**
+- Odstranění shellac / gellak nehtů (Shellac / Gellak removal): **Shellac 200 Kč · Gellak 150 Kč**
+- Změna barvy u umělých nehtů (pod 10 dní) (Colour change on artificial nails (under 10 days)): **350 Kč**
+
+### Prodlužování řas / Eyelash extensions
+- Service page: https://icono-studio.cz/prodluzovani-ras-praha-2/
+- Direct booking: https://iconostudio.setmore.com/services/811a8397-9b73-4e64-a775-21b92c876048
+- Klasické řasy 1:1 (Classic lashes 1:1): **Nový 990 Kč · Doplnění 790 Kč**
+- Volume řasy 2D–5D (Volume lashes 2D–5D): **Nový 1 190 Kč · Doplnění 990 Kč**
+- Mega Volume řasy (Mega Volume lashes): **Nový 1 390 Kč · Doplnění 1 090 Kč**
+- Prodloužení řas – designový efekt (Lash extensions – design effect): **od 1 290 Kč**
+- Odstranění prodloužených řas (Lash extension removal): **200 Kč**
+- Lifting řas (Lash lift): **800 Kč**
+
+### Obočí / Brows
+- Service page: https://icono-studio.cz/oboci-praha-2/
+- Direct booking: https://iconostudio.setmore.com/services/3dec34dc-6945-4fbf-b765-2e0dd2ed41ba
+- Úprava obočí (Brow shaping): **100 Kč**
+- Barvení + úprava obočí (Brow tint + shaping): **200 Kč**
+
+### Kosmetika / Skincare
+- Service page: https://icono-studio.cz/kosmetika-praha-2/
+- Direct booking: https://iconostudio.setmore.com/services/3dec34dc-6945-4fbf-b765-2e0dd2ed41ba
+- Péče o obličej a masáž (Facial care & massage): **750 Kč**
+
+### Head Spa / Head Spa
+- Service page: https://icono-studio.cz/head-spa-praha-2/
+- Direct booking: https://iconostudio.setmore.com/services/76bfc9c7-b6b8-463c-81ab-ffd677d27852
+- Head Spa (Head Spa): **890 Kč** — includes: Terapie bílým zvukem, Ošetření akupunkturních bodů na hlavě, Exfoliace pokožky hlavy, Asijská technika mytí vlasů & masáže hlavy, Foukání vlasů (bez stylingu) & aplikace vlasového regeneračního oleje
+
+### Barber cuts / Barber cuts
+- Service page: https://icono-studio.cz/panske-strihy-praha-2/
+- Direct booking: https://iconostudio.setmore.com/services/0bebd399-0ae6-40c3-aded-c44d8c338f78
+- Note: Každé 2 týdny stříhání: −100 Kč na všechny cuts.
+- Studentský cut do 18 let (Student cut up to age 18): **od 540 Kč** — includes: Střih, Styling, Balzám/Kolínská
+- Klasický Cut (Classic Cut): **640 Kč** — includes: Mytí hlavy, Střih, Styling, Balzám/Kolínská
+- Premium Cut (Premium Cut): **770 Kč** — includes: Mytí hlavy, Střih, Masáž, Styling, Balzám/Kolínská
+- VIP Cut (VIP Cut): **990 Kč** — includes: Mytí hlavy, Střih, Vousy, Styling, Balzám/Kolínská
+- VIP All Inclusive (VIP All Inclusive): **1 190 Kč** — includes: Mytí hlavy, Střih, Vousy, Masáž, Styling, Balzám/Kolínská
+- Děti do 8 let (Children up to 8): **400 Kč**
+
+### Vousy / Beard
+- Service page: https://icono-studio.cz/uprava-vousu-praha-2/
+- Direct booking: https://iconostudio.setmore.com/services/9b550f16-bedd-4ce9-9a0c-94f25449f1bf
+- Úprava vousů (Beard trim): **420 Kč** — includes: Timer/Strojek, Timer/Shaver/Žiletka, Balzám/Kolínská
+- Jenom Timer (Trimmer only): **200 Kč**
+
+### Péče a doplňky / Care & extras
+- Service page: https://icono-studio.cz/panska-kosmetika-praha-2/
+- Direct booking: https://iconostudio.setmore.com/services/b431679f-f310-44b8-8060-be258b20f163
+- Mytí hlavy (Hair wash): **od 250 Kč** — includes: Klasické, S masáží, Styling
+- Pánská kosmetika / Mytí obličeje VIP (Men's skincare / VIP face wash): **850 Kč** — includes: Mytí obličeje / masáž obličeje, Vyčištění pleti, Kosmetika s hydratací (Pára a maska), Krém s hydratací
+- Masáž hlavy (Head massage): **150 Kč**
+- Mytí hlavy navíc (Additional hair wash): **100 Kč**
+
+---
+
+## Ověřené recenze zákazníků z Googlu (5.0/5 · 20 hodnocení)
+
+- **thuy dung** (5★ Google, lang=cs): "Velmi spokojena se sluzbami a cenami v salonu! Doporucuju!"
+- **martin kr** (5★ Google, lang=cs): "Byl jsem se zde už ostříhat vícekrát a můžu jen doporučit. Příjemné chovaní, dobrá cena a hezké prostředí."
+- **Kathryn** (5★ Google, lang=en): "The service was very inexpensive, the staff was friendly, and my nails look absolutely amazing! I would absolutely recommend this place!"
+- **Jaroslav Ondruš** (5★ Google, lang=cs): "Krásné místo, příjemná atmosféra, skvělé místo odpočinku. 10/10!!!"
+- **lukas krasny** (5★ Google, lang=cs): "K Michalovi chodím na střih už roky a vždycky jsem byl maximálně spokojený, ať stříhal kdekoliv. O to víc mě těší, že má teď konečně svůj vlastní barbershop. Prostory se fakt povedly, je vidět, že si na tom dal záležet. Střih je jako …"
+- **Irena Jelínková** (5★ Google, lang=cs): "Velmi milá obsluha a velice šikovné slečny.  Budu se vrace."
+- **Anh Khoa Vu** (5★ Google, lang=en): "Beautiful modern interior and a barber that never disappoints"
+- **Kateřina Osohová** (5★ Google, lang=cs): "spokojenost,perfektní přístup,krásné nehty. Doporučuji"
+- **Jan “Malda” Malík** (5★ Google, lang=cs): "Rychlý a precizní střih i úprava vousů na příjemném místě. Moc milý a profesionální personál, takže se rozhodně rád vrátím."
+- **Baru Pulmanová** (5★ Google, lang=cs): "Nehty vydrží přes měsíc a jsem velmi spoko 🙏🏻☘️ …"
+- **Hana Domkářová** (5★ Google, lang=cs): "Opravdu ikonické služby. Nehty mám skvělé a výborně udělané, kresba přesně podle mých představ. Střih, respektive podholení vlasů dopadlo také na jedničku, přestože mám opravdu citlivou pokožku. Děkuji moc a těším se na příště 🌹 …"
+- **Matyáš Baňka** (5★ Google, lang=en): "Clean and pleasant environment, I've been going there for years and always satisfied."
+- **Milan Parik** (5★ Google, lang=cs): "Luxusní a relaxační mytí hlavy. A stříhání i vousy bez chyb, přesně jak jsem si přál. Doporučuji 10 z 10"
+- **nicole strickland** (5★ Google, lang=en): "Friendly staff, amazing service, and well priced ☺️ we did several treatments there and definitely would recommend!"
+- **Duong Duong** (5★ Google, lang=en): "Great nail salon, excellent and clean work."
+- **Matěj Císařovský** (5★ Google, lang=cs): "chodim k nemu uz par let a jsem vzdycky spokojenej na 100%"
+- **Jakub Hájek** (5★ Google, lang=cs): "Top stříhání, doporučuji!"
+
+---
+
+## Shrnutí průvodců a článků (CS)
+
+### Shellac vs. Gellak: který gel lak zvolit, když chcete nehty bez starostí
+- URL: https://icono-studio.cz/blog/shellac-vs-gellak/
+- Updated: 2026-12-14
+- Summary: CND Shellac je tenký, lehký a snadno se odmočí; vydrží přibližně od 10 dnů do 3 týdnů. Gellak je tvrdší, lépe přilne a obvykle vydrží déle, k odstranění ale často potřebuje elektrickou brusku. V ICONO STUDIO stojí manikúra s Gellakem 550 Kč, s CND Shellac 650 Kč.
+
+### Pánský střih Praha 2: co je v ceně Klasického, Premium a VIP cutu
+- URL: https://icono-studio.cz/blog/pansky-strih-praha-2-cena/
+- Updated: 2026-12-14
+- Summary: U barbera v ICONO STUDIO se střihy liší tím, co je navíc: Klasický Cut (640 Kč) je mytí hlavy, střih, styling a balzám nebo kolínská, Premium (770 Kč) přidává masáž, VIP Cut (990 Kč) přidává vousy a VIP All Inclusive (1 190 Kč) obsahuje vousy i masáž.
+
+### Pedikúra Footlogix: co to je a kdy se vyplatí oproti klasické pedikúře
+- URL: https://icono-studio.cz/blog/pedikura-footlogix-vs-klasicka/
+- Updated: 2026-12-14
+- Summary: Klasická pedikúra (520 Kč) je úprava nehtů a kůžiček, odstranění ztvrdlé kůže a ošetření pokožky. Medicinální pedikúra Footlogix (od 650 Kč) používá profesionální kosmetiku Footlogix pro suchou a namáhanou pokožku, ztvrdlá místa a popraskané paty. Není to lékařské ošetření.
+
+### Kolik stojí gelové nehty a akrylové nehty v Praze 2: ceník 2026
+- URL: https://icono-studio.cz/blog/kolik-stoji-gelove-nehty-praha/
+- Updated: 2026-12-14
+- Summary: Nové gelové nebo akrylové nehty s barvou stojí 650 Kč, doplnění 590 Kč, Gel X 650 Kč. Výhodný balíček s hand spa je za 700 Kč. Zdobení, extra dlouhé nehty a sundání se platí zvlášť.
+
+### Sundání gelových nehtů: cena 150–250 Kč, postup a proč je nestrhávat doma
+- URL: https://icono-studio.cz/blog/sundani-gelovych-nehtu/
+- Updated: 2026-12-14
+- Summary: Odstranění umělých nehtů stojí 250 Kč, odstranění gel laku Shellac 200 Kč a Gellaku 150 Kč. Nehty ani lak doma neodlupujte a nestrhávejte, poškodíte přirozený nehet.
+
+### Gel nebo akryl: který materiál na nehty zvolit a co je Gel X
+- URL: https://icono-studio.cz/blog/gel-nebo-akryl-gel-x/
+- Updated: 2026-12-14
+- Summary: Gel je pružnější a působí lehce, akryl je tvrdší a odolnější, Gel X prodlužuje předtvarovanými gelovými tipy. V ceníku stojí nové gelové nebo akrylové nehty s barvou 650 Kč, Gel X 650 Kč.
+
+### Manikúra cena Praha 2: kolik stojí klasická, Gellak i CND Shellac
+- URL: https://icono-studio.cz/blog/manikura-cena-praha-2/
+- Updated: 2026-12-14
+- Summary: Klasická manikúra stojí 350 Kč, manikúra s Gellakem 550 Kč a s CND Shellac 650 Kč. V balíčku s hand spa je to 490 Kč, 600 Kč a 700 Kč.
+
+### Head Spa: co to je, co obsahuje a kolik stojí v Praze 2
+- URL: https://icono-studio.cz/blog/head-spa-co-to-je/
+- Updated: 2026-12-14
+- Summary: Head Spa je relaxační péče o pokožku hlavy a vlasy o pěti krocích: bílý zvuk, akupunkturní body, exfoliace, asijské mytí s masáží a foukání s regeneračním olejem. Stojí 890 Kč. Není to léčba.
+
+### Prodlužování řas: klasické 1:1, Volume 2D–5D nebo Mega Volume? Rozdíl a ceny
+- URL: https://icono-studio.cz/blog/prodluzovani-ras-klasika-volume/
+- Updated: 2026-12-14
+- Summary: Klasické řasy 1:1 stojí 990 Kč, Volume 2D–5D 1 190 Kč, Mega Volume 1 390 Kč. Doplnění je levnější (od 790 Kč). Doplňuje se obvykle po dvou až čtyřech týdnech.
+
+### Barbershop nebo kadeřnictví: kam na pánský střih v Praze 2?
+- URL: https://icono-studio.cz/blog/barbershop-nebo-kadernictvi/
+- Updated: 2026-12-14
+- Summary: Barbershop se zaměřuje na pánské střihy, přechody a vousy, kadeřnictví na vlasy obecně. V ICONO STUDIO stojí Klasický Cut 640 Kč (mytí hlavy, střih, styling, balzám nebo kolínská), úprava vousů 420 Kč.
+
+### Úprava vousů: jak často chodit k barberovi a jaký tvar zvolit
+- URL: https://icono-studio.cz/blog/uprava-vousu-jak-casto/
+- Updated: 2026-12-14
+- Summary: Vousy se upravují obvykle jednou za dva až tři týdny. Kompletní úprava stojí 420 Kč, samostatný Timer 200 Kč, střih i vousy v jedné návštěvě řeší VIP Cut (990 Kč).
+
+### Pedikúra cena Praha 2: kolik stojí klasická, gel lak i Footlogix
+- URL: https://icono-studio.cz/blog/pedikura-cena-praha-2/
+- Updated: 2026-12-14
+- Summary: Pedikúra cena Praha 2 v ICONO STUDIO: klasická pedikúra stojí 520 Kč, pedikúra s CND Shellac nebo Gellakem 650 Kč a medicinální pedikúra Footlogix od 650 Kč (s CND Shellac 850 Kč). Samotné lakování vyjde na 350 Kč až 400 Kč, masáž nohou navíc stojí 200 Kč.
+
+### Gel lak nebo gelové nehty: co to je a jaký je rozdíl v ceně
+- URL: https://icono-studio.cz/blog/gel-lak-vs-gelove-nehty/
+- Updated: 2026-12-14
+- Summary: Gel lak (Gellak 550 Kč, CND Shellac 650 Kč) pouze obarví a lehce ochrání váš přírodní nehet bez prodloužení. Gelové nehty (nový set 650 Kč, doplnění 590 Kč, Gel X 650 Kč) nehet prodlouží, vytvarují a výrazně zpevní.
+
+### Péče o nehty po sundání gelových nehtů a kdy zvolit doplnění
+- URL: https://icono-studio.cz/blog/pece-o-nehty-po-sundani-gelu/
+- Updated: 2026-12-14
+- Summary: Péče o nehty po sundání gelových nehtů začíná už odborným odstraněním ve studiu (250 Kč) bez strhávání. Pro výživu a lesk vlastních nehtů doporučujeme klasickou manikúru (350 Kč), japonskou péči P-Shine (150 Kč) nebo vitamin (50 Kč). Pokud si chcete modelaci nechat, pravidelné doplnění stojí 590 Kč.
+
+### Gel X nehty: co to je, jak drží, srovnání s gelem i polygelem a cena
+- URL: https://icono-studio.cz/blog/gel-x-nehty-co-to-je-cena/
+- Updated: 2026-12-14
+- Summary: Gel X nehty jsou prodloužení pomocí předtvarovaných měkkých celogelových tipů (Soft Gel Tips), které na rukou působí lehce a přirozeně. V ICONO STUDIO Praha 2 stojí Gel X 650 Kč (stejně jako nový set gelu nebo akrylu) a odstranění 250 Kč.
+
+### Úprava obočí Praha 2: barvení, jak na spojené obočí a ceny
+- URL: https://icono-studio.cz/blog/uprava-oboci-a-spojene-oboci-praha-2/
+- Updated: 2026-12-14
+- Summary: Úprava obočí v ICONO STUDIO Praha 2 stojí 100 Kč, barvení spojené s úpravou obočí vyjde na 200 Kč a kosmetická péče o obličej s masáží na 750 Kč. Tvar se upravuje každé 3 až 5 týdnů podle tvaru obličeje.
+
+---
+
+## EN / DE Guides Summaries
+
+### Nail Salon Prague Prices: Manicure, Gel Nails & Pedicure in Prague 2
+- URL: https://icono-studio.cz/en/guides/nail-salon-prague-prices/
+- Updated: 2026-12-14
+- Summary: At ICONO STUDIO (Bělehradská 643/77, Prague 2 near I. P. Pavlova), classic manicure costs 350 CZK, Gellak 550 CZK, and CND Shellac 650 CZK. New gel or acrylic nails are 650 CZK, refills 590 CZK, Gel X 650 CZK, classic pedicure 520 CZK and Footlogix pedicure starts at 650 CZK.
+
+### Nagelstudio Prag Preise 2026: Maniküre, Gelnägel & Pediküre in Prag 2
+- URL: https://icono-studio.cz/de/ratgeber/nagelstudio-prag-preise/
+- Updated: 2026-12-14
+- Summary: Im ICONO STUDIO (Bělehradská 643/77, Prag 2 nahe I. P. Pavlova) kostet die klassische Maniküre 350 CZK, Gellak 550 CZK und CND Shellac 650 CZK. Neue Gel- oder Acrylnägel kosten 650 CZK, das Auffüllen 590 CZK, Gel X 650 CZK, klassische Pediküre 520 CZK und Footlogix ab 650 CZK.
+
+### Walk-in Barber Prague 2: Haircuts, Skin Fades & Beard Trims Near I. P. Pavlova
+- URL: https://icono-studio.cz/en/guides/walk-in-barber-prague-2/
+- Updated: 2026-12-14
+- Summary: ICONO STUDIO on Bělehradská 643/77 in Prague 2 welcomes advance online bookings and same-day walk-in inquiries after a quick call to +420 721 376 737. Classic Cut costs 640 CZK, Premium Cut 770 CZK, VIP Cut (haircut + beard) 990 CZK, VIP All Inclusive 1,190 CZK, and standalone beard trim 420 CZK.
+
+### Barber Prag 2 ohne Termin & Preise: Herrenschnitt & Bart nahe I. P. Pavlova
+- URL: https://icono-studio.cz/de/ratgeber/barber-prag-ohne-termin-preise/
+- Updated: 2026-12-14
+- Summary: Im ICONO STUDIO (Bělehradská 643/77, Prag 2 bei I. P. Pavlova) können Sie Termine online über Setmore buchen oder für spontane Besuche am selben Tag kurz unter +420 721 376 737 freie Stühle prüfen. Classic Cut kostet 640 CZK, Premium Cut 770 CZK, VIP Cut 990 CZK, VIP All Inclusive 1.190 CZK und Bartpflege 420 CZK.
+
+### Eyelash Extensions & Head Spa in Prague 2: Prices, Styles & Guide
+- URL: https://icono-studio.cz/en/guides/eyelash-extensions-head-spa-prague/
+- Updated: 2026-12-14
+- Summary: At ICONO STUDIO in Prague 2 (Bělehradská 643/77 near I. P. Pavlova), Classic 1:1 lash extensions cost 990 CZK (refill 790 CZK), Volume 2D–5D 1,190 CZK (990 CZK refill), Mega Volume 1,390 CZK (1,090 CZK refill), lash lift 800 CZK and the 5-step Head Spa ritual 890 CZK.
+
+### Wimpernverlängerung & Head Spa in Prag 2: Preise, Methoden & Ablauf
+- URL: https://icono-studio.cz/de/ratgeber/wimpern-head-spa-prag-preise/
+- Updated: 2026-12-14
+- Summary: Im ICONO STUDIO Prag 2 (Bělehradská 643/77 bei I. P. Pavlova) kosten klassische 1:1-Wimpern 990 CZK (Auffüllen 790 CZK), Volume 2D–5D 1.190 CZK (990 CZK), Mega Volume 1.390 CZK (1.090 CZK), Wimpernlifting 800 CZK und das 5-Schritte Head Spa Ritual 890 CZK.

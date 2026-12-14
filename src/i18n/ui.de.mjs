@@ -209,8 +209,8 @@ export default {
     },
     barber: {
       crumb: `Barbershop`,
-      title: `Barber & Friseur Prag 2 bei I. P. Pavlova | ICONO STUDIO`,
-      description: `Barber Prag 2 bei I. P. Pavlova, Bělehradská 77: Herrenhaarschnitt (Classic Cut 640 CZK), Bartpflege 420 CZK, VIP Cut 990 CZK. Online-Termin.`,
+      title: `Barber & Herrenfriseur Prag 2 · Cut 640 CZK | ICONO`,
+      description: `Barber & Friseur Prag 2 bei I. P. Pavlova, Bělehradská 77 (5,0 ★ · 20 Bewertungen): Classic Cut 640 CZK, Bart 420 CZK, VIP 990 CZK. Online buchen.`,
       eyebrow: `Barber · Bělehradská 77`,
       h1: `Barber Prag 2 bei I. P. Pavlova`,
       lead: `Herrenhaarschnitte, Bartpflege, Haarwäsche und Herrenkosmetik in der Bělehradská 643/77 in Prag 2 – Vinohrady. Termin online oder per Telefon.`,

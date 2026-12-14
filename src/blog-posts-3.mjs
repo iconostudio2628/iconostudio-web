@@ -2,8 +2,13 @@
 // péče o nehty po sundání gelových + doplnění) with inline SVG price charts and 134-167 word self-contained GEO blocks.
 import { itemById, kc } from './data.mjs';
 import {
-  PUBLISHED_3, price, priceFrom, dateCs, table, barChart, figNail, where,
+  PUBLISHED_3, MODIFIED_5, price, priceFrom, dateCs, table, barChart, figNail, postCallout, where,
 } from './blog-kit.mjs';
+
+const rawVal = (id, label) => {
+  const it = itemById(id);
+  return label ? it.variants.find((v) => v.label === label).price : it.price;
+};
 
 export const posts3 = [
   /* ---------------------------------------------------------------- 12 */
@@ -11,12 +16,12 @@ export const posts3 = [
     slug: 'pedikura-cena-praha-2',
     category: 'ceny',
     published: PUBLISHED_3,
-    modified: PUBLISHED_3,
+    modified: MODIFIED_5,
     services: ['pedikura-praha-2'],
     see: ['pedikura-footlogix-vs-klasicka', 'manikura-cena-praha-2', 'shellac-vs-gellak'],
     keyword: ['pedikúra cena praha'],
     title: 'Pedikúra cena Praha 2: 520–850 Kč | ICONO STUDIO',
-    description: 'Pedikúra cena Praha 2: klasická pedikúra 520 Kč, s gel lakem 650 Kč, medicinální Footlogix 650–850 Kč, masáž 200 Kč. Ceník u I. P. Pavlova.',
+    description: 'Pedikúra cena Praha 2 (5,0 ★ · 20 recenzí): klasická 520 Kč, s gel lakem 650 Kč, medicinální Footlogix 650–850 Kč, masáž 200 Kč. Rezervace u I. P. Pavlova.',
     h1: 'Pedikúra cena Praha 2: kolik stojí klasická, gel lak i Footlogix',
     crumb: 'Pedikúra: cena Praha 2',
     teaser: 'Přehled cen pedikúry v Praze 2: klasická, s Gellakem nebo CND Shellac, medicinální Footlogix i samotné lakování a masáž.',
@@ -28,7 +33,7 @@ export const posts3 = [
     ],
     body: () => `
 <p><strong>Pedikúra cena Praha</strong> v našem studiu na Bělehradské 643/77 u I. P. Pavlova začíná na ${price('ped-classic')} za klasickou pedikúru a končí na ${price('ped-med-cnd')} za medicinální pedikúru Footlogix s CND Shellac. Výsledná cena závisí pouze na dvou věcech: zda zvolíte běžné ošetření, nebo kosmetiku Footlogix, a zda chcete i barevný gel lak.</p>
-<p>Všechny částky vycházejí z aktuálního ceníku ICONO STUDIO platného k ${dateCs(PUBLISHED_3)} a obsahují kompletní úpravu nehtů, kůžiček i chodidel bez skrytých příplatků.</p>
+<p>Všechny částky vycházejí z aktuálního ceníku ICONO STUDIO platného k ${dateCs(MODIFIED_5)} a obsahují kompletní úpravu nehtů, kůžiček i chodidel bez skrytých příplatků.</p>
 
 <h2>Kolik stojí pedikúra v Praze 2?</h2>
 <p>Klasická pedikúra bez laku stojí ${price('ped-classic')}, varianta s gel lakem Gellak nebo CND Shellac ${price('ped-lakem')}. Pokud řešíte suché paty nebo ztvrdlou kůži, medicinální pedikúra Footlogix stojí ${price('ped-med-classic')} (Classic), ${price('ped-med-gellak')} (Gellak) nebo ${price('ped-med-cnd')} (CND Shellac).</p>
@@ -49,6 +54,13 @@ ${barChart('chart-pedikura', 'Srovnání cen pedikúry v ICONO STUDIO (Kč)', 'Z
     { label: 'Footlogix Gellak', value: itemById('ped-med-gellak').price, display: price('ped-med-gellak') },
     { label: 'Footlogix CND Shellac', value: itemById('ped-med-cnd').price, display: price('ped-med-cnd') },
   ])}
+${postCallout({
+    title: 'Chcete se objednat na pedikúru nebo Footlogix?',
+    text: 'Vyberte si termín online na Bělehradské 77 u I. P. Pavlova – hodnoceno 5,0 ★ (20 recenzí na Googlu).',
+    bookLabel: 'Rezervovat pedikúru online',
+    href: '/pedikura-praha-2/',
+    linkLabel: 'Detail pedikúry',
+  })}
 
 <h2>Co ovlivňuje výslednou cenu pedikúry?</h2>
 <p>Konečná částka se skládá ze základní služby a případných doplňků, které si vyberete podle stavu chodidel a přání.</p>
@@ -83,13 +95,13 @@ ${where()}`,
     slug: 'gel-lak-vs-gelove-nehty',
     category: 'nehty',
     published: PUBLISHED_3,
-    modified: PUBLISHED_3,
+    modified: MODIFIED_5,
     services: ['manikura-praha-2', 'gelove-akrylove-nehty-praha-2'],
-    see: ['shellac-vs-gellak', 'gel-nebo-akryl-gel-x', 'kolik-stoji-gelove-nehty-praha'],
-    keyword: ['gel lak nebo gelové nehty'],
-    title: 'Gel lak nebo gelové nehty: rozdíl a ceny | ICONO',
-    description: 'Gel lak nebo gelové nehty? Srovnání výdrže, délky, šetrnosti a cen v Praze 2: Gellak 550 Kč, Shellac 650 Kč vs. modelace 650 Kč. Poradíme.',
-    h1: 'Gel lak nebo gelové nehty: jaký je rozdíl v ceně, výdrži a délce',
+    see: ['shellac-vs-gellak', 'gel-x-nehty-co-to-je-cena', 'kolik-stoji-gelove-nehty-praha'],
+    keyword: ['gel lak'],
+    title: 'Gel lak nebo gelové nehty: co to je a ceny | ICONO',
+    description: 'Co je gel lak vs. gelové nehty? Srovnání výdrže, délky a cen v Praze 2: Gellak 550 Kč, Shellac 650 Kč vs. modelace 650 Kč. 5,0 ★ · rezervace online.',
+    h1: 'Gel lak nebo gelové nehty: co to je a jaký je rozdíl v ceně',
     crumb: 'Gel lak vs. gelové nehty',
     teaser: 'Rozdíl mezi gel lakem (Gellak, Shellac) a modelací gelových nehtů: kdy stačí zpevnění přírodního nehtu a kdy zvolit gel či Gel X.',
     about: 'Rozdíl mezi gel lakem a gelovými nehty',
@@ -100,7 +112,10 @@ ${where()}`,
     ],
     body: () => `
 <p><strong>Gel lak nebo gelové nehty</strong> patří k nejčastějším dilematům před rezervací <a href="/manikura-praha-2/">manikúry</a>. Rozdíl je jednoduchý: gel lak (Gellak nebo CND Shellac) kopíruje délku a tvar vašich vlastních nehtů, zatímco modelace gelových nehtů nehet prodlužuje, vyrovnává nerovnosti a přidává pevnou strukturu.</p>
-<p>Níže porovnáváme ceny, výdrž, odstranění i to, pro koho se každá metoda v našem nail salonu na Bělehradské 643/77 v Praze 2 hodí nejvíc (ceny k ${dateCs(PUBLISHED_3)}).</p>
+<p>Níže porovnáváme ceny, výdrž, odstranění i to, pro koho se každá metoda v našem nail salonu na Bělehradské 643/77 v Praze 2 hodí nejvíc (ceny k ${dateCs(MODIFIED_5)}).</p>
+
+<h2>Co je gel lak a jak funguje?</h2>
+<p>Gel lak (u nás pod názvy Gellak a CND Shellac) je hybridní barevné lakování na přírodní nehty, které se nanáší v tenkých vrstvách na podkladovou bázi a ihned vytvrzuje v UV/LED lampě. Na rozdíl od klasického laku se po odchodu ze salonu nerozmaže, vydrží 10 dnů až 3 týdny a na rozdíl od gelových nehtů nehet neprodlužuje.</p>
 
 <h2>Jaký je hlavní rozdíl mezi gel lakem a gelovými nehty?</h2>
 <p>Gel lak je tenká barevná vrstva na přírodní nehet; gelové nehty jsou plná modelace, která mění délku, tvar i pevnost. Při výběru rozhoduje stav vašich nehtů a požadovaná délka.</p>
@@ -119,6 +134,13 @@ ${barChart('chart-gellak-vs-gel', 'Porovnání cen nové aplikace a údržby (K�
     { label: 'Manikúra – CND Shellac', value: itemById('man-cnd').price, display: price('man-cnd') },
     { label: 'Nové gelové nehty / Gel X', value: itemById('mod-nove').price, display: price('mod-nove') },
   ])}
+${postCallout({
+    title: 'Nevíte, zda zvolit gel lak, nebo gelové nehty?',
+    text: 'Rezervujte si manikúru nebo modelaci na Bělehradské 77 – rádi poradíme na místě (5,0 ★ · 20 recenzí na Googlu).',
+    bookLabel: 'Rezervovat termín online',
+    href: '/manikura-praha-2/',
+    linkLabel: 'Varianty manikúry',
+  })}
 
 <h2>Kdy zvolit gel lak (Gellak nebo CND Shellac)?</h2>
 <p>Gel lak je ideální, pokud jste spokojená s délkou svých přírodních nehtů a chcete jen čistou barvu bez každodenního oprýskávání.</p>
@@ -131,7 +153,7 @@ ${barChart('chart-gellak-vs-gel', 'Porovnání cen nové aplikace a údržby (K�
 
 <h2>Kdy jsou lepší gelové nehty nebo Gel X?</h2>
 <p>Pokud se vám nehty lámou, třepí, máte různé délky nebo toužíte po delším tvaru (mandle, ovál, coffin), gel lak nestačí. V takovém případě zvolte <a href="/gelove-akrylove-nehty-praha-2/">modelaci gelových, akrylových nebo Gel X nehtů</a>.</p>
-<p>Nové gelové nebo akrylové nehty s barvou stojí ${price('mod-nove')}, Gel X prodlužující nehet pomocí měkkých celogelových tipů také ${price('mod-gelx')} a pravidelné doplnění vyjde na ${price('mod-dopl')}. Rozdíly mezi materiály popisuje článek <a href="/blog/gel-nebo-akryl-gel-x/">Gel nebo akryl a co je Gel X</a>.</p>
+<p>Nové gelové nebo akrylové nehty s barvou stojí ${price('mod-nove')}, Gel X prodlužující nehet pomocí měkkých celogelových tipů také ${price('mod-gelx')} a pravidelné doplnění vyjde na ${price('mod-dopl')}. Rozdíly mezi materiály popisují články <a href="/blog/gel-nebo-akryl-gel-x/">Gel nebo akryl</a> a <a href="/blog/gel-x-nehty-co-to-je-cena/">co jsou Gel X nehty</a>.</p>
 ${figNail(2, 'Mandlové modelované nehty z dílny ICONO STUDIO v Praze 2.')}
 
 <h2>Co vychází levněji dlouhodobě?</h2>
@@ -154,12 +176,12 @@ ${where()}`,
     slug: 'pece-o-nehty-po-sundani-gelu',
     category: 'nehty',
     published: PUBLISHED_3,
-    modified: PUBLISHED_3,
+    modified: MODIFIED_5,
     services: ['gelove-akrylove-nehty-praha-2', 'manikura-praha-2'],
     see: ['sundani-gelovych-nehtu', 'kolik-stoji-gelove-nehty-praha', 'gel-lak-vs-gelove-nehty'],
     keyword: ['péče o nehty po sundání gelových'],
-    title: 'Péče o nehty po sundání gelových & doplnění | ICONO',
-    description: 'Péče o nehty po sundání gelových nehtů a kdy zvolit doplnění (590 Kč) vs. sundání (250 Kč). P-Shine 150 Kč, vitamin 50 Kč v Praze 2 u I. P. Pavlova.',
+    title: 'Péče o nehty po sundání gelových & oprava | ICONO',
+    description: 'Péče o nehty po sundání gelových nebo zničené po Shellacu: P-Shine 150 Kč, oprava nehtu 70 Kč, sundání 250 Kč a doplnění 590 Kč v Praze 2.',
     h1: 'Péče o nehty po sundání gelových nehtů a kdy zvolit doplnění',
     crumb: 'Péče po sundání & doplnění',
     teaser: 'Jak ošetřit nehty po sundání modelace, kolik stojí P-Shine, vitamin a klasická manikúra, a kdy raději vybrat včasné doplnění.',
@@ -169,7 +191,10 @@ ${where()}`,
     sources: [],
     body: () => `
 <p><strong>Péče o nehty po sundání gelových</strong> nehtů rozhoduje o tom, jak rychle se vaše přírodní nehty vrátí do kondice. Bezprostředně po odstranění umělých nehtů bývá nehtová ploténka přechodně tenčí a citlivější, zvlášť pokud byl materiál dříve odloupnut nebo stržen doma.</p>
-<p>V ICONO STUDIO na Bělehradské 643/77 v Praze 2 kombinujeme šetrné odstranění, regenerační kúry a možnost plynulého přechodu na přírodní manikúru nebo doplnění (ceny k ${dateCs(PUBLISHED_3)}).</p>
+<p>V ICONO STUDIO na Bělehradské 643/77 v Praze 2 kombinujeme šetrné odstranění, regenerační kúry a možnost plynulého přechodu na přírodní manikúru nebo doplnění (ceny k ${dateCs(MODIFIED_5)}).</p>
+
+<h2>Zničené nehty po Shellacu nebo odchlipování: co dělat hned?</h2>
+<p>Pokud máte slabé nebo zničené nehty po neodborném stržení gel laku či Shellacu, nechte zbytek materiálu bezpečně sundat ve studiu (${price('ost-odstr-umele')} umělé nehty, ${price('ost-odstr-lak', 'Shellac')} Shellac, ${price('ost-odstr-lak', 'Gellak')} Gellak) a dopřejte ploténce P-Shine (${price('zd-pshine')}) nebo vitamin (${price('zd-vitamin')}). Odchlipuje-li se jen jediný nehet, nestrhávejte ho — stačí samostatná úprava jednoho nehtu za ${price('ost-jeden')}.</p>
 
 <h2>Proč jsou nehty po sundání citlivější?</h2>
 <p>Pod vrstvou gelu nebo akrylu nehet nedostával běžné mechanické podněty a po sejmutí působí měkčeji. Pokud nehet není poškozený strháváním, nejde o trvalé poškození, ale o přirozený přechodný stav, než odroste nová část ploténky.</p>
@@ -185,6 +210,21 @@ ${table('Regenerační služby a ceny po sundání nehtů', ['Služba', 'Cena', 
     ['Vitamin', price('zd-vitamin'), 'Doplňková výživová péče k manikúře.'],
     ['Doplnění gelových / akrylových nehtů', price('mod-dopl'), 'Pokud si chcete nehty ponechat a pouze srovnat odrost po 2–4 týdnech.'],
   ])}
+${barChart('chart-pece-po-sundani', 'Ceny regenerace, opravy a doplnění nehtů (Kč)', 'Přehled cen z ceníku ICONO STUDIO na Bělehradské 77.', [
+    { label: 'Vitamin k manikúře', value: rawVal('zd-vitamin'), display: price('zd-vitamin') },
+    { label: 'Úprava jednoho nehtu', value: rawVal('ost-jeden'), display: price('ost-jeden') },
+    { label: 'P-Shine (japonská péče)', value: rawVal('zd-pshine'), display: price('zd-pshine') },
+    { label: 'Sundání umělých nehtů', value: rawVal('ost-odstr-umele'), display: price('ost-odstr-umele') },
+    { label: 'Klasická manikúra', value: rawVal('man-classic'), display: price('man-classic') },
+    { label: 'Doplnění gel / akryl', value: rawVal('mod-dopl'), display: price('mod-dopl') },
+  ])}
+${postCallout({
+    title: 'Potřebujete šetrné sundání, regeneraci nebo doplnění?',
+    text: 'Objednejte se na Bělehradskou 77 u I. P. Pavlova – hodnoceno 5,0 ★ (20 recenzí na Googlu).',
+    bookLabel: 'Rezervovat péči online',
+    href: '/manikura-praha-2/',
+    linkLabel: 'Přehled manikúry',
+  })}
 ${figNail(1, 'Krátké upravené nehty po modelaci – praktická délka usnadňuje regeneraci.')}
 
 <h2>Domácí rutina v prvních týdnech po sundání</h2>

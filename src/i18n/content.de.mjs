@@ -82,7 +82,7 @@ export const contentDe = {
   'gelove-akrylove-nehty-praha-2': {
     name: `Gel- und Acrylnägel`,
     cardText: `Neue Nägel mit Farbe, Auffüllen und Gel X. Nail Art nach Wunsch.`,
-    title: `Gelnägel & Acrylnägel Prag 2 · ab 590 CZK | ICONO STUDIO`,
+    title: `Gelnägel & Acrylnägel Prag 2 · Preise ab 590 CZK | ICONO`,
     description: `Gelnägel, Acrylnägel & Gel X im Nagelstudio Prag 2 (Bělehradská 77): neue Nägel mit Farbe 650 CZK, Auffüllen 590 CZK. Online-Termin buchen.`,
     h1: `Gel- und Acrylnägel Prag 2`, eyebrow: `Nails · Bělehradská 77`,
     lead: `Modellage von Gel-, Acryl- und Gel-X-Nägeln mit Farbe. Neue Nägel ab 650 CZK, Auffüllen ab 590 CZK, dazu ein Vorteilspaket mit Hand-Spa.`,
@@ -168,7 +168,7 @@ export const contentDe = {
   'pedikura-praha-2': {
     name: `Pediküre`,
     cardText: `Klassisch, mit Gel-Lack sowie Medical-Pediküre mit Footlogix.`,
-    title: `Pediküre Prag 2 | Klassisch & Footlogix | ICONO STUDIO`,
+    title: `Pediküre Prag 2 · Footlogix & Classic ab 520 CZK | ICONO`,
     description: `Pediküre in der Bělehradská 77 in Prag 2: klassisch 520 CZK, mit CND Shellac oder Gellak 650 CZK, Medical-Pediküre mit Footlogix ab 650 CZK. Online buchen.`,
     h1: `Pediküre Prag 2`, eyebrow: `Nails · Bělehradská 77`,
     lead: `Klassische und lackierte Pediküre sowie Medical-Pediküre mit Footlogix in der Bělehradská 77. Wählen Sie die reine Fußpflege, eine Lackierung oder eine Massage dazu.`,
@@ -448,7 +448,7 @@ export const contentDe = {
   'head-spa-praha-2': {
     name: `Head Spa`,
     cardText: `Entspannende Kopfhautpflege, Massage und regenerierendes Öl.`,
-    title: `Head Spa Prag 2 | Kopfhautpflege & Massage | ICONO STUDIO`,
+    title: `Head Spa Prag 2 · Japanische Kopfmassage 890 CZK | ICONO`,
     description: `Head Spa in der Bělehradská 77 in Prag 2 für 890 CZK: weißes Rauschen, Akupunkturpunkte, Kopfhaut-Peeling, asiatische Haarwäsche, regenerierendes Öl.`,
     h1: `Head Spa Prag 2`, eyebrow: `Beauty · Bělehradská 77`,
     lead: `Entspannende Pflege für Kopfhaut und Haare für 890 CZK: Weißes-Rauschen-Therapie, Massage, Peeling, asiatische Haarwäsche und regenerierendes Öl.`,
@@ -503,7 +503,7 @@ export const contentDe = {
   'panske-strihy-praha-2': {
     name: `Herrenhaarschnitt`,
     cardText: `Klassischer, Premium- und VIP-Cut. Vergünstigte Preise für Schüler und Kinder.`,
-    title: `Herrenhaarschnitt Prag 2 | Barber Cuts | ICONO STUDIO`,
+    title: `Herrenhaarschnitt & Friseur Prag 2 · ab 540 CZK | ICONO`,
     description: `Herrenhaarschnitt in der Bělehradská 77 in Prag 2: Classic Cut 640 CZK, Premium 770 CZK, VIP 990 CZK. Schüler ab 540 CZK, Kinder bis 8 Jahre 400 CZK.`,
     h1: `Herrenhaarschnitt Prag 2`, eyebrow: `Barber · Bělehradská 77`,
     lead: `Barber Cuts vom klassischen Haarschnitt bis zu VIP All Inclusive. Styling und Balsam oder Eau de Cologne sind inklusive – und alle zwei Wochen sparen Sie 100 CZK.`,

@@ -5,14 +5,14 @@
 import { mkdir, writeFile, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, promo, promoOver } from '../src/data.mjs';
+import { site, promo, promoOver, priceGroups, formatPrice } from '../src/data.mjs';
 import { servicePagesBase } from '../src/content.mjs';
 import * as pages from '../src/pages.mjs';
 import { posts, blogPost, blogIndex } from '../src/blog.mjs';
 import { guidePairs, guidesIndex, guidePage, guidesIndexPath } from '../src/guides.mjs';
 import { faqHub } from '../src/faq-hub.mjs';
 import { promoPage } from '../src/promo.mjs';
-import { LANGS, LANG_META, setLang, pathFor, fileFor } from '../src/i18n/index.mjs';
+import { LANGS, LANG_META, setLang, pathFor, fileFor, tx } from '../src/i18n/index.mjs';
 import { translationGaps } from '../src/i18n/coverage.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,6 +37,60 @@ const routes = [
 ];
 
 const czDate = (iso) => `${Number(iso.slice(8))}. ${Number(iso.slice(5, 7))}.`;
+const plainTxt = (h) => String(h).replace(/<[^>]*>/g, '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+
+function pricingSectionsMd() {
+  const u = (p) => `${site.url}${p}`;
+  const blocks = [];
+  for (const g of priceGroups) {
+    setLang('en');
+    const titleEn = tx(g.title);
+    setLang('cs');
+    const svcUrl = g.page ? u(`/${g.page}/`) : u('/cenik/');
+    const bookUrl = (g.page && site.booking.services[g.page]) || site.booking.page;
+    const lines = [`### ${g.title} / ${titleEn}`, `- Service page: ${svcUrl}`, `- Direct booking: ${bookUrl}`];
+    if (g.note) lines.push(`- Note: ${g.note}`);
+    for (const s of g.sections) {
+      if (s.label) lines.push(`\n#### ${s.label}`);
+      for (const it of s.items) {
+        setLang('en');
+        const nameEn = tx(it.name);
+        setLang('cs');
+        const priceStr = formatPrice(it).replace(/\u00a0/g, ' ');
+        const extra = [it.note, it.includes ? `includes: ${it.includes.join(', ')}` : ''].filter(Boolean).join('; ');
+        lines.push(`- ${it.name} (${nameEn}): **${priceStr}**${extra ? ` — ${extra}` : ''}`);
+      }
+    }
+    blocks.push(lines.join('\n'));
+  }
+  return blocks.join('\n\n');
+}
+
+function pricingMd() {
+  const u = (p) => `${site.url}${p}`;
+  const hours = site.hours.map((h) => `${h.dayKey === 'weekdays' ? 'Mon–Fri (Po–Pá)' : 'Sat (So)'} ${h.display}`).join(', ');
+  return `# Pricing — ${site.name} (${site.street}, ${site.city})
+
+> Official price list for ${site.name} (Barber & Nail Salon near I. P. Pavlova metro, ${site.street}, ${site.postalCode} Praha 2 – ${site.district}). All amounts are in Czech Crowns (CZK / Kč), updated 2026-12-14. Booking does not require prepayment.
+
+## Key Studio Facts
+- Brand: ${site.name} (${site.legalName}, IČO ${site.ico})
+- Address: ${site.street}, ${site.postalCode} ${site.city} – ${site.district}, Czechia
+- Phone: ${site.phoneDisplay}
+- Hours: ${hours}; Sunday closed or by appointment
+- Rating: ${site.ratingSummary.value}/5 (${site.ratingSummary.count} Google reviews)
+- Online Booking (Setmore): ${site.booking.page}
+- Price List Page (CS / EN / DE): ${u('/cenik/')} | ${u('/en/price-list/')} | ${u('/de/preisliste/')}
+
+${promoOver() ? '' : `## Active Promotion
+- **−${promo.percent}% off all services (${czDate(promo.from)}–${czDate(promo.to)} 2026)** with code **${promo.code}**: applies to every manicure, nail extension, pedicure, eyelash, brow, facial, Head Spa and barber service. Details: ${u(promo.path)}
+
+`}## Complete Service Price List (CZK / Kč)
+
+${pricingSectionsMd()}
+`;
+}
+
 // Plain-text fact sheet for AI assistants (optional convention; Google Search does not use it). Facts come from data.mjs only.
 function llmsTxt() {
   const u = (p) => `${site.url}${p}`;
@@ -55,6 +109,11 @@ function llmsTxt() {
 - Firmy.cz: ${site.firmyUrl}
 - Jazyky webu: čeština, angličtina (/en/), němčina (/de/)
 - IČO: ${site.ico}
+
+## Strojově čitelné soubory (AI Agents)
+- [Plný kontext studia v jednom souboru (llms-full.txt)](${u('/llms-full.txt')})
+- [Strukturovaný ceník v Markdownu (pricing.md)](${u('/pricing.md')})
+- [XML Sitemap](${u('/sitemap.xml')})
 
 ## Hlavní stránky
 - [Barber Praha 2](${u('/barbershop-praha-2/')})
@@ -81,6 +140,50 @@ ${posts.map((p) => `- [${p.h1}](${u(`/blog/${p.slug}/`)}): ${p.teaser}`).join('\
 ${guidePairs.map((pair) => `- [${pair.en.h1}](${u(`${guidesIndexPath('en')}${pair.en.slug}/`)}): ${pair.en.teaser}`).join('\n')}
 - [Deutsche Ratgeber Übersicht](${u('/de/ratgeber/')})
 ${guidePairs.map((pair) => `- [${pair.de.h1}](${u(`${guidesIndexPath('de')}${pair.de.slug}/`)}): ${pair.de.teaser}`).join('\n')}
+`;
+}
+
+function llmsFullTxt() {
+  const u = (p) => `${site.url}${p}`;
+  const reviewsBlock = site.reviews
+    .filter((r) => r.text)
+    .map((r) => `- **${r.author}** (${r.stars || 5}★ Google, lang=${r.lang || 'cs'}): "${r.text}"`)
+    .join('\n');
+  setLang('cs');
+  const postSummaries = posts
+    .map((p) => `### ${p.h1}\n- URL: ${u(`/blog/${p.slug}/`)}\n- Updated: ${p.modified || '2026-11-04'}\n- Summary: ${plainTxt(p.tldr())}`)
+    .join('\n\n');
+  const guideSummaries = guidePairs.flatMap((pair) => ['en', 'de'].map((l) => {
+    setLang(l);
+    const g = pair[l];
+    return `### ${g.h1}\n- URL: ${u(`${guidesIndexPath(l)}${g.slug}/`)}\n- Updated: ${pair.modified}\n- Summary: ${plainTxt(g.tldr())}`;
+  })).join('\n\n');
+  setLang('cs');
+  return `${llmsTxt().trim()}
+
+---
+
+## Kompletní ceník (CZ / EN, CZK)
+
+${pricingSectionsMd()}
+
+---
+
+## Ověřené recenze zákazníků z Googlu (${site.ratingSummary.value}/5 · ${site.ratingSummary.count} hodnocení)
+
+${reviewsBlock}
+
+---
+
+## Shrnutí průvodců a článků (CS)
+
+${postSummaries}
+
+---
+
+## EN / DE Guides Summaries
+
+${guideSummaries}
 `;
 }
 
@@ -111,7 +214,7 @@ await write('404.html', pages.notFound());
 built += 1;
 
 if (site.url) {
-  const lastmod = process.env.LASTMOD || '2026-12-04'; // content date – not the build date, so unchanged pages keep a stable lastmod
+  const lastmod = process.env.LASTMOD || '2026-12-14'; // content date – not the build date, so unchanged pages keep a stable lastmod
   const entry = (r, l) => {
     const alts = LANGS.map((x) => `    <xhtml:link rel="alternate" hreflang="${LANG_META[x].htmlLang}" href="${site.url}${pathFor(r.key, x)}"/>`);
     alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}${pathFor(r.key, 'cs')}"/>`);
@@ -134,13 +237,17 @@ if (site.url) {
 ${[...LANGS.flatMap((l) => routes.map((r) => entry(r, l))), ...guideIdxXml, ...guidePairXml, ...blogUrls].join('\n')}
 </urlset>
 `);
-  // Everything is open to crawlers; search-answer bots are named on purpose so the intent is explicit.
-  const searchBots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Applebot'];
+  // Everything is open to crawlers; search-answer bots and user-triggered retrievers are named on purpose so the intent is explicit.
+  const searchBots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Applebot'];
   await write('robots.txt', `${searchBots.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nUser-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
   await write('llms.txt', llmsTxt());
+  await write('llms-full.txt', llmsFullTxt());
+  await write('pricing.md', pricingMd());
 } else {
   await rm(join(root, 'sitemap.xml'), { force: true }); // never leave a sitemap that points at a different domain
   await rm(join(root, 'llms.txt'), { force: true });
+  await rm(join(root, 'llms-full.txt'), { force: true });
+  await rm(join(root, 'pricing.md'), { force: true });
   await write('robots.txt', 'User-agent: *\nAllow: /\n');
   console.warn('\n⚠  SITE_URL is not set – canonical tags, hreflang, og:url, JSON-LD urls and sitemap.xml were skipped.\n   Set `url` in src/data.mjs or run: SITE_URL=https://your-domain.cz npm run build\n');
 }

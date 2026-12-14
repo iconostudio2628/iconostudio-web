@@ -24,6 +24,33 @@
           "value": "public, max-age=86400"
         }
       ]
+    },
+    {
+      "source": "/pricing.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(llms\\.txt|llms-full\\.txt)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(|cenik/|en/price-list/|de/preisliste/)",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://icono-studio.cz/llms.txt>; rel=\"alternate\"; type=\"text/plain\", <https://icono-studio.cz/pricing.md>; rel=\"alternate\"; type=\"text/markdown\""
+        }
+      ]
     }
   ],
   "redirects": [

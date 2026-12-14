@@ -16,7 +16,7 @@ await mkdir(out, { recursive: true });
 
 const dirs = new Set(['css', 'js', 'images', 'blog', 'caste-dotazy']);
 for (const l of LANGS) for (const k of routeKeys()) dirs.add(pathFor(k, l).split('/').filter(Boolean)[0] === l ? l : pathFor(k, l).split('/').filter(Boolean)[0]);
-const files = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', `${INDEXNOW_KEY}.txt`]; // the last one proves site ownership to IndexNow
+const files = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'pricing.md', `${INDEXNOW_KEY}.txt`]; // the last one proves site ownership to IndexNow
 
 for (const f of files) if (await exists(join(root, f))) await cp(join(root, f), join(out, f));
 for (const d of dirs) if (d && await exists(join(root, d))) {

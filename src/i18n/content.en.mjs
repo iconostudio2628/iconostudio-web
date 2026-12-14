@@ -243,7 +243,7 @@ export const contentEn = {
   'prodluzovani-ras-praha-2': {
     name: `Eyelash extensions`,
     cardText: `Classic 1:1, Volume 2D–5D, Mega Volume and design effects.`,
-    title: `Lash Extensions Prague 2 | Classic & Volume | ICONO STUDIO`,
+    title: `Eyelash Extensions Prague 2 · from 990 CZK | ICONO`,
     description: `Eyelash extensions at Bělehradská 77 in Prague 2: classic 1:1 from 990 CZK, Volume 2D–5D from 1,190 CZK, Mega Volume from 1,390 CZK. Refills from 790 CZK.`,
     h1: `Eyelash Extensions Prague 2`, eyebrow: `Beauty · Bělehradská 77`,
     lead: `Classic 1:1 lashes, Volume 2D–5D, Mega Volume and design effects. A new set from 990 CZK, refills from 790 CZK.`,
@@ -503,7 +503,7 @@ export const contentEn = {
   'panske-strihy-praha-2': {
     name: `Men's haircut`,
     cardText: `Classic, Premium and VIP cuts. Discounted prices for students and children.`,
-    title: `Men's Haircut Prague 2 | Barber Cuts | ICONO STUDIO`,
+    title: `Men's Haircut & Walk-in Barber Prague 2 · 540 CZK | ICONO`,
     description: `Men's haircut at the barbershop at Bělehradská 77 in Prague 2: Classic Cut 640 CZK, Premium 770 CZK, VIP 990 CZK. Students from 540 CZK, kids up to 8: 400 CZK.`,
     h1: `Men's Haircut Prague 2`, eyebrow: `Barber · Bělehradská 77`,
     lead: `Barber cuts from a classic haircut to VIP All Inclusive. Styling and balm or cologne are included – and every two weeks it is 100 CZK cheaper.`,

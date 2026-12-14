@@ -330,5 +330,14 @@ for (const lang of LANGS) for (const key of ['home', 'nails']) {
   if (!html.includes('"@type":"ImageGallery"')) warn(f, 'no ImageGallery JSON-LD');
   if (!html.includes('/js/showcase.js')) warn(f, 'showcase.js not loaded');
 }
+if (site.url) {
+  for (const af of ['llms.txt', 'llms-full.txt', 'pricing.md']) {
+    if (!(await exists(join(root, af)))) warn(af, 'missing – run npm run build');
+    else {
+      const txt = await readFile(join(root, af), 'utf8');
+      if (!txt.includes(site.phoneDisplay) || !txt.includes(site.booking.page)) warn(af, 'missing required studio phone or booking URL');
+    }
+  }
+}
 console.log(problems ? `\n${problems} problem(s).` : '\nAll checks passed.');
 process.exitCode = problems ? 1 : 0;
