@@ -35,10 +35,11 @@ const FLAGS = {
 export const flag = (l) => `<svg class="flag" viewBox="0 0 60 40" width="24" height="16" aria-hidden="true" focusable="false">${FLAGS[l]}</svg>`;
 
 /** Language switch: every page links to its twin in the other languages (never auto-redirects). */
-const langSwitch = (key, variant) => {
+const langSwitch = (key, variant, alternates) => {
   const items = LANGS.map((l) => {
-    const href = key ? pathFor(key, l) : pathFor('home', l);
     const meta = LANG_META[l];
+    const alternate = alternates?.items.find((item) => item.hreflang === meta.htmlLang);
+    const href = alternate?.href || pathFor(key || 'home', l);
     const cur = l === getLang();
     return `<a class="lang-btn${cur ? ' is-current' : ''}" href="${href}" hreflang="${meta.htmlLang}" lang="${meta.htmlLang}"${cur ? ' aria-current="true"' : ''} title="${meta.name}" aria-label="${meta.name}" data-track="click_lang_${l}">${flag(l)}<span class="lang-name">${meta.name}</span></a>`;
   }).join('');
@@ -832,8 +833,8 @@ ${body}
 `;
   // Rewrite Czech-path links to this language, then drop in the language switch (its links are already exact).
   return localizeLinks(html)
-    .replace('@@LANG_DESKTOP@@', langSwitch(key, 'bar'))
-    .replace('@@LANG_MOBILE@@', langSwitch(key, 'menu'));
+    .replace('@@LANG_DESKTOP@@', langSwitch(key, 'bar', alternatesOverride))
+    .replace('@@LANG_MOBILE@@', langSwitch(key, 'menu', alternatesOverride));
 }
 
 export { stripTags };

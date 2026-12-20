@@ -532,6 +532,42 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://icono-studio.cz/en/guides/eyelash-extensions-head-spa-prague/"/>
   </url>
   <url>
+    <loc>https://icono-studio.cz/en/guides/gel-polish-vs-p-shine/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icono-studio.cz/en/guides/gel-polish-vs-p-shine/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://icono-studio.cz/de/ratgeber/gel-lack-oder-p-shine/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://icono-studio.cz/blog/gel-lak-nebo-p-shine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icono-studio.cz/blog/gel-lak-nebo-p-shine/"/>
+  </url>
+  <url>
+    <loc>https://icono-studio.cz/de/ratgeber/gel-lack-oder-p-shine/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icono-studio.cz/en/guides/gel-polish-vs-p-shine/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://icono-studio.cz/de/ratgeber/gel-lack-oder-p-shine/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://icono-studio.cz/blog/gel-lak-nebo-p-shine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icono-studio.cz/blog/gel-lak-nebo-p-shine/"/>
+  </url>
+  <url>
+    <loc>https://icono-studio.cz/en/guides/gel-nail-fill-prague/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icono-studio.cz/en/guides/gel-nail-fill-prague/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://icono-studio.cz/de/ratgeber/gelnaegel-auffuellen-prag/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://icono-studio.cz/blog/doplneni-gelovych-nehtu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icono-studio.cz/blog/doplneni-gelovych-nehtu/"/>
+  </url>
+  <url>
+    <loc>https://icono-studio.cz/de/ratgeber/gelnaegel-auffuellen-prag/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icono-studio.cz/en/guides/gel-nail-fill-prague/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://icono-studio.cz/de/ratgeber/gelnaegel-auffuellen-prag/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://icono-studio.cz/blog/doplneni-gelovych-nehtu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icono-studio.cz/blog/doplneni-gelovych-nehtu/"/>
+  </url>
+  <url>
     <loc>https://icono-studio.cz/blog/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
@@ -615,5 +651,23 @@
     <loc>https://icono-studio.cz/blog/uprava-oboci-a-spojene-oboci-praha-2/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icono-studio.cz/blog/gel-lak-nebo-p-shine/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icono-studio.cz/en/guides/gel-polish-vs-p-shine/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://icono-studio.cz/de/ratgeber/gel-lack-oder-p-shine/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://icono-studio.cz/blog/gel-lak-nebo-p-shine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icono-studio.cz/blog/gel-lak-nebo-p-shine/"/>
+  </url>
+  <url>
+    <loc>https://icono-studio.cz/blog/doplneni-gelovych-nehtu/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://icono-studio.cz/en/guides/gel-nail-fill-prague/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://icono-studio.cz/de/ratgeber/gelnaegel-auffuellen-prag/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://icono-studio.cz/blog/doplneni-gelovych-nehtu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://icono-studio.cz/blog/doplneni-gelovych-nehtu/"/>
   </url>
 </urlset>

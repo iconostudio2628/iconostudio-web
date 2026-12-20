@@ -21,10 +21,10 @@ export const posts2 = [
     published: PUBLISHED_2,
     modified: MODIFIED_5,
     services: ['gelove-akrylove-nehty-praha-2'],
-    see: ['gel-x-nehty-co-to-je-cena', 'pece-o-nehty-po-sundani-gelu', 'gel-lak-vs-gelove-nehty'],
+    see: ['doplneni-gelovych-nehtu', 'gel-x-nehty-co-to-je-cena', 'pece-o-nehty-po-sundani-gelu', 'gel-lak-vs-gelove-nehty'],
     keyword: ['kolik stojí gelové nehty', 'akrylové nehty'],
-    title: 'Kolik stojí gelové a akrylové nehty? Od 590 Kč | ICONO',
-    description: 'Kolik stojí gelové a akrylové nehty v Praze 2? Nové nehty 650 Kč, doplnění 590 Kč, Gel X 650 Kč, sundání 250 Kč. Kompletní ceník a online rezervace.',
+    title: 'Kolik stojí gelové a akrylové nehty v Praze? | ICONO',
+    description: 'Kolik stojí gelové a akrylové nehty v Praze 2? Nový set 650 Kč, doplnění 590 Kč, sundání 250 Kč. Podívejte se i na ceny Gel X a zdobení.',
     h1: 'Kolik stojí gelové nehty a akrylové nehty v Praze 2: ceník 2026',
     crumb: 'Kolik stojí gelové nehty',
     teaser: 'Nové gelové i akrylové nehty, doplnění, Gel X, zdobení a sundání: všechny ceny z Bělehradské 77.',
@@ -89,7 +89,7 @@ ${table('Ceny zdobení nehtů', ['Zdobení', 'Cena'], [
 
 <h2>Z čeho se skládá výsledná cena?</h2>
 <ul class="post-list">
-  <li><strong>Nový set, nebo doplnění.</strong> Doplnění je v ceníku levnější.</li>
+  <li><strong>Nový set, nebo doplnění.</strong> <a href="/blog/doplneni-gelovych-nehtu/">Doplnění modeláže</a> vychází levněji, pokud stávající set dobře drží.</li>
   <li><strong>Hand spa.</strong> Balíček s hand spa přidáte jednou volbou při rezervaci.</li>
   <li><strong>Zdobení.</strong> Barvy, třpytky, ombré, kamínky nebo malování se platí podle tabulky výše.</li>
   <li><strong>Délka.</strong> Extra dlouhé nehty mají příplatek.</li>
@@ -113,11 +113,11 @@ ${where()}`,
     published: PUBLISHED_2,
     modified: MODIFIED_5,
     services: ['gelove-akrylove-nehty-praha-2', 'manikura-praha-2'],
-    see: ['pece-o-nehty-po-sundani-gelu', 'kolik-stoji-gelove-nehty-praha', 'shellac-vs-gellak'],
+    see: ['pece-o-nehty-po-sundani-gelu', 'doplneni-gelovych-nehtu', 'kolik-stoji-gelove-nehty-praha', 'shellac-vs-gellak'],
     keyword: ['sundání gelových nehtů'],
-    title: 'Sundání gelových nehtů cena: 150–250 Kč | ICONO',
-    description: 'Sundání gelových nehtů cena v Praze 2: umělé nehty 250 Kč, CND Shellac 200 Kč, Gellak 150 Kč. Šetrné odstranění u I. P. Pavlova bez poškození nehtu.',
-    h1: 'Sundání gelových nehtů: cena 150–250 Kč, postup a proč je nestrhávat doma',
+    title: 'Sundání gelových nehtů: ceny v Praze 2 | ICONO',
+    description: 'Odstranění umělých nehtů v Praze 2 stojí 250 Kč, sundání Gellaku 150 Kč a Shellacu 200 Kč. Zjistěte, jakou službu si rezervovat podle materiálu.',
+    h1: 'Sundání gelových nehtů a gel laku: ceny a postup v salonu',
     crumb: 'Sundání gelových nehtů',
     teaser: 'Aktuální cena odstranění gelových nehtů, Shellacu a Gellaku, postup ve studiu a proč nehty nestrhávat doma.',
     about: 'Odstranění gelových a akrylových nehtů a gel laku',
@@ -283,7 +283,7 @@ ${where()}`,
     published: PUBLISHED_2,
     modified: MODIFIED_5,
     services: ['manikura-praha-2'],
-    see: ['gel-lak-vs-gelove-nehty', 'shellac-vs-gellak', 'pece-o-nehty-po-sundani-gelu'],
+    see: ['gel-lak-nebo-p-shine', 'gel-lak-vs-gelove-nehty', 'shellac-vs-gellak', 'pece-o-nehty-po-sundani-gelu'],
     keyword: ['manikúra cena'],
     title: 'Manikúra cena: 350–700 Kč (Praha 2) | ICONO STUDIO',
     description: 'Manikúra cena v Praze 2 (5,0 ★ · 20 recenzí): klasická 350 Kč, Gellak 550 Kč, CND Shellac 650 Kč, balíček s hand spa od 490 Kč. Rezervace u I. P. Pavlova.',
@@ -339,7 +339,7 @@ ${table('Zdobení k manikúře', ['Zdobení', 'Cena'], [
     ['Design / malování', priceFrom('zd-design')],
     ['P-Shine', price('zd-pshine')],
   ])}
-<p>P.Shine je japonská metoda péče o nehty, která se obejde bez barevného laku a míří na výživu, posílení a přirozený lesk.</p>
+<p>P-Shine je japonská metoda leštění přírodních nehtů. Podle požadovaného výsledku vám s výběrem pomůže <a href="/blog/gel-lak-nebo-p-shine/">srovnání gel laku a P-Shine</a>.</p>
 
 <h2>Kolik stojí sundání gel laku?</h2>
 <p>Pokud přicházíte s lakem z jiného studia nebo chcete lak jen sundat, odstranění Shellacu stojí ${price('ost-odstr-lak', 'Shellac')} a Gellaku ${price('ost-odstr-lak', 'Gellak')}. Gel lak neodlupujte, poškodíte nehet. Více v článku <a href="/blog/sundani-gelovych-nehtu/">sundání gelových nehtů</a>.</p>

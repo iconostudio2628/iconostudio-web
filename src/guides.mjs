@@ -6,6 +6,7 @@ import {
 } from './layout.mjs';
 import { getLang, LANG_META, lp } from './i18n/index.mjs';
 import { NAME, PUBLISHED_3, MODIFIED_5, table, barChart, fig, figNail, postCallout } from './blog-kit.mjs';
+import { nailCareGuides } from './nail-care-articles.mjs';
 
 const amt = (id, variantIdx) => {
   const it = itemById(id);
@@ -429,6 +430,7 @@ ${fig(site.photos.studio[1], 'photos.studioA', 'Außenansicht des ICONO STUDIO i
       ],
     },
   },
+  ...nailCareGuides,
 ];
 
 const guidesForLang = (lang) => guidePairs.map((pair) => ({ pair, ...pair[lang], lang, url: `${guidesIndexPath(lang)}${pair[lang].slug}/` }));
@@ -468,14 +470,19 @@ const SERVICE_NAMES = {
   },
 };
 
-const guideAlternates = (pair) => ({
+export const guideAlternates = (pair) => ({
   items: [
     { hreflang: 'en', href: `${guidesIndexPath('en')}${pair.en.slug}/` },
     { hreflang: 'de', href: `${guidesIndexPath('de')}${pair.de.slug}/` },
-    { hreflang: 'cs', href: '/blog/' },
+    { hreflang: 'cs', href: pair.csSlug ? `/blog/${pair.csSlug}/` : '/blog/' },
   ],
-  xDefault: `${guidesIndexPath('en')}${pair.en.slug}/`,
+  xDefault: pair.csSlug ? `/blog/${pair.csSlug}/` : `${guidesIndexPath('en')}${pair.en.slug}/`,
 });
+
+export function articleAlternates(slug) {
+  const pair = guidePairs.find((guide) => guide.csSlug === slug);
+  return pair ? guideAlternates(pair) : null;
+}
 
 const indexAlternates = () => ({
   items: [
@@ -503,11 +510,12 @@ const guideSchema = (g, pair, lang) => (abs) => ({
   wordCount: textWords(g.body()),
   author: { '@type': 'Organization', name: NAME, '@id': abs('/#business') },
   publisher: { '@id': abs('/#business') },
-  image: abs('/images/og-image.png'),
+  image: abs(g.image || '/images/og-image.png'),
   about: { '@type': 'Thing', name: g.about },
   mentions: pair.services.map((s) => ({
     '@type': 'Service', name: SERVICE_NAMES[lang][s] || s, url: abs(lp(`/${s}/`)), provider: { '@id': abs('/#business') },
   })),
+  ...(g.sources?.length ? { citation: g.sources.map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })) } : {}),
   isPartOf: { '@type': 'Blog', '@id': abs(`${guidesIndexPath(lang)}#blog`), name: indexMeta[lang].title, url: abs(guidesIndexPath(lang)) },
 });
 
@@ -598,7 +606,8 @@ export function guidePage(pair, lang) {
     <div class="wrap post-wrap">
       <aside class="post-tldr" aria-label="${esc(tldrTitle)}"><p class="eyebrow">${esc(tldrTitle)}</p><p>${g.tldr()}</p></aside>
       <div class="post-body">${g.body()}</div>
-      <div class="btn-row post-cta">${btnBook(undefined, '', 'post')}${btnCall(undefined, '', 'post')}</div>
+      <div class="btn-row post-cta">${btnBook(undefined, '', 'post')}${btnCall(undefined, '', 'post')}</div>${g.sources?.length ? `
+      <div class="post-sources"><p class="eyebrow">${lang === 'de' ? 'Quellen' : 'Sources'}</p><ul>${g.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.label)}</a></li>`).join('')}</ul></div>` : ''}
       <p class="post-source">${esc(noteText)}</p>
     </div>
   </article>

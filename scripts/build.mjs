@@ -9,7 +9,7 @@ import { site, promo, promoOver, priceGroups, formatPrice } from '../src/data.mj
 import { servicePagesBase } from '../src/content.mjs';
 import * as pages from '../src/pages.mjs';
 import { posts, blogPost, blogIndex } from '../src/blog.mjs';
-import { guidePairs, guidesIndex, guidePage, guidesIndexPath } from '../src/guides.mjs';
+import { guidePairs, guidesIndex, guidePage, guidesIndexPath, guideAlternates, articleAlternates } from '../src/guides.mjs';
 import { faqHub } from '../src/faq-hub.mjs';
 import { promoPage } from '../src/promo.mjs';
 import { LANGS, LANG_META, setLang, pathFor, fileFor, tx } from '../src/i18n/index.mjs';
@@ -224,14 +224,16 @@ if (site.url) {
     { l: 'en', u: '/en/guides/' },
     { l: 'de', u: '/de/ratgeber/' },
   ].map((g) => `  <url>\n    <loc>${site.url}${g.u}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>0.6</priority>\n    <xhtml:link rel="alternate" hreflang="cs" href="${site.url}/blog/"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${site.url}/en/guides/"/>\n    <xhtml:link rel="alternate" hreflang="de" href="${site.url}/de/ratgeber/"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}/blog/"/>\n  </url>`);
+  const alternateXml = (alts) => alts ? [
+    ...alts.items.map(({ hreflang, href }) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${site.url}${href}"/>`),
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}${alts.xDefault}"/>`,
+  ].join('\n') + '\n' : '';
   const guidePairXml = guidePairs.flatMap((pair) => ['en', 'de'].map((l) => {
     const own = `${guidesIndexPath(l)}${pair[l].slug}/`;
-    const enUrl = `${guidesIndexPath('en')}${pair.en.slug}/`;
-    const deUrl = `${guidesIndexPath('de')}${pair.de.slug}/`;
-    return `  <url>\n    <loc>${site.url}${own}</loc>\n    <lastmod>${pair.modified}</lastmod>\n    <priority>0.7</priority>\n    <xhtml:link rel="alternate" hreflang="en" href="${site.url}${enUrl}"/>\n    <xhtml:link rel="alternate" hreflang="de" href="${site.url}${deUrl}"/>\n    <xhtml:link rel="alternate" hreflang="cs" href="${site.url}/blog/"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}${enUrl}"/>\n  </url>`;
+    return `  <url>\n    <loc>${site.url}${own}</loc>\n    <lastmod>${pair.modified}</lastmod>\n    <priority>0.7</priority>\n${alternateXml(guideAlternates(pair))}  </url>`;
   }));
-  const blogUrls = [{ u: '/blog/', pr: '0.6', m: lastmod }, ...posts.map((p) => ({ u: `/blog/${p.slug}/`, pr: '0.6', m: p.modified || '2026-11-04' }))]
-    .map((x) => `  <url>\n    <loc>${site.url}${x.u}</loc>\n    <lastmod>${x.m}</lastmod>\n    <priority>${x.pr}</priority>\n  </url>`);
+  const blogUrls = [{ u: '/blog/', pr: '0.6', m: lastmod }, ...posts.map((p) => ({ u: `/blog/${p.slug}/`, pr: '0.6', m: p.modified || '2026-11-04', alts: articleAlternates(p.slug) }))]
+    .map((x) => `  <url>\n    <loc>${site.url}${x.u}</loc>\n    <lastmod>${x.m}</lastmod>\n    <priority>${x.pr}</priority>\n${alternateXml(x.alts)}  </url>`);
   await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${[...LANGS.flatMap((l) => routes.map((r) => entry(r, l))), ...guideIdxXml, ...guidePairXml, ...blogUrls].join('\n')}

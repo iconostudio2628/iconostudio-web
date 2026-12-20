@@ -10,6 +10,8 @@ import {
 import { posts2 } from './blog-posts-2.mjs';
 import { posts3 } from './blog-posts-3.mjs';
 import { posts4 } from './blog-posts-4.mjs';
+import { nailCarePosts } from './nail-care-articles.mjs';
+import { articleAlternates } from './guides.mjs';
 
 const rawVal = (id, label) => {
   const it = itemById(id);
@@ -294,7 +296,7 @@ ${where()}`,
   },
 ];
 
-export const posts = [...postsBase, ...posts2, ...posts3, ...posts4];
+export const posts = [...postsBase, ...posts2, ...posts3, ...posts4, ...nailCarePosts];
 export const postBySlug = (slug) => posts.find((x) => x.slug === slug);
 
 /* ============================================================ renderers */
@@ -406,7 +408,7 @@ export function blogPost(slug) {
   ${finalCta()}`;
   return layout({
     title: p.title, description: p.description, path: postUrl(p), body,
-    selfCanonical: true, ogType: 'article',
+    selfCanonical: true, ogType: 'article', alternatesOverride: articleAlternates(p.slug),
     pageType: 'blog', articleSlug: p.slug, articleCategory: p.category,
     schema: [(abs) => breadcrumbSchema(trail, abs), postSchema(p)],
   });
