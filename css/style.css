@@ -859,6 +859,7 @@ h3 { font-size: 1.25rem; line-height: 1.25; }
 .showcase-btn { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: inherit; -webkit-tap-highlight-color: transparent; }
 .showcase-inner { display: block; position: relative; aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; background: var(--blob-deep); box-shadow: 0 22px 44px -22px rgba(21, 19, 15, .6); transition: transform .12s linear, opacity .12s linear; will-change: transform; transform-origin: 50% 50%; }
 .showcase-inner img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.showcase-inner--full-photo img { object-fit: contain; }
 .showcase-tag { position: absolute; left: 12px; bottom: 12px; padding: 7px 14px; border-radius: 999px; background: var(--black); color: var(--cream); font-family: var(--head); font-weight: 600; font-size: 13px; letter-spacing: .02em; }
 .showcase-btn:focus-visible .showcase-inner { outline: 3px solid var(--black); outline-offset: 3px; }
 .showcase-ui { display: grid; gap: 10px; justify-items: center; }

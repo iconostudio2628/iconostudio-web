@@ -381,16 +381,21 @@ export const teamSection = () => (site.team.length ? `
 
 /* ---------- interactive “Naše práce” carousel (js/showcase.js): tilted cards, drag / arrows, lightbox ---------- */
 const chev = (dir) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${dir === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
-export const showcaseSection = (tone = 'light') => {
-  const shots = site.photos.showcase || [];
-  if (!shots.length) return '';
+const showcaseEntries = () => {
   const texts = tList('showcase.items');
-  const card = (p, i) => `
+  return (site.photos.showcase || [])
+    .map((photo, i) => ({ photo, ...texts[i] }))
+    .sort((a, b) => Number(Boolean(b.photo.featured)) - Number(Boolean(a.photo.featured)));
+};
+export const showcaseSection = (tone = 'light') => {
+  const shots = showcaseEntries();
+  if (!shots.length) return '';
+  const card = ({ photo: p, alt, tag }, i) => `
         <li class="showcase-card" data-i="${i}">
-          <button type="button" class="showcase-btn" data-open="${i}" data-full="${p.src1200}" data-w="${p.w1200}" data-h="${p.h1200}" data-tag="${esc(texts[i].tag)}">
-            <span class="showcase-inner">
-              <img src="${p.src640}" width="${p.w640}" height="${p.h640}" alt="${esc(texts[i].alt)}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" draggable="false" style="--pos:${p.pos}">
-              <span class="showcase-tag">${esc(texts[i].tag)}</span>
+          <button type="button" class="showcase-btn" data-open="${i}" data-full="${p.src1200}" data-w="${p.w1200}" data-h="${p.h1200}" data-tag="${esc(tag)}">
+            <span class="showcase-inner${p.featured ? ' showcase-inner--full-photo' : ''}">
+              <img src="${p.src640}" width="${p.w640}" height="${p.h640}" alt="${esc(alt)}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" draggable="false" style="--pos:${p.pos}">
+              <span class="showcase-tag">${esc(tag)}</span>
             </span>
           </button>
         </li>`;
@@ -419,11 +424,10 @@ export const showcaseSection = (tone = 'light') => {
   </section>`;
 };
 export const showcaseSchema = (absolute) => {
-  const texts = tList('showcase.items');
   return {
     '@context': 'https://schema.org', '@type': 'ImageGallery', name: t('showcase.heading'), inLanguage: LANG_META[getLang()].locale.replace('_', '-'),
     about: { '@id': bizId(absolute) },
-    image: (site.photos.showcase || []).map((p, i) => ({ '@type': 'ImageObject', contentUrl: absolute(p.src1200), thumbnailUrl: absolute(p.src640), width: p.w1200, height: p.h1200, name: texts[i].alt, caption: texts[i].alt, creator: { '@id': bizId(absolute) }, copyrightHolder: { '@id': bizId(absolute) } })),
+    image: showcaseEntries().map(({ photo: p, alt }) => ({ '@type': 'ImageObject', contentUrl: absolute(p.src1200), thumbnailUrl: absolute(p.src640), width: p.w1200, height: p.h1200, name: alt, caption: alt, creator: { '@id': bizId(absolute) }, copyrightHolder: { '@id': bizId(absolute) } })),
   };
 };
 
